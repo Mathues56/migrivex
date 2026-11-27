@@ -95,7 +95,7 @@ Recorded test results from the synthetic Demo Shop project.
   - 11 MCP protocol tests.
   - 52 `unittest` tests: source location, structural coverage, cache
     invalidation, the regression suite, and 7 packaging/isolated-install
-    and path-isolation tests added for the 0.1.0 release.
+    and path-isolation tests added for the 0.1.1 release.
 - 6 MCP tools, exercised over the stdio transport.
 - Incremental cache schema V2 with explicit invalidation.
 - Character-budget enforcement validated.
@@ -239,7 +239,7 @@ See [SECURITY.md](SECURITY.md) for the threat model and residual risks.
 
 ## Project Status
 
-Migrivex 0.1.0 is an initial development release.
+Migrivex 0.1.1 is an initial development release.
 
 - Static analysis only; no SQL is executed and no database is contacted.
 - Coverage is broad but not exhaustive (see `coverage: "limited"` objects).

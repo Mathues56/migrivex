@@ -177,7 +177,7 @@ Resultados registrados no ambiente de desenvolvimento:
   - 11 testes de protocolo MCP.
   - 52 testes `unittest`: localizacao, cobertura estrutural, invalidacao de
     cache, suite de regressao e 7 testes de empacotamento/instalacao isolada
-    e isolamento de caminhos adicionados para o release 0.1.0.
+    e isolamento de caminhos adicionados para o release 0.1.1.
 - 6 ferramentas MCP, exercitadas via transporte stdio.
 - Cache incremental no schema V2 com invalidacao explicita.
 - Limites de contexto em caracteres validados.
@@ -203,7 +203,7 @@ Consulte [SECURITY.md](SECURITY.md) para o modelo de ameacas e riscos residuais.
 
 ## Status
 
-O Migrivex 0.1.0 e uma versao inicial de desenvolvimento.
+O Migrivex 0.1.1 e uma versao inicial de desenvolvimento.
 
 - Apenas analise estatica; nenhum SQL e executado e nenhum banco e acessado.
 - A cobertura e ampla, mas nao exaustiva (ver objetos `coverage: "limited"`).

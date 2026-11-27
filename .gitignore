@@ -58,3 +58,5 @@ Thumbs.db
 *.tar.gz
 
 # Virtual environments (audit toolchain)
+.venv-release/
+dist-release/

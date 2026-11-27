@@ -6,6 +6,35 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 This project uses [Semantic Versioning](https://semver.org/). Because 0.1.0
 is the initial development release, the public API may still change.
 
+## [0.1.1] - 2026-11-27
+
+### Added
+- Installable Python package.
+- Migrivex and Migrivex MCP entry points.
+- Seven packaging and isolation tests.
+- GitHub Actions validation matrix.
+- Security and contribution documentation.
+- Adaptive light and dark visual identity.
+
+### Improved
+- PostgreSQL AST analysis.
+- Package-relative imports.
+- Local cache and memory isolation.
+- Dependency reproducibility.
+- Technical documentation.
+
+### Validation
+- 93 core engine checks.
+- 52 unit tests.
+- 11 MCP integration checks.
+- Wheel and source distribution validated.
+
+### Known limitations
+- Static analysis only.
+- Limited SQL semantic coverage.
+- Token and latency benchmarks pending.
+- Residual security risks documented in SECURITY.md.
+
 ## [Unreleased]
 
 ## [0.1.0] - 2026-11-27
