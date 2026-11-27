@@ -1,0 +1,129 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="850"
+     viewBox="0 0 1200 850">
+
+  <defs>
+    <pattern id="grid" width="24" height="24"
+             patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#252D36"/>
+    </pattern>
+
+    <style>
+      text {
+        font-family: Arial, Helvetica, sans-serif;
+        fill: #E6EDF3;
+      }
+      .title { font-size: 28px; font-weight: 600; }
+      .label { font-size: 17px; }
+      .caption { font-size: 13px; fill: #9198A1; }
+      .section { font-size: 12px; fill: #39DA91; letter-spacing: 2px; }
+      .node { fill: #161B22; stroke: #30363D; }
+      .active { fill: #13291E; stroke: #39DA91; }
+      .line { fill: none; stroke: #39DA91; stroke-width: 1.5; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="850" rx="16" fill="#0D1117"/>
+  <rect x="1" y="1" width="1198" height="848"
+        rx="16" fill="none" stroke="#30363D"/>
+
+  <text x="40" y="53" class="title">Migrivex Architecture</text>
+  <text x="40" y="80" class="caption">
+    Local PostgreSQL intelligence
+  </text>
+
+  <text x="1160" y="53" text-anchor="end" class="caption">
+    FIG. 01
+  </text>
+
+  <path d="M40 102H1160" stroke="#30363D"/>
+  <rect x="40" y="120" width="1120" height="650"
+        fill="url(#grid)"/>
+
+  <g>
+    <rect x="80" y="135" width="320" height="64" rx="8" class="node"/>
+    <rect x="440" y="135" width="320" height="64" rx="8" class="node"/>
+    <rect x="800" y="135" width="320" height="64" rx="8" class="node"/>
+
+    <text x="240" y="173" text-anchor="middle" class="label">Developer</text>
+    <text x="600" y="173" text-anchor="middle" class="label">Claude Code</text>
+    <text x="960" y="173" text-anchor="middle" class="label">MCP Clients</text>
+  </g>
+
+  <path d="M240 199V225" class="line"/>
+  <path d="M600 199V211H780V225" class="line"/>
+  <path d="M960 199V211H780" class="line"/>
+
+  <rect x="80" y="225" width="320" height="66" rx="8" class="active"/>
+  <rect x="440" y="225" width="680" height="66" rx="8" class="active"/>
+
+  <text x="240" y="254" text-anchor="middle" class="label">Universal CLI</text>
+  <text x="240" y="275" text-anchor="middle" class="caption">Command interface</text>
+
+  <text x="780" y="254" text-anchor="middle" class="label">MCP Server</text>
+  <text x="780" y="275" text-anchor="middle" class="caption">6 tools / STDIO transport</text>
+
+  <path d="M240 291V310H600V330M780 291V310H600" class="line"/>
+
+  <rect x="60" y="330" width="1080" height="318"
+        rx="12" fill="#0D1117" stroke="#30363D"/>
+
+  <text x="85" y="358" class="section">CORE ENGINES</text>
+
+  <g>
+    <rect x="85" y="375" width="500" height="42" rx="5" class="node"/>
+    <rect x="615" y="375" width="500" height="42" rx="5" class="node"/>
+    <text x="105" y="401" class="label">Project Resolver</text>
+    <text x="635" y="401" class="label">PostgreSQL AST</text>
+
+    <rect x="85" y="427" width="500" height="42" rx="5" class="node"/>
+    <rect x="615" y="427" width="500" height="42" rx="5" class="node"/>
+    <text x="105" y="453" class="label">Dependency Graph</text>
+    <text x="635" y="453" class="label">Context Optimizer</text>
+
+    <rect x="85" y="479" width="500" height="42" rx="5" class="node"/>
+    <rect x="615" y="479" width="500" height="42" rx="5" class="node"/>
+    <text x="105" y="505" class="label">Error Intelligence</text>
+    <text x="635" y="505" class="label">Security Engine</text>
+
+    <rect x="85" y="531" width="500" height="42" rx="5" class="node"/>
+    <rect x="615" y="531" width="500" height="42" rx="5" class="node"/>
+    <text x="105" y="557" class="label">Migration Preflight</text>
+    <text x="635" y="557" class="label">Error Memory</text>
+
+    <rect x="85" y="583" width="500" height="42" rx="5" class="node"/>
+    <rect x="615" y="583" width="500" height="42" rx="5" class="node"/>
+    <text x="105" y="609" class="label">Incremental Cache</text>
+    <text x="635" y="609" class="label">Docker Doctor</text>
+  </g>
+
+  <path d="M240 648V687M600 648V687M960 648V687"
+        class="line" stroke-dasharray="4 5"/>
+
+  <g>
+    <rect x="80" y="687" width="320" height="64" rx="8" class="node"/>
+    <rect x="440" y="687" width="320" height="64" rx="8" class="node"/>
+    <rect x="800" y="687" width="320" height="64" rx="8" class="node"/>
+
+    <text x="240" y="715" text-anchor="middle" class="label">SQL Migrations</text>
+    <text x="240" y="735" text-anchor="middle" class="caption">Local source files</text>
+
+    <text x="600" y="715" text-anchor="middle" class="label">Local Storage</text>
+    <text x="600" y="735" text-anchor="middle" class="caption">Cache / SQLite</text>
+
+    <text x="960" y="715" text-anchor="middle" class="label">Docker</text>
+    <text x="960" y="735" text-anchor="middle" class="caption">Infrastructure diagnostics</text>
+  </g>
+
+  <path d="M40 782H1160" stroke="#30363D"/>
+  <circle cx="48" cy="810" r="4" fill="#39DA91"/>
+
+  <text x="62" y="815" class="caption">
+    Static analysis. No PostgreSQL execution.
+  </text>
+
+  <text x="1160" y="815" text-anchor="end" class="caption">
+    MIGRIVEX / V0.1
+  </text>
+
+</svg>

@@ -1,0 +1,240 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg"
+     width="1200" height="800"
+     viewBox="0 0 1200 800">
+
+  <defs>
+
+    <pattern id="grid" width="24" height="24"
+             patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#252D36"/>
+    </pattern>
+
+    <marker id="arrow" markerWidth="8" markerHeight="8"
+            refX="7" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#39DA91"/>
+    </marker>
+
+    <style>
+      text {
+        font-family: Arial, Helvetica, sans-serif;
+        fill: #E6EDF3;
+      }
+      .title {
+        font-size: 28px;
+        font-weight: 600;
+      }
+      .caption {
+        font-size: 14px;
+        fill: #9198A1;
+      }
+      .label {
+        font-size: 18px;
+        font-weight: 500;
+      }
+      .mono {
+        font-family: Consolas, monospace;
+        font-size: 16px;
+      }
+      .fk {
+        fill: #39DA91;
+      }
+      .node {
+        fill: #161B22;
+        stroke: #30363D;
+      }
+      .edge {
+        stroke: #39DA91;
+        stroke-width: 1.8;
+        fill: none;
+        marker-end: url(#arrow);
+      }
+    </style>
+
+  </defs>
+
+  <rect width="1200" height="800"
+        rx="16" fill="#0D1117"/>
+
+  <rect x="1" y="1" width="1198" height="798"
+        rx="16" fill="none" stroke="#30363D"/>
+
+  <text x="40" y="52" class="title">
+    Dependency Graph
+  </text>
+
+  <text x="40" y="79" class="caption">
+    demo-shop / PostgreSQL / public
+  </text>
+
+  <text x="1160" y="52" text-anchor="end" class="caption">
+    FIG. 02
+  </text>
+
+  <path d="M40 105H1160" stroke="#30363D"/>
+
+  <rect x="40" y="125" width="1120" height="500"
+        fill="url(#grid)"/>
+
+  <!-- Foreign key relationships -->
+
+  <path d="M710 298H560V210H420"
+        class="edge"/>
+
+  <path d="M710 367H560V485H420"
+        class="edge"/>
+
+  <path d="M250 405V285"
+        class="edge"/>
+
+  <path d="M900 558V440"
+        class="edge" stroke-dasharray="6 5"/>
+
+  <text x="575" y="289" class="caption">
+    foreign_key
+  </text>
+
+  <text x="575" y="390" class="caption">
+    foreign_key
+  </text>
+
+  <text x="266" y="348" class="caption">
+    foreign_key
+  </text>
+
+  <text x="915" y="507" class="caption">
+    index_on
+  </text>
+
+  <!-- Organizations -->
+
+  <rect x="80" y="150" width="340" height="135"
+        rx="8" class="node"/>
+
+  <rect x="81" y="151" width="338" height="42"
+        rx="7" fill="#21262D"/>
+
+  <text x="100" y="178" class="label">
+    public.organizations
+  </text>
+
+  <text x="100" y="224" class="mono">id</text>
+  <text x="395" y="224" text-anchor="end"
+        class="caption">bigint / PK</text>
+
+  <text x="100" y="256" class="mono">name</text>
+  <text x="395" y="256" text-anchor="end"
+        class="caption">text</text>
+
+  <!-- Customers -->
+
+  <rect x="80" y="405" width="340" height="167"
+        rx="8" class="node"/>
+
+  <rect x="81" y="406" width="338" height="42"
+        rx="7" fill="#21262D"/>
+
+  <text x="100" y="433" class="label">
+    public.customers
+  </text>
+
+  <text x="100" y="478" class="mono">id</text>
+  <text x="395" y="478" text-anchor="end"
+        class="caption">bigint / PK</text>
+
+  <text x="100" y="510" class="mono fk">
+    organization_id
+  </text>
+
+  <text x="395" y="510" text-anchor="end"
+        class="caption">bigint / FK</text>
+
+  <text x="100" y="542" class="mono">name</text>
+  <text x="395" y="542" text-anchor="end"
+        class="caption">text</text>
+
+  <!-- Orders -->
+
+  <rect x="710" y="225" width="380" height="215"
+        rx="8" fill="#161B22"
+        stroke="#39DA91" stroke-width="1.5"/>
+
+  <rect x="711" y="226" width="378" height="44"
+        rx="7" fill="#173327"/>
+
+  <text x="730" y="254" class="label">
+    public.orders
+  </text>
+
+  <rect x="955" y="238" width="120" height="20"
+        rx="4" fill="#23563C"/>
+
+  <text x="1015" y="252" text-anchor="middle"
+        font-size="11" fill="#39DA91">
+    RLS ENABLED
+  </text>
+
+  <text x="730" y="302" class="mono">id</text>
+  <text x="1065" y="302" text-anchor="end"
+        class="caption">bigint / PK</text>
+
+  <text x="730" y="334" class="mono fk">
+    organization_id
+  </text>
+
+  <text x="1065" y="334" text-anchor="end"
+        class="caption">bigint / FK</text>
+
+  <text x="730" y="366" class="mono fk">
+    customer_id
+  </text>
+
+  <text x="1065" y="366" text-anchor="end"
+        class="caption">bigint / FK</text>
+
+  <text x="730" y="398" class="mono">amount</text>
+
+  <text x="1065" y="398" text-anchor="end"
+        class="caption">numeric(12,2)</text>
+
+  <!-- Index -->
+
+  <rect x="710" y="558" width="380" height="55"
+        rx="6" class="node"/>
+
+  <text x="900" y="591" text-anchor="middle"
+        class="mono">orders_customer_idx</text>
+
+  <!-- Metrics -->
+
+  <path d="M40 645H1160" stroke="#30363D"/>
+
+  <g text-anchor="middle">
+
+    <text x="180" y="694" font-size="30">03</text>
+    <text x="180" y="720" class="caption">Tables</text>
+
+    <text x="460" y="694" font-size="30">03</text>
+    <text x="460" y="720" class="caption">Foreign keys</text>
+
+    <text x="740" y="694" font-size="30">01</text>
+    <text x="740" y="720" class="caption">Index</text>
+
+    <text x="1020" y="694" font-size="30">01</text>
+    <text x="1020" y="720" class="caption">RLS event</text>
+
+  </g>
+
+  <path d="M40 743H1160" stroke="#30363D"/>
+
+  <circle cx="48" cy="770" r="4" fill="#39DA91"/>
+
+  <text x="62" y="775" class="caption">
+    Source: 0001_initial.sql
+  </text>
+
+  <text x="1160" y="775" text-anchor="end"
+        class="caption">
+    Historical migrations / Live database not verified
+  </text>
+
+</svg>

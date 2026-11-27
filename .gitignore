@@ -1,0 +1,52 @@
+﻿.env
+.env.*
+!.env.example
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.sqlite
+*.sqlite3
+*.db
+*.log
+*.zip
+*.pem
+*.key
+cache/
+reports/
+vendor/
+sandbox/
+toolkit.config.json
+toolkit.local.json
+supabase/.temp/
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+
+# Private configuration
+.mcp.json
+.claude/
+*.pfx
+*.p12
+# Local environments
+# Runtime data
+# Temporary files
+*.tmp
+*.bak
+# Build artifacts
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+# Credentials and local configuration
+# Python
+.ruff_cache/
+# Local runtime data
+# Private project configuration
+# Operating system
+
+.venv-audit/
+
+/scripts/upgrade_context.py

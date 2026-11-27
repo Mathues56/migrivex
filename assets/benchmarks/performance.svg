@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+<title id="title">Migrivex local validation report</title><desc id="desc">104 automated checks passed, six MCP tools tested, one of one cached migration reused. Token savings and latency not yet measured.</desc>
+<defs><style>text{font-family:Arial,Helvetica,sans-serif;fill:#e6edf3}.muted{fill:#9da7b3;font-size:19px}.label{fill:#9da7b3;font-size:15px;letter-spacing:1.3px}.metric{fill:#39da91;font-size:48px;font-weight:600}.section{font-size:23px;font-weight:600}.mono{font-family:Consolas,monospace;font-size:20px}</style></defs>
+<rect width="1200" height="760" rx="16" fill="#0d1117"/><rect x="1" y="1" width="1198" height="758" rx="16" fill="none" stroke="#30363d"/>
+<text x="48" y="57" class="label" fill="#39da91">MIGRIVEX / ENGINEERING</text><text x="1152" y="57" text-anchor="end" class="label">FIG. 03</text>
+<text x="48" y="103" font-size="34" font-weight="600">Local validation report</text><text x="1152" y="101" text-anchor="end" class="muted">DEMO SHOP / v0.1</text>
+<path d="M48 132H1152" stroke="#30363d"/>
+<g><text x="48" y="171" class="label">AUTOMATED CHECKS</text><text x="48" y="229" class="metric">104/104</text><text x="48" y="258" class="muted">Local test suite</text>
+<text x="330" y="171" class="label">MCP TOOLS</text><text x="330" y="229" class="metric">6/6</text><text x="330" y="258" class="muted">Claude Code + DeepSeek</text>
+<text x="620" y="171" class="label">CACHE REUSE</text><text x="620" y="229" class="metric">100%</text><text x="620" y="258" class="muted">1 of 1 migration</text>
+<text x="912" y="171" class="label">FILES REPARSED</text><text x="912" y="229" class="metric">0</text><text x="912" y="258" class="muted">Warm cache</text></g>
+<path d="M48 288H1152M312 153V266M602 153V266M894 153V266" stroke="#30363d"/>
+<text x="48" y="335" class="section">Incremental indexing</text><text x="1152" y="335" class="muted" text-anchor="end">One migration per run</text>
+<text x="48" y="390" class="muted">Cold cache</text><rect x="265" y="369" width="650" height="25" rx="4" fill="#64748b"/><text x="1152" y="390" class="mono" text-anchor="end">1 indexed / 0 reused</text>
+<text x="48" y="443" class="muted">Warm cache</text><rect x="265" y="422" width="650" height="25" rx="4" fill="#39da91"/><text x="1152" y="443" class="mono" text-anchor="end">0 indexed / 1 reused</text>
+<path d="M48 478H1152" stroke="#30363d"/>
+<text x="48" y="524" class="section">Context budget compliance</text><text x="1152" y="524" class="muted" text-anchor="end">Characters, not tokens</text>
+<text x="48" y="572" class="muted">Restricted</text><rect x="265" y="554" width="650" height="16" rx="3" fill="#21262d"/><rect x="265" y="554" width="635.7" height="16" rx="3" fill="#39da91"/><text x="1152" y="571" class="mono" text-anchor="end">1,467 / 1,500</text>
+<text x="48" y="616" class="muted">Extended</text><rect x="265" y="598" width="650" height="16" rx="3" fill="#21262d"/><rect x="265" y="598" width="286" height="16" rx="3" fill="#39da91"/><text x="1152" y="615" class="mono" text-anchor="end">1,760 / 4,000</text>
+<path d="M48 651H1152" stroke="#30363d"/><circle cx="54" cy="684" r="5" fill="#39da91"/><text x="72" y="691" class="muted">Synthetic dataset / 635 source bytes / 5 SQL statements</text><text x="48" y="728" font-size="17" fill="#9da7b3">Token savings and latency benchmarks pending. Historical validation results; not a comparative benchmark.</text>
+</svg>
