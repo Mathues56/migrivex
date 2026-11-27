@@ -34,7 +34,7 @@ jobs:
         run: python -m ruff check src scripts tests --force-exclude
 
       - name: Bandit
-        run: python -m bandit -r src
+        run: python scripts/check_bandit.py
 
       - name: Engine selftests
         run: python -m sql_toolkit selftest
@@ -49,7 +49,7 @@ jobs:
         run: python -m pip check
 
       - name: Vulnerability audit
-        run: python -m pip_audit -r requirements.txt || true
+        run: python -m pip_audit -r requirements.txt
 
   build:
     runs-on: ubuntu-latest

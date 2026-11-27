@@ -60,3 +60,5 @@ Thumbs.db
 # Virtual environments (audit toolchain)
 .venv-release/
 dist-release/
+
+dist-ci-validation/
