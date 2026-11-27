@@ -1,0 +1,31 @@
+include README.md
+include README.pt-BR.md
+include SECURITY.md
+include CONTRIBUTING.md
+include CHANGELOG.md
+include ROADMAP.md
+include AGENTS.md
+include pyproject.toml
+
+recursive-include tests *.py
+recursive-include scripts *.py
+include scripts/test_mcp.py
+exclude scripts/upgrade_context.py
+recursive-include examples *
+
+prune .git
+prune .github
+prune .venv
+prune .venv-audit
+prune cache
+prune reports
+prune benchmarks
+prune assets
+prune docs
+prune dist
+prune build
+prune .ruff_cache
+prune src/*.egg-info
+exclude setup.cfg
+
+global-exclude *.py[cod] __pycache__ *.sqlite3 *.sqlite *.db

@@ -1,4 +1,18 @@
-﻿import argparse
+if __name__ == "__main__" and not __package__:
+    _sys = __import__("sys")
+    _pathlib = __import__("pathlib")
+    _runpy = __import__("runpy")
+    _root = str(_pathlib.Path(__file__).resolve().parents[1])
+    if _root not in _sys.path:
+        _sys.path.insert(0, _root)
+    _runpy.run_module(
+        "sql_toolkit." + _pathlib.Path(__file__).stem,
+        run_name="__main__",
+        alter_sys=True,
+    )
+    raise SystemExit(0)
+
+import argparse
 import hashlib
 import json
 import re
@@ -9,13 +23,13 @@ from datetime import UTC, datetime
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from error_engine import classify
-from project import inspect_project
+from .error_engine import classify
+from .paths import memory_path
+from .project import inspect_project
 
 VERSION = "0.1.0"
 
-ROOT = Path(__file__).resolve().parents[2]
-MEMORY = ROOT / "cache" / "error-memory.sqlite3"
+MEMORY = memory_path()
 
 
 def timestamp():

@@ -13,16 +13,19 @@ import tempfile
 import unittest
 from pathlib import Path
 
-MODULES = Path(__file__).resolve().parents[1] / "src" / "sql_toolkit"
-sys.path.insert(0, str(MODULES))
+SRC = Path(__file__).resolve().parents[1] / "src"
+if str(SRC) not in sys.path:
+    sys.path.insert(0, str(SRC))
 
-import context_optimizer
-import dependency_graph
-import incremental_cache
-import migration_preflight
-import postgres_ast
-import security_engine
-import source_location
+from sql_toolkit import (
+    context_optimizer,
+    dependency_graph,
+    incremental_cache,
+    migration_preflight,
+    postgres_ast,
+    security_engine,
+    source_location,
+)
 
 COMPLEX = """-- migration header comment
 /* block comment

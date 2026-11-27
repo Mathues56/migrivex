@@ -1,0 +1,36 @@
+name: Feature request
+description: Suggest a capability for Migrivex
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Migrivex is static-analysis only. Requests that execute SQL or
+        contact a database are out of scope.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you unable to do today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed capability
+    validations:
+      required: true
+  - type: dropdown
+    id: construct
+    attributes:
+      label: Does this concern SQL construct coverage?
+      options:
+        - "No"
+        - "Yes — add the construct name in the proposal"
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Constraints acknowledged
+      options:
+        - label: This proposal does not require executing SQL or connecting to a database.
+          required: true

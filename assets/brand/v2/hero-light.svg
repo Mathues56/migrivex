@@ -1,0 +1,106 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg"
+     width="1000" height="240"
+     viewBox="0 0 1000 240">
+
+  <defs>
+    <style>
+      text {
+        font-family: Arial, Helvetica, sans-serif;
+        fill: #172019;
+      }
+      .secondary {
+        fill: #636C76;
+        font-size: 13px;
+      }
+      .node {
+        fill: #F6F8FA;
+        stroke: #D0D7DE;
+      }
+      .label {
+        font-size: 18px;
+        font-weight: 500;
+      }
+      .metric {
+        font-size: 32px;
+        font-weight: 600;
+        fill: #15803D;
+      }
+    </style>
+  </defs>
+
+  <rect x="30" y="15" width="280" height="85"
+        rx="8" class="node"/>
+
+  <rect x="360" y="15" width="280" height="85"
+        rx="8" fill="#EAF7EF"
+        stroke="#15803D"/>
+
+  <rect x="690" y="15" width="280" height="85"
+        rx="8" class="node"/>
+
+  <g text-anchor="middle">
+
+    <text x="170" y="50" class="label">
+      SQL Migrations
+    </text>
+
+    <text x="170" y="73" class="secondary">
+      Local source files
+    </text>
+
+    <text x="500" y="50" class="label">
+      Migrivex
+    </text>
+
+    <text x="500" y="73" class="secondary">
+      Structural intelligence
+    </text>
+
+    <text x="830" y="50" class="label">
+      AI Coding Agents
+    </text>
+
+    <text x="830" y="73" class="secondary">
+      Structured context
+    </text>
+
+  </g>
+
+  <g stroke="#15803D"
+     stroke-width="1.5"
+     fill="none">
+
+    <path d="M310 57H360"/>
+    <path d="M640 57H690"/>
+
+    <path d="M352 52L360 57L352 62"/>
+    <path d="M682 52L690 57L682 62"/>
+
+  </g>
+
+  <path d="M30 128H970" stroke="#D0D7DE"/>
+
+  <path d="M335 150V214M665 150V214"
+        stroke="#D0D7DE"/>
+
+  <g text-anchor="middle">
+
+    <text x="170" y="180" class="metric">156</text>
+    <text x="170" y="205" class="secondary">
+      Verified checks
+    </text>
+
+    <text x="500" y="180" class="metric">10</text>
+    <text x="500" y="205" class="secondary">
+      Core engines
+    </text>
+
+    <text x="830" y="180" class="metric">6</text>
+    <text x="830" y="205" class="secondary">
+      MCP tools
+    </text>
+
+  </g>
+
+</svg>
+

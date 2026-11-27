@@ -1,0 +1,61 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="460" viewBox="0 0 1000 460">
+
+<style>
+text { font-family: Arial, Helvetica, sans-serif; }
+.label { fill: #9198A1; font-size: 15px; }
+.value { fill: #F5F5F5; font-size: 36px; font-weight: 600; }
+</style>
+
+<rect width="1000" height="460" rx="12" fill="#0D1117"/>
+<rect x="1" y="1" width="998" height="458" rx="12" fill="none" stroke="#30363D"/>
+
+<text x="32" y="38" font-size="12" letter-spacing="2" fill="#39DA91">ENGINEERING EVIDENCE</text>
+<text x="968" y="38" text-anchor="end" class="label">0.1.0</text>
+<text x="32" y="80" fill="#F5F5F5" font-size="30" font-weight="600">Built on verified results.</text>
+
+<path d="M32 105H968" stroke="#30363D"/>
+
+<text x="32" y="147" class="label">Core engines</text>
+<text x="32" y="191" class="label">MCP integration</text>
+<text x="32" y="235" class="label">Unit tests</text>
+
+<g fill="#30363D">
+<rect x="210" y="135" width="650" height="12" rx="3"/>
+<rect x="210" y="179" width="650" height="12" rx="3"/>
+<rect x="210" y="223" width="650" height="12" rx="3"/>
+</g>
+
+<g fill="#39DA91">
+<rect x="210" y="135" width="650" height="12" rx="3"/>
+<rect x="210" y="179" width="77" height="12" rx="3"/>
+<rect x="210" y="223" width="363" height="12" rx="3"/>
+</g>
+
+<g fill="#39DA91" font-size="16" text-anchor="end">
+<text x="968" y="147">93/93</text>
+<text x="968" y="191">11/11</text>
+<text x="968" y="235">52/52</text>
+</g>
+
+<path d="M32 260H968" stroke="#30363D"/>
+<path d="M333 280V360M666 280V360" stroke="#30363D"/>
+
+<g text-anchor="middle">
+<text x="166" y="321" class="value">156</text>
+<text x="166" y="348" class="label">Checks passed</text>
+
+<text x="500" y="321" class="value">0</text>
+<text x="500" y="348" class="label">Lint errors</text>
+
+<text x="833" y="321" class="value">6</text>
+<text x="833" y="348" class="label">MCP tools</text>
+</g>
+
+<path d="M32 380H968" stroke="#30363D"/>
+
+<circle cx="38" cy="408" r="4" fill="#39DA91"/>
+<text x="52" y="413" class="label">Wheel and source distribution validated</text>
+
+<text x="32" y="440" font-size="12" fill="#9198A1">Token and latency benchmarks pending. Local release validation.</text>
+
+</svg>

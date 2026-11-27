@@ -14,14 +14,17 @@ import sys
 import unittest
 from pathlib import Path
 
-MODULES = Path(__file__).resolve().parents[1] / "src" / "sql_toolkit"
-sys.path.insert(0, str(MODULES))
+SRC = Path(__file__).resolve().parents[1] / "src"
+if str(SRC) not in sys.path:
+    sys.path.insert(0, str(SRC))
 
-import dependency_graph
-import docker_doctor
-import migration_preflight
-import postgres_ast
-import security_engine
+from sql_toolkit import (
+    dependency_graph,
+    docker_doctor,
+    migration_preflight,
+    postgres_ast,
+    security_engine,
+)
 
 MULTI_STATEMENT = """CREATE TABLE public.a (id int);
 CREATE TABLE public.b (id int);
@@ -170,7 +173,7 @@ class ArgumentValidationTests(unittest.TestCase):
     """SIM102: collapsed conditionals must keep validation behavior."""
 
     def _run(self, argv):
-        import error_memory
+        from sql_toolkit import error_memory
 
         original = sys.argv
         sys.argv = ["error_memory.py", *argv]
@@ -232,7 +235,7 @@ class SubprocessExitCodeTests(unittest.TestCase):
 
     def test_cli_invoke_returns_nonzero_without_raising(self):
 
-        import cli
+        from sql_toolkit import cli
 
         process = cli.invoke(
             "project.py", ["--project", "does-not-exist"], capture=True
@@ -242,7 +245,7 @@ class SubprocessExitCodeTests(unittest.TestCase):
 
     def test_cli_invoke_success_returns_zero(self):
 
-        import cli
+        from sql_toolkit import cli
 
         process = cli.invoke("postgres_ast.py", ["selftest"], capture=True)
 

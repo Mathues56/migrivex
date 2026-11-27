@@ -1,10 +1,26 @@
-﻿import argparse
+﻿if __name__ == "__main__" and not __package__:
+    _sys = __import__("sys")
+    _pathlib = __import__("pathlib")
+    _runpy = __import__("runpy")
+    _root = str(_pathlib.Path(__file__).resolve().parents[1])
+    if _root not in _sys.path:
+        _sys.path.insert(0, _root)
+    _runpy.run_module(
+        "sql_toolkit.cli",
+        run_name="__main__",
+        alter_sys=True,
+    )
+    raise SystemExit(0)
+
+import argparse
 import json
 import subprocess
 import sys
 from pathlib import Path
 
-VERSION = "0.1.0"
+from . import __version__
+
+VERSION = __version__
 MODULES = Path(__file__).resolve().parent
 
 COMMANDS = {
@@ -55,10 +71,24 @@ TEST_MODULES = [
 
 def invoke(module, arguments, capture=False):
 
+    import os
+
+    environment = dict(os.environ)
+
+    source_root = str(MODULES.parent)
+
+    existing = environment.get("PYTHONPATH")
+
+    environment["PYTHONPATH"] = (
+        source_root if not existing
+        else source_root + os.pathsep + existing
+    )
+
     return subprocess.run(
         [
             sys.executable,
-            str(MODULES / module),
+            "-m",
+            "sql_toolkit." + Path(module).stem,
             *arguments
         ],
         shell=False,
@@ -67,7 +97,8 @@ def invoke(module, arguments, capture=False):
         text=True,
         encoding="utf-8",
         errors="replace",
-        timeout=180
+        timeout=180,
+        env=environment
     )
 
 
@@ -148,7 +179,7 @@ def selftest():
 def main():
 
     parser = argparse.ArgumentParser(
-        prog="sql-toolkit",
+        prog="migrivex",
         description=(
             "Local PostgreSQL intelligence "
             "for developers and AI coding agents."
@@ -162,12 +193,12 @@ def main():
     parser.add_argument(
         "--version",
         action="version",
-        version=f"sql-toolkit {VERSION}"
+        version=f"migrivex {VERSION}"
     )
 
     parser.add_argument(
         "command",
-        choices=[*COMMANDS, "selftest"]
+        choices=[*COMMANDS, "mcp", "selftest"]
     )
 
     parser.add_argument(
@@ -183,6 +214,14 @@ def main():
             parser.error("selftest takes no arguments")
 
         return selftest()
+
+    if args.command == "mcp":
+
+        from .mcp_server import main as mcp_main
+
+        sys.argv = ["migrivex-mcp", *args.arguments]
+
+        return mcp_main()
 
     module, prefix = COMMANDS[args.command]
 

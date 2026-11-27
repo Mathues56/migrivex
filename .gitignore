@@ -50,3 +50,11 @@ Thumbs.db
 .venv-audit/
 
 /scripts/upgrade_context.py
+
+# Packaging
+*.egg-info/
+.eggs/
+*.whl
+*.tar.gz
+
+# Virtual environments (audit toolchain)

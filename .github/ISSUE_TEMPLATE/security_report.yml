@@ -1,0 +1,19 @@
+name: Security report
+description: Report a security issue privately
+labels: ["security"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Stop.** Do not open a public issue for a vulnerability.
+        Use the private advisory form instead:
+        https://github.com/Mathues56/migrivex/security/advisories/new
+
+        This template exists only to redirect you. Close it and use the link.
+  - type: checkboxes
+    id: acknowledge
+    attributes:
+      label: Acknowledged
+      options:
+        - label: I understand I should use the private security advisory form.
+          required: true

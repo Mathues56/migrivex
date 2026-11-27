@@ -1,15 +1,30 @@
-﻿import argparse
+if __name__ == "__main__" and not __package__:
+    _sys = __import__("sys")
+    _pathlib = __import__("pathlib")
+    _runpy = __import__("runpy")
+    _root = str(_pathlib.Path(__file__).resolve().parents[1])
+    if _root not in _sys.path:
+        _sys.path.insert(0, _root)
+    _runpy.run_module(
+        "sql_toolkit.mcp_server",
+        run_name="__main__",
+        alter_sys=True,
+    )
+    raise SystemExit(0)
+
+import argparse
 import json
 import sys
 from pathlib import Path
 
-from context_optimizer import optimize
-from dependency_graph import build_graph, search_edges
-from error_engine import diagnose
 from mcp.server.fastmcp import FastMCP
-from migration_preflight import inspect_file
-from project import inspect_project
-from security_engine import security_review
+
+from .context_optimizer import optimize
+from .dependency_graph import build_graph, search_edges
+from .error_engine import diagnose
+from .migration_preflight import inspect_file
+from .project import inspect_project
+from .security_engine import security_review
 
 VERSION = "0.1.0"
 
@@ -167,6 +182,8 @@ def main():
     )
 
     server.run(transport="stdio")
+
+    return 0
 
 
 if __name__ == "__main__":

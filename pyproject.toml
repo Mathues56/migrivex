@@ -1,0 +1,80 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "migrivex"
+version = "0.1.0"
+description = "Local PostgreSQL intelligence for developers and AI coding agents"
+readme = "README.md"
+requires-python = ">=3.11"
+keywords = ["postgresql", "sql", "ast", "mcp", "static-analysis", "supabase"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Database",
+    "Topic :: Software Development :: Quality Assurance",
+    "Typing :: Typed",
+]
+dependencies = [
+    "mcp==1.30.0",
+    "pglast==7.24",
+]
+
+[project.scripts]
+migrivex = "sql_toolkit.cli:main"
+migrivex-mcp = "sql_toolkit.mcp_server:main"
+
+[project.optional-dependencies]
+dev = [
+    "bandit>=1.9",
+    "pip-audit>=2.10",
+    "ruff>=0.17",
+    "build>=1.6",
+    "twine>=6.2",
+    "detect-secrets>=1.5",
+]
+
+[project.urls]
+Homepage = "https://github.com/Mathues56/migrivex"
+Issues = "https://github.com/Mathues56/migrivex/issues"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["sql_toolkit*"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 79
+src = ["src", "tests", "scripts"]
+extend-exclude = [
+    ".venv",
+    ".venv-audit",
+    "build",
+    "dist",
+    "cache",
+    "reports",
+    "assets",
+]
+
+[tool.ruff.lint]
+select = [
+    "E", "W", "F", "I", "UP", "B", "C4", "SIM", "PIE", "ISC",
+    "RUF", "PLW", "T10",
+]
+ignore = [
+    "E501",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E402"]
+"scripts/*" = ["T201"]
