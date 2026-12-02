@@ -215,7 +215,7 @@ def draw_cursor(draw, scene, visible_lines):
         return
 
     row = visible_lines - 1
-    key, value = scene["lines"][row]
+    _key, value = scene["lines"][row]
     y = PAD + 132 + row * LINE
 
     width = draw.textlength(value, font=FONT)
