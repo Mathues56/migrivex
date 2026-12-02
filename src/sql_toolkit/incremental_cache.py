@@ -59,6 +59,7 @@ def engine_signature():
         "source_location.py",
         "postgres_ast.py",
         "dependency_graph.py",
+        "dependency_graph_v2.py",
         "project.py",
         "incremental_cache.py"
     ):

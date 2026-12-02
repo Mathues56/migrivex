@@ -1,4 +1,4 @@
-"""Run Bandit and accept only the reviewed subprocess findings.
+"""Run Bandit and accept only the reviewed findings.
 
 The complete Bandit JSON is printed so findings remain visible in CI.
 Any added, removed, moved, or reclassified finding fails the gate.
@@ -14,9 +14,22 @@ ROOT = Path(__file__).resolve().parents[1]
 
 REVIEWED = Counter({
     ("src/sql_toolkit/cli.py", "B404", 17, "LOW", "HIGH"): 1,
-    ("src/sql_toolkit/cli.py", "B603", 94, "LOW", "HIGH"): 1,
+    ("src/sql_toolkit/cli.py", "B603", 103, "LOW", "HIGH"): 1,
     ("src/sql_toolkit/docker_doctor.py", "B404", 4, "LOW", "HIGH"): 1,
     ("src/sql_toolkit/docker_doctor.py", "B603", 63, "LOW", "HIGH"): 1,
+    # B105: the literal "pass" in PredicateResult.PASS is an expression
+    # classification keyword, not a credential. Reviewed false positive.
+    ("src/sql_toolkit/security_v2/policy_composition.py",
+     "B105", 12, "LOW", "MEDIUM"): 1,
+    # B105: the JSON contract's "estimated"/"exact" count modes and a
+    # "False" fallback value are compared against tokenizer modes, not
+    # credentials. Reviewed false positives.
+    ("src/sql_toolkit/context_v3/context_contract.py",
+     "B105", 112, "LOW", "MEDIUM"): 1,
+    ("src/sql_toolkit/context_v3/context_contract.py",
+     "B105", 116, "LOW", "MEDIUM"): 1,
+    ("src/sql_toolkit/context_v3/context_contract.py",
+     "B105", 397, "LOW", "MEDIUM"): 1,
 })
 
 
@@ -67,8 +80,28 @@ def main():
         print("Bandit execution failed", file=sys.stderr)
         return 1
 
+    # bandit prints progress ("Working...") to stdout before the JSON
+    # document, so the stream is not pure JSON. Skip to the first opening
+    # brace and parse the remainder.
+    start = process.stdout.find("{")
+
+    report = None
+
+    if start != -1:
+        try:
+            candidate = json.loads(process.stdout[start:])
+        except ValueError:
+            candidate = None
+
+        if isinstance(candidate, dict):
+            report = candidate
+
+    if report is None:
+        print("Bandit report could not be located", file=sys.stderr)
+        return 1
+
     try:
-        accepted, added, missing = review(json.loads(process.stdout))
+        accepted, added, missing = review(report)
     except (ValueError, KeyError, TypeError):
         print("Bandit report could not be verified", file=sys.stderr)
         return 1
@@ -78,7 +111,7 @@ def main():
         print(f"Reviewed findings changed: {list(missing.elements())}", file=sys.stderr)
         return 1
 
-    print("Only the four findings reviewed in SECURITY.md remain.")
+    print("Only the reviewed findings documented in SECURITY.md remain.")
     return 0
 
 

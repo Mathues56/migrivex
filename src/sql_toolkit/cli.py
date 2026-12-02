@@ -51,6 +51,15 @@ COMMANDS = {
     "preflight": (
         "migration_preflight.py", ["inspect"]
     ),
+    "preflight-v2": (
+        "preflight_v2_cli.py", []
+    ),
+    "context-v3": (
+        "context_v3_cli.py", []
+    ),
+    "diagnose-v2": (
+        "error_v2_cli.py", []
+    ),
     "memory": (
         "error_memory.py", []
     )

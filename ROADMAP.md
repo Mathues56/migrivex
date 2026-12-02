@@ -13,10 +13,29 @@ not commitment. Items are added only when they can be validated.
 - [x] Security declaration review
 - [x] Local investigation memory
 - [x] Incremental cache with explicit schema versioning
-- [x] Migration preflight
-- [x] Unified CLI (`migrivex`)
-- [x] MCP server over stdio (six tools)
+- [x] Migration preflight (V1)
+- [x] Migration preflight V2 (Engine 04, Cores 01–08): declared structural
+      state, operation intelligence, impact, compatibility, integrity,
+      lock/execution risk, security impact and consolidated risk &
+      diagnostic intelligence with a shared analysis budget
+- [x] Dependency Graph V2 (structural identity, impact, cycles)
+- [x] Context Optimizer V3 (Engine 05, Cores 01–08): full static context
+      pipeline, versioned JSON contract, CLI and MCP integration
+- [x] Security Intelligence V2 (declared security review)
+- [x] Error Intelligence V2 (Engine 06, Cores 01–08): error parsing, SQLSTATE
+      catalog (261 conditions), root-cause hypotheses, context correlation,
+      resolution intelligence, evidence validation, diagnostic assembly and
+      the unified `diagnose` pipeline with a versioned JSON contract
+- [x] Unified CLI (`migrivex`), including `preflight-v2`, `context-v3` and
+      `diagnose-v2`
+- [x] MCP server over stdio (twelve tools, including `inspect_preflight_v2`,
+      `inspect_context_v3` and `diagnose_error_v2`)
 - [x] Packaging: wheel and sdist, isolated install
+
+## 0.2.0 — next
+
+- [ ] Release 0.2.0 preparation (version bump, release notes, publication)
+- [ ] Independent external audit
 
 ## Next
 

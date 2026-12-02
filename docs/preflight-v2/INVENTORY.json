@@ -1,0 +1,218 @@
+{
+  "benchmark": "scripts/benchmark_preflight_v2.py",
+  "core_names": [
+    "migration_state",
+    "operation_intelligence",
+    "dependency_graph",
+    "impact",
+    "compatibility",
+    "integrity",
+    "lock",
+    "security_impact"
+  ],
+  "cores": [
+    {
+      "id": 1,
+      "module": "migration_state.py",
+      "name": "migration_state"
+    },
+    {
+      "id": 2,
+      "module": "operation_engine.py",
+      "name": "operation_intelligence"
+    },
+    {
+      "id": 3,
+      "module": "impact_engine.py",
+      "name": "impact",
+      "reuses": "dependency_graph_v2"
+    },
+    {
+      "id": 4,
+      "module": "compatibility_engine.py",
+      "name": "compatibility"
+    },
+    {
+      "id": 5,
+      "module": "integrity_engine.py",
+      "name": "integrity"
+    },
+    {
+      "id": 6,
+      "module": "lock_engine.py",
+      "name": "lock"
+    },
+    {
+      "id": 7,
+      "module": "security_impact_engine.py",
+      "name": "security_impact",
+      "reuses": "security_v2"
+    },
+    {
+      "id": 8,
+      "modules": [
+        "risk_model.py",
+        "risk_catalog.py",
+        "risk_classifier.py",
+        "diagnostic_collector.py",
+        "diagnostic_contract.py",
+        "diagnostic_serialization.py",
+        "preflight_engine.py"
+      ],
+      "name": "risk_diagnostic"
+    }
+  ],
+  "coverage_domains": [
+    "ast",
+    "structural_state",
+    "operations",
+    "dependencies",
+    "compatibility",
+    "integrity",
+    "locks",
+    "security",
+    "diagnostics",
+    "serialization"
+  ],
+  "engine": "migration_preflight_v2",
+  "entry_points": {
+    "cli": "sql_toolkit.preflight_v2_cli",
+    "cli_dispatcher_command": "preflight-v2",
+    "mcp_tool": "inspect_preflight_v2",
+    "mcp_tool_count_after": 10
+  },
+  "limits": {
+    "max_bytes": 33554432,
+    "max_comparisons": 200000,
+    "max_cores": 8,
+    "max_declarations": 100000,
+    "max_edges": 200000,
+    "max_evidence": 200000,
+    "max_files": 2000,
+    "max_findings": 20000,
+    "max_nodes": 200000,
+    "max_objects": 50000,
+    "max_operations": 20000,
+    "max_response_bytes": 200000,
+    "max_rules": 200000,
+    "max_work": 500000
+  },
+  "module_count": 46,
+  "modules": [
+    "__init__.py",
+    "ast_adapter.py",
+    "cli.py",
+    "compatibility_catalog.py",
+    "compatibility_engine.py",
+    "compatibility_model.py",
+    "compatibility_rules.py",
+    "constraint_registry.py",
+    "diagnostic_collector.py",
+    "diagnostic_contract.py",
+    "diagnostic_serialization.py",
+    "execution_risk.py",
+    "impact_adapter.py",
+    "impact_engine.py",
+    "impact_model.py",
+    "impact_rules.py",
+    "integrity_catalog.py",
+    "integrity_engine.py",
+    "integrity_model.py",
+    "limits.py",
+    "lock_catalog.py",
+    "lock_engine.py",
+    "lock_matrix.py",
+    "lock_model.py",
+    "lock_rules.py",
+    "mcp_adapter.py",
+    "migration_state.py",
+    "model.py",
+    "operation_catalog.py",
+    "operation_classifier.py",
+    "operation_engine.py",
+    "operation_model.py",
+    "operation_rules.py",
+    "preflight_engine.py",
+    "rewrite_analysis.py",
+    "risk_catalog.py",
+    "risk_classifier.py",
+    "risk_model.py",
+    "schema_state.py",
+    "security_impact_adapter.py",
+    "security_impact_catalog.py",
+    "security_impact_engine.py",
+    "security_impact_model.py",
+    "security_impact_rules.py",
+    "transitions.py",
+    "type_compatibility.py"
+  ],
+  "package": "sql_toolkit/preflight_v2",
+  "rules": {
+    "by_family": {
+      "COMPATIBILITY": 4,
+      "COVERAGE": 3,
+      "DATA": 5,
+      "DEPENDENCY": 3,
+      "INTEGRITY": 4,
+      "LOCK": 4,
+      "OPERATIONAL": 3,
+      "SECURITY": 4,
+      "STRUCTURAL": 4,
+      "TRANSACTION": 3
+    },
+    "by_severity": {
+      "CRITICAL": 1,
+      "HIGH": 13,
+      "INFO": 3,
+      "LOW": 5,
+      "MEDIUM": 15
+    },
+    "count": 37,
+    "ids": [
+      "PREFLIGHT-COMPATIBILITY-001",
+      "PREFLIGHT-COMPATIBILITY-002",
+      "PREFLIGHT-COMPATIBILITY-003",
+      "PREFLIGHT-COMPATIBILITY-004",
+      "PREFLIGHT-COVERAGE-001",
+      "PREFLIGHT-COVERAGE-002",
+      "PREFLIGHT-COVERAGE-003",
+      "PREFLIGHT-DATA-001",
+      "PREFLIGHT-DATA-002",
+      "PREFLIGHT-DATA-003",
+      "PREFLIGHT-DATA-004",
+      "PREFLIGHT-DATA-005",
+      "PREFLIGHT-DEPENDENCY-001",
+      "PREFLIGHT-DEPENDENCY-002",
+      "PREFLIGHT-DEPENDENCY-003",
+      "PREFLIGHT-INTEGRITY-001",
+      "PREFLIGHT-INTEGRITY-002",
+      "PREFLIGHT-INTEGRITY-003",
+      "PREFLIGHT-INTEGRITY-004",
+      "PREFLIGHT-LOCK-001",
+      "PREFLIGHT-LOCK-002",
+      "PREFLIGHT-LOCK-003",
+      "PREFLIGHT-LOCK-004",
+      "PREFLIGHT-OPERATIONAL-001",
+      "PREFLIGHT-OPERATIONAL-002",
+      "PREFLIGHT-OPERATIONAL-003",
+      "PREFLIGHT-SECURITY-001",
+      "PREFLIGHT-SECURITY-002",
+      "PREFLIGHT-SECURITY-003",
+      "PREFLIGHT-SECURITY-004",
+      "PREFLIGHT-STRUCTURAL-001",
+      "PREFLIGHT-STRUCTURAL-002",
+      "PREFLIGHT-STRUCTURAL-003",
+      "PREFLIGHT-STRUCTURAL-004",
+      "PREFLIGHT-TRANSACTION-001",
+      "PREFLIGHT-TRANSACTION-002",
+      "PREFLIGHT-TRANSACTION-003"
+    ]
+  },
+  "schema_version": "1.0",
+  "tests": [
+    "tests/test_preflight_v2_diagnostics.py",
+    "tests/test_preflight_v2_orchestration.py",
+    "tests/test_preflight_v2_limits.py",
+    "tests/test_preflight_v2_cli_mcp.py"
+  ]
+}

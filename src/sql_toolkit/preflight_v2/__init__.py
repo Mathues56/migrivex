@@ -1,0 +1,257 @@
+"""Migrivex preflight V2 (Engine 04).
+
+Core 01 — Migration State: historical structural reconstruction from
+migration text only. Core 02 — Operation Intelligence: semantic
+classification of SQL operations. Core 03 — Impact Analysis: correlation of
+candidate operations with declared dependencies. Core 04 — Compatibility:
+per-dimension compatibility between historical state and candidate
+operations. Core 05 — Integrity: declared constraint and index intelligence,
+including foreign-key target resolution. Core 06 — Lock & Execution Risk:
+documented table-lock, rewrite and scan analysis. Core 07 — Security
+Impact: correlation of a candidate migration with Motor 03 security
+diagnostics and comparison of both snapshots. Nothing in this package
+executes SQL, connects to a database or claims effective or live schema
+state.
+"""
+
+from .compatibility_engine import CompatibilityEngine
+from .compatibility_model import (
+    CompatibilityCoverage,
+    CompatibilityDimension,
+    CompatibilityEvidence,
+    CompatibilityFinding,
+    CompatibilityKnowledge,
+    CompatibilityLimits,
+    CompatibilityReport,
+    CompatibilityStatus,
+    CompatibilityV2Error,
+    TypeCompatibility,
+)
+from .diagnostic_collector import DiagnosticCollector
+from .diagnostic_contract import validate_response
+from .diagnostic_serialization import (
+    DiagnosticResponseLimitError,
+    determinism_signature,
+    serialize_result,
+)
+from .impact_engine import ImpactEngine
+from .impact_model import (
+    ImpactCoverage,
+    ImpactEvidence,
+    ImpactKind,
+    ImpactKnowledge,
+    ImpactLevel,
+    ImpactLimits,
+    ImpactPath,
+    ImpactRelationship,
+    ImpactReport,
+    ImpactV2Error,
+    OperationImpact,
+)
+from .integrity_engine import IntegrityEngine
+from .integrity_model import (
+    ConstraintKind,
+    ConstraintState,
+    IndexState,
+    IntegrityCoverage,
+    IntegrityEvidence,
+    IntegrityFinding,
+    IntegrityKnowledge,
+    IntegrityLimits,
+    IntegrityReport,
+    IntegrityV2Error,
+    ValidationState,
+)
+from .limits import MigrationLimits
+from .lock_engine import LockEngine
+from .lock_model import (
+    ExecutionRiskSignal,
+    LockConflict,
+    LockCoverage,
+    LockEvidence,
+    LockKnowledge,
+    LockLimits,
+    LockMode,
+    LockReport,
+    LockRequirement,
+    LockScope,
+    LockV2Error,
+    OperationLockAnalysis,
+    RewriteRequirement,
+    RewriteStatus,
+    ScanRequirement,
+    ScanStatus,
+)
+from .migration_state import MigrationStateOrchestrator
+from .model import (
+    ColumnState,
+    CoverageState,
+    DomainState,
+    MigrationStateReport,
+    MigrationV2Error,
+    ObjectIdentity,
+    SchemaState,
+    StructuralEvidence,
+    StructuralTransition,
+    SupportState,
+    TableState,
+    TypeReference,
+)
+from .operation_engine import OperationEngine
+from .operation_model import (
+    KnowledgeLevel,
+    OperationCategory,
+    OperationEvidence,
+    OperationKind,
+    OperationRecord,
+    OperationReport,
+    OperationV2Error,
+    TransactionContext,
+)
+from .operation_rules import RuleSignal
+from .preflight_engine import MigrationPreflightEngine
+from .risk_catalog import RiskRule
+from .risk_classifier import RiskClassifier
+from .risk_model import (
+    CORE_NAMES,
+    COVERAGE_DOMAINS,
+    DiagnosticCoverage,
+    DiagnosticLimits,
+    DiagnosticSource,
+    DiagnosticState,
+    PreflightResult,
+    RiskConfidence,
+    RiskDimension,
+    RiskEvidence,
+    RiskFinding,
+    RiskRecommendation,
+    RiskSeverity,
+    RiskV2Error,
+)
+from .security_impact_engine import SecurityImpactEngine
+from .security_impact_model import (
+    SecurityImpactComparison,
+    SecurityImpactCoverage,
+    SecurityImpactDirection,
+    SecurityImpactEvidence,
+    SecurityImpactFinding,
+    SecurityImpactKnowledge,
+    SecurityImpactLimits,
+    SecurityImpactOrigin,
+    SecurityImpactReport,
+    SecurityImpactV2Error,
+    SecuritySnapshotSummary,
+)
+
+__all__ = [
+    "CORE_NAMES",
+    "COVERAGE_DOMAINS",
+    "ColumnState",
+    "CompatibilityCoverage",
+    "CompatibilityDimension",
+    "CompatibilityEngine",
+    "CompatibilityEvidence",
+    "CompatibilityFinding",
+    "CompatibilityKnowledge",
+    "CompatibilityLimits",
+    "CompatibilityReport",
+    "CompatibilityStatus",
+    "CompatibilityV2Error",
+    "ConstraintKind",
+    "ConstraintState",
+    "CoverageState",
+    "DiagnosticCollector",
+    "DiagnosticCoverage",
+    "DiagnosticLimits",
+    "DiagnosticResponseLimitError",
+    "DiagnosticSource",
+    "DiagnosticState",
+    "DomainState",
+    "ExecutionRiskSignal",
+    "ImpactCoverage",
+    "ImpactEngine",
+    "ImpactEvidence",
+    "ImpactKind",
+    "ImpactKnowledge",
+    "ImpactLevel",
+    "ImpactLimits",
+    "ImpactPath",
+    "ImpactRelationship",
+    "ImpactReport",
+    "ImpactV2Error",
+    "IndexState",
+    "IntegrityCoverage",
+    "IntegrityEngine",
+    "IntegrityEvidence",
+    "IntegrityFinding",
+    "IntegrityKnowledge",
+    "IntegrityLimits",
+    "IntegrityReport",
+    "IntegrityV2Error",
+    "KnowledgeLevel",
+    "LockConflict",
+    "LockCoverage",
+    "LockEngine",
+    "LockEvidence",
+    "LockKnowledge",
+    "LockLimits",
+    "LockMode",
+    "LockReport",
+    "LockRequirement",
+    "LockScope",
+    "LockV2Error",
+    "MigrationLimits",
+    "MigrationPreflightEngine",
+    "MigrationStateOrchestrator",
+    "MigrationStateReport",
+    "MigrationV2Error",
+    "ObjectIdentity",
+    "OperationCategory",
+    "OperationEngine",
+    "OperationEvidence",
+    "OperationImpact",
+    "OperationKind",
+    "OperationLockAnalysis",
+    "OperationRecord",
+    "OperationReport",
+    "OperationV2Error",
+    "PreflightResult",
+    "RewriteRequirement",
+    "RewriteStatus",
+    "RiskClassifier",
+    "RiskConfidence",
+    "RiskDimension",
+    "RiskEvidence",
+    "RiskFinding",
+    "RiskRecommendation",
+    "RiskRule",
+    "RiskSeverity",
+    "RiskV2Error",
+    "RuleSignal",
+    "ScanRequirement",
+    "ScanStatus",
+    "SchemaState",
+    "SecurityImpactComparison",
+    "SecurityImpactCoverage",
+    "SecurityImpactDirection",
+    "SecurityImpactEngine",
+    "SecurityImpactEvidence",
+    "SecurityImpactFinding",
+    "SecurityImpactKnowledge",
+    "SecurityImpactLimits",
+    "SecurityImpactOrigin",
+    "SecurityImpactReport",
+    "SecurityImpactV2Error",
+    "SecuritySnapshotSummary",
+    "StructuralEvidence",
+    "StructuralTransition",
+    "SupportState",
+    "TableState",
+    "TransactionContext",
+    "TypeCompatibility",
+    "TypeReference",
+    "ValidationState",
+    "determinism_signature",
+    "serialize_result",
+    "validate_response",
+]

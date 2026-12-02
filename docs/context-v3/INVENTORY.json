@@ -1,0 +1,28 @@
+{
+  "cores": {
+    "01": "task_intelligence",
+    "02": "relevance_ranking",
+    "03": "context_graph",
+    "04": "semantic_compression",
+    "05": "token_budget",
+    "06": "evidence_preservation",
+    "07": "cache_retrieval",
+    "08": "context_assembly"
+  },
+  "coverage_dimensions": 11,
+  "database_modified": false,
+  "engine": "context_optimizer_v3",
+  "entry_points": {
+    "cli": "migrivex context-v3",
+    "mcp": "inspect_context_v3",
+    "python": "sql_toolkit.context_v3.ContextOptimizerV3"
+  },
+  "implementation": "static_analysis_only",
+  "json_schema_version": "1.0",
+  "live_database_verified": false,
+  "modules": 49,
+  "motor": "05",
+  "production_dependencies_added": false,
+  "sql_executed": false,
+  "status": "complete"
+}

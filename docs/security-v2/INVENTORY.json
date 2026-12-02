@@ -1,0 +1,413 @@
+{
+ "motor": "Security Intelligence V2",
+ "release_target": "0.2.0",
+ "source_modules": 37,
+ "test_files": 27,
+ "documentation_files": 2,
+ "source_lines": 7780,
+ "test_lines": 10133,
+ "release_approved": false,
+ "independent_audit_confirmed": false,
+ "modules": [
+  {
+   "file": "src/sql_toolkit/security_v2/__init__.py",
+   "bytes": 388,
+   "lines": 23,
+   "sha256": "2b1cf9b15c10dd6a419e26e71c73c5eeceb37b7c5c7f0eff5ffa62eaaf3ba883"
+  },
+  {
+   "file": "src/sql_toolkit/security_v2/ast_adapter.py",
+   "bytes": 10060,
+   "lines": 353,
+   "sha256": "90b78c2414748f7158380976c75db98602230bf2011a178745c27ef93a5d7115"
+  },
+  {
+   "file": "src/sql_toolkit/security_v2/authorization.py",
+   "bytes": 8523,
+   "lines": 327,
+   "sha256": "0f50f4eb9b63ce76cd4a985c995eb72e0fe5e6c7b1ae6dc6c20084bcba402436"
+  },
+  {
+   "file": "src/sql_toolkit/security_v2/authorization_adapter.py",
+   "bytes": 8696,
+   "lines": 330,
+   "sha256": "fedb51800e41b7358d01e81b34de397f2d9db50048b96cecb73f1e37e018e8d1"
+  },
+  {
+   "file": "src/sql_toolkit/security_v2/authorization_context.py",
+   "bytes": 6399,
+   "lines": 258,
+   "sha256": "322ece91ec7c18e4dbd2e4cbe9c803e8cba5ff9d9fd3991c3030a967d8b7a3cf"
+  },
+  {
+   "file": "src/sql_toolkit/security_v2/change_engine.py",
+   "bytes": 4275,
+   "lines": 162,
+   "sha256": "180f23afe97b2a2e1400110f3053d02947cb58e579c620b8c61e83f43a5b33ab"
+  },
+  {
+   "file": "src/sql_toolkit/security_v2/change_model.py",
+   "bytes": 1469,
+   "lines": 56,
+   "sha256": "e93c40ee5ded15015a03cf024be399346a90d580a245a1c69f957383d71e0df0"
+  },
+  {
+   "file": "src/sql_toolkit/security_v2/change_rules.py",
+   "bytes": 9097,
+   "lines": 387,
+   "sha256": "b1b61ecb570f090b74db9a1159724435ed4ae227bf8ca5d00ce823bd0b4ba28d"
+  },
+  {
+   "file": "src/sql_toolkit/security_v2/cli.py",
+   "bytes": 4559,
+   "lines": 203,
+   "sha256": "4e9b7fdf987b9d20abdaa4310be16beb5c9922f3deb1313b20c81910f1797900"
+  },
+  {
+   "file": "src/sql_toolkit/security_v2/default_adapter.py",
+   "bytes": 4040,
+   "lines": 158,
+   "sha256": "77005d624ced76ff136898ebb0fa47142f9f24c2a83f4becf2492e067a7501e9"
+  },
+  {
+   "file": "src/sql_toolkit/security_v2/default_privileges.py",
+   "bytes": 3384,
+   "lines": 130,
+   "sha256": "9264b0c47613faf60f5035a8c89a2a47568236a3c56a6a31c2923fed5b2c68e2"
+  },
+  {
+   "file": "src/sql_toolkit/security_v2/diagnostic_catalog.py",
+   "bytes": 3220,
+   "lines": 138,
+   "sha256": "c2ac033687892069c4f973bbf9deefcc3d7c208ce8b60d20b8618608ecd7bef6"
+  },
+  {
+   "file": "src/sql_toolkit/security_v2/diagnostic_model.py",
+   "bytes": 3091,
+   "lines": 111,
+   "sha256": "cf1f3d3b5011657e8a6547d50eed9e30e12c5443109937252ff314769eada823"
+  },
+  {
+   "file": "src/sql_toolkit/security_v2/diagnostic_serialization.py",
+   "bytes": 5555,
+   "lines": 214,
+   "sha256": "3e2ffdf1b13e91c17c1a4274150722e0634ac9bb580dade7a56d43a83272aed7"
+  },
+  {
+   "file": "src/sql_toolkit/security_v2/diagnostics.py",
+   "bytes": 5488,
+   "lines": 224,
+   "sha256": "1374bef28064d39c9e39d4ed29837753cf3d02b21ef71d2b30c65899218fcc61"
+  },
+  {
+   "file": "src/sql_toolkit/security_v2/expressions.py",
+   "bytes": 1351,
+   "lines": 55,
+   "sha256": "17eb21c6828481c53ec9608e9fb2b36f8993d35a547fadb2886e024c7fccba67"
+  },
+  {
+   "file": "src/sql_toolkit/security_v2/file_safety.py",
+   "bytes": 4381,
+   "lines": 191,
+   "sha256": "54e438fcc0ab68b37b8eac588f934c36273b13c9a68eac8347b61adeaef7d996"
+  },
+  {
+   "file": "src/sql_toolkit/security_v2/limits.py",
+   "bytes": 3289,
+   "lines": 122,
+   "sha256": "034b25a710686fc18e0fbc99fc989432abd0a219aa4ebd144ca9145078a9a2f5"
+  },
+  {
+   "file": "src/sql_toolkit/security_v2/mcp_adapter.py",
+   "bytes": 3362,
+   "lines": 133,
+   "sha256": "ceed06014305dad257fb862f96e95ae0b750fe112c72fbf50d9ac70d832e06c1"
+  },
+  {
+   "file": "src/sql_toolkit/security_v2/model.py",
+   "bytes": 3259,
+   "lines": 126,
+   "sha256": "2c1f4f20467c860489c20f97f062a0b09abebe6df14682cb0cd55d9accfcf9a0"
+  },
+  {
+   "file": "src/sql_toolkit/security_v2/object_adapter.py",
+   "bytes": 10820,
+   "lines": 418,
+   "sha256": "973e4a5915b57e24b6ee009cc8681f6cd0ae0fff0acebcc3791a8abacfdc31cd"
+  },
+  {
+   "file": "src/sql_toolkit/security_v2/object_identity.py",
+   "bytes": 1934,
+   "lines": 98,
+   "sha256": "2d9047a38ac46be8a9d323191725b91a411fa826b4eb1cc420080fbfce9da196"
+  },
+  {
+   "file": "src/sql_toolkit/security_v2/object_rules.py",
+   "bytes": 5582,
+   "lines": 192,
+   "sha256": "8a26c81f46567abab3a565e295cc67876ba6548ac0225fce6b1bc52ac6646dce"
+  },
+  {
+   "file": "src/sql_toolkit/security_v2/object_security.py",
+   "bytes": 7461,
+   "lines": 278,
+   "sha256": "e1e7fbefa0cdaa5c6d95a035763ec5131bbb7307dadf1e1d9c5afaba410d1b49"
+  },
+  {
+   "file": "src/sql_toolkit/security_v2/policy_adapter.py",
+   "bytes": 6857,
+   "lines": 263,
+   "sha256": "1bd9673dbf856d0bb1bcfea3951782ba52d27ac2b0c9336da753ed039066a4b4"
+  },
+  {
+   "file": "src/sql_toolkit/security_v2/policy_composition.py",
+   "bytes": 6653,
+   "lines": 256,
+   "sha256": "c25797ee755b6745711b9f323f3de5b83e5b94e360891f2a990f40369f754d61"
+  },
+  {
+   "file": "src/sql_toolkit/security_v2/privileges.py",
+   "bytes": 6773,
+   "lines": 251,
+   "sha256": "b72314ad2ed582004f003d291eed05a65276ab309ad6c8bd0c24be203b1b35ed"
+  },
+  {
+   "file": "src/sql_toolkit/security_v2/project_loader.py",
+   "bytes": 3618,
+   "lines": 127,
+   "sha256": "1efc6d97049813df276a32a4bd0b65e26fc057f5df4c8fb3128c1cabdae90aa0"
+  },
+  {
+   "file": "src/sql_toolkit/security_v2/rls.py",
+   "bytes": 9386,
+   "lines": 365,
+   "sha256": "617338e2434b489e6c7cb1964a7e7c0fbd41266f008a2a37b4cac0ada006e784"
+  },
+  {
+   "file": "src/sql_toolkit/security_v2/rls_validation.py",
+   "bytes": 9248,
+   "lines": 331,
+   "sha256": "ad48ee860e05b924ef91b7ae9e115ccdee9d14347e72b226dccb76deedd5f279"
+  },
+  {
+   "file": "src/sql_toolkit/security_v2/state.py",
+   "bytes": 6408,
+   "lines": 251,
+   "sha256": "9e59675b2a31a41f370d77db25de053368b203471cda5f68706cb4b2c27ee446"
+  },
+  {
+   "file": "src/sql_toolkit/security_v2/supabase_context.py",
+   "bytes": 2247,
+   "lines": 85,
+   "sha256": "f8d48e73448eece260fd66a0340e018f1386cf35c4946668124e85af022df2a5"
+  },
+  {
+   "file": "src/sql_toolkit/security_v2/supabase_rules.py",
+   "bytes": 4081,
+   "lines": 175,
+   "sha256": "7db3da1fd22d3e84ca1488518232104b6c64e5bca66db5ff5cd3363661a945d2"
+  },
+  {
+   "file": "src/sql_toolkit/security_v2/supabase_security.py",
+   "bytes": 6310,
+   "lines": 224,
+   "sha256": "797f35c8d7cd0bba356d2cb9e59dfa2fd0eab8c6df79d12c58e741305659333a"
+  },
+  {
+   "file": "src/sql_toolkit/security_v2/validation_contract.py",
+   "bytes": 8031,
+   "lines": 278,
+   "sha256": "6bf3b415aeb066a76c41a7c4f960ff18441bdb65d3831fa17cb46ac0b1fc9637"
+  },
+  {
+   "file": "src/sql_toolkit/security_v2/validation_engine.py",
+   "bytes": 12191,
+   "lines": 411,
+   "sha256": "b1a0ec6094e3e35308785a835f84c5a592a0f2f684aa1a34123ea4837a79ea6d"
+  },
+  {
+   "file": "src/sql_toolkit/security_v2/validation_model.py",
+   "bytes": 2051,
+   "lines": 76,
+   "sha256": "6009ea5ae950c555a70d816f1151eb0f29d44fbb32d5c96c204288ba4c67e94d"
+  }
+ ],
+ "tests": [
+  {
+   "file": "tests/test_security_v2_ast_adapter.py",
+   "bytes": 12401,
+   "lines": 389,
+   "sha256": "b13d2c26a3d83df111023f1c4d871f31a583a93adcc5fbb61bd46536ae0e0ced"
+  },
+  {
+   "file": "tests/test_security_v2_authorization.py",
+   "bytes": 10302,
+   "lines": 398,
+   "sha256": "999b929ad1c2ea6d4899f1cd27f48e7deb32fb600462103553ab65e7cbfa6b27"
+  },
+  {
+   "file": "tests/test_security_v2_authorization_adapter.py",
+   "bytes": 11047,
+   "lines": 400,
+   "sha256": "5ac66d8113d9a9acb4e251baf43d70bcf1a161984c58d1178c7646777b2cea0b"
+  },
+  {
+   "file": "tests/test_security_v2_authorization_context.py",
+   "bytes": 10823,
+   "lines": 448,
+   "sha256": "5fa426824bfbe811691151890ef776a0c4381fbff28e2cfcb174c9890f5adb19"
+  },
+  {
+   "file": "tests/test_security_v2_changes.py",
+   "bytes": 13091,
+   "lines": 535,
+   "sha256": "7e303232ecbcec798b58e2e3c3db3217e32d2a50454da2afac31cc289da53779"
+  },
+  {
+   "file": "tests/test_security_v2_cli.py",
+   "bytes": 6898,
+   "lines": 292,
+   "sha256": "201931e2bb4ee452f03a812ea28f1eb2776d7c464106ecb113a4e7a3bfcf0e06"
+  },
+  {
+   "file": "tests/test_security_v2_contract_hardening.py",
+   "bytes": 6841,
+   "lines": 286,
+   "sha256": "dc75c1d1506a826473565631f64d39e08c34cd0051999e9073e7234abe0b248c"
+  },
+  {
+   "file": "tests/test_security_v2_defaults.py",
+   "bytes": 6610,
+   "lines": 232,
+   "sha256": "0d8c52d7934dbdd5fb301a50324189dec83d5ad9733e31f6c29265bce8890d0a"
+  },
+  {
+   "file": "tests/test_security_v2_diagnostics.py",
+   "bytes": 16163,
+   "lines": 665,
+   "sha256": "b40439a5914ebaac893cbcdd1b98b3e3de1028dadf5d58bf1a2ec507a8b49eec"
+  },
+  {
+   "file": "tests/test_security_v2_evidence_provenance.py",
+   "bytes": 5350,
+   "lines": 237,
+   "sha256": "cf014891aca752223dbabdaa92f502cf666015aff6fa9356468e779a2a5836c5"
+  },
+  {
+   "file": "tests/test_security_v2_expressions.py",
+   "bytes": 4678,
+   "lines": 200,
+   "sha256": "03447eb7e819f2bb9016b5e1d35172fe175226b282a5d57a8619986f342c819c"
+  },
+  {
+   "file": "tests/test_security_v2_file_safety.py",
+   "bytes": 6958,
+   "lines": 280,
+   "sha256": "e71da272993eb4c5d1382f0022881429170fdad26b9e6cb9f1518a2891b62a7d"
+  },
+  {
+   "file": "tests/test_security_v2_foundation.py",
+   "bytes": 6547,
+   "lines": 234,
+   "sha256": "5d6ff79c91b4b7989cef761546fafce0ad8d1f4adb35ab7c9c05462a25fd1f19"
+  },
+  {
+   "file": "tests/test_security_v2_mcp.py",
+   "bytes": 5137,
+   "lines": 227,
+   "sha256": "556e92bf54d9d5daded3bfb3395c7a1c4a453a7d9bb4548a9806f9df3dc893c4"
+  },
+  {
+   "file": "tests/test_security_v2_objects.py",
+   "bytes": 19602,
+   "lines": 784,
+   "sha256": "88c926995d307f749b2a8f34144f02659973e9735a3320ef47f6ca9b8c8f935c"
+  },
+  {
+   "file": "tests/test_security_v2_parser_limits.py",
+   "bytes": 5746,
+   "lines": 248,
+   "sha256": "0f3f5f8b217cbb0aa050681befb8d09e852e60463418691935587a98fc4cec52"
+  },
+  {
+   "file": "tests/test_security_v2_policy_adapter.py",
+   "bytes": 10370,
+   "lines": 407,
+   "sha256": "6d4c89fcc4a0075ec97374eb4718697fff3f10898f52a3d2da83e0dc626a7c30"
+  },
+  {
+   "file": "tests/test_security_v2_policy_composition.py",
+   "bytes": 10477,
+   "lines": 444,
+   "sha256": "a0b3070f1be55f32faae650ac2eb764d583b989a1c8a82dd8bd3088c3d9bea8b"
+  },
+  {
+   "file": "tests/test_security_v2_policy_lifecycle.py",
+   "bytes": 6922,
+   "lines": 307,
+   "sha256": "5bbe5c5269c16dbf79a20c9f4f63e4aa8badbe738d16b7d34a0fd97c80cac5ab"
+  },
+  {
+   "file": "tests/test_security_v2_privileges.py",
+   "bytes": 10161,
+   "lines": 408,
+   "sha256": "88a1e01de7fb93f33abcac80faf5dc1274a55d3c8ac7a33041cc6e575e64e85d"
+  },
+  {
+   "file": "tests/test_security_v2_resource_accounting.py",
+   "bytes": 6529,
+   "lines": 278,
+   "sha256": "f6ef5723161e44c68c1872bb424c2b7e62d77b9f4fbff014eaa5284d890e7d3b"
+  },
+  {
+   "file": "tests/test_security_v2_rls.py",
+   "bytes": 9237,
+   "lines": 378,
+   "sha256": "98b8872ef4dd0696c8333b4762e45666eaff4d1c6c8b662bb36d73629d02d22a"
+  },
+  {
+   "file": "tests/test_security_v2_rls_validation.py",
+   "bytes": 8377,
+   "lines": 362,
+   "sha256": "a04887d3f073dc33db47b7564f25870b21e4cea18e4bfa73bb4626e70072aa43"
+  },
+  {
+   "file": "tests/test_security_v2_semantic_contract.py",
+   "bytes": 4738,
+   "lines": 192,
+   "sha256": "fc81d5179bfdb921e642148f2dc061da00608c369ba9b61d38772876e8d0e862"
+  },
+  {
+   "file": "tests/test_security_v2_state.py",
+   "bytes": 10744,
+   "lines": 378,
+   "sha256": "85d2520a9248c2b04ed80e20284b8502440f1244897ca8ca05c06ea63d98e2ab"
+  },
+  {
+   "file": "tests/test_security_v2_supabase.py",
+   "bytes": 12991,
+   "lines": 554,
+   "sha256": "73532d1f133e497635665bfb9287e87b3335640a4f2858aa37ac4453d10c4142"
+  },
+  {
+   "file": "tests/test_security_v2_validation.py",
+   "bytes": 13814,
+   "lines": 570,
+   "sha256": "3035571f976ddf4f1965325f6ed7066210c2fdb86085c045abfe244b372253a8"
+  }
+ ],
+ "documentation": [
+  {
+   "file": "docs/security-v2/ARCHITECTURE.md",
+   "bytes": 2452,
+   "lines": 112,
+   "sha256": "6fc5b79b880b905f3429b56f2a51e58c9a0f185853fcf77ee2b297e22bd2feda"
+  },
+  {
+   "file": "docs/security-v2/LIMITATIONS.md",
+   "bytes": 2068,
+   "lines": 86,
+   "sha256": "01aac4ef4f2f511d0ad475e7485a3388527a51aa80419fe355beccf93d7e3752"
+  }
+ ]
+}

@@ -60,11 +60,13 @@ A ferramenta foi desenvolvida para reduzir investigacoes repetitivas sem executa
 | Source Location Intelligence | Linha, coluna e offset verificados pelo parser |
 | Dependency Graph | Relacionamentos entre objetos |
 | Context Optimizer | Contexto com limite de caracteres |
-| Error Intelligence | Classificacao de erros SQLSTATE |
+| Error Intelligence V2 | Classificacao, causa raiz, correlacao e resolucao |
 | Security Engine | Analise de declaracoes de seguranca |
 | Error Memory | Historico local de investigacoes |
 | Incremental Cache | Reutilizacao de analises (schema V2) |
 | Migration Preflight | Inspecao estatica de riscos |
+| Migration Preflight V2 | Inteligencia consolidada de risco e diagnosticos (oito nucleos) |
+| Context Optimizer V3 | Inteligencia de tarefas, ranking, expansao, compressao e orcamento de tokens |
 | Docker Doctor | Diagnostico de infraestrutura |
 
 ### PostgreSQL AST V2
@@ -100,6 +102,31 @@ A ferramenta foi desenvolvida para reduzir investigacoes repetitivas sem executa
 
 O grafo representa declaracoes encontradas nas migrations, nao o estado atual de um banco de dados em producao.
 
+Veja [docs/architecture/dependency-graph-v2.md](docs/architecture/dependency-graph-v2.md)
+para o modelo, a matriz de rastreabilidade PostgreSQL/NetworkX e a
+complexidade medida.
+
+### Security Intelligence V2
+
+O motor Security Intelligence V2 faz revisao estatica de configuracao de
+seguranca *declarada* nas migrations historicas:
+
+- **Security State Core** — identidades explicitas de objetos, controle de
+  geracoes e tratamento conservador de migrations incompletas.
+- **Authorization Core** — declaracoes e atributos de roles, memberships,
+  privilegios de objeto e de coluna, privilegios padrao.
+- **RLS Semantic Core** — ciclo de vida de policies, classificacao de
+  comando/modo e composicao limitada de predicados.
+- **Cores de objeto, Supabase e mudancas** — atributos de seguranca de
+  funcoes e views, declaracoes especificas de Supabase e transicoes
+  relevantes de seguranca entre estados de migration.
+- **Contratos de diagnostico, validacao e evidencia** — identificadores
+  estaveis de regra, serializacao limitada e proveniencia por atributo.
+
+Nunca executa SQL e nunca verifica permissoes efetivas em um banco real.
+Consulte [Seguranca](#seguranca) e
+[docs/security-v2/LIMITATIONS.md](docs/security-v2/LIMITATIONS.md).
+
 ## Primeiros passos
 
 Instalacao a partir de wheel ou checkout:
@@ -123,6 +150,7 @@ O comando oficial e `migrivex`. A sintaxe original de subcomandos foi mantida:
     migrivex diagnose  --sqlstate 42P01 --target orders --project examples/demo-shop
     migrivex security  orders --project examples/demo-shop
     migrivex preflight --project examples/demo-shop --file supabase/migrations/0001_initial.sql
+    migrivex preflight-v2 --project . --candidate migrations/0003_change.sql
     migrivex memory    init --project examples/demo-shop
     migrivex doctor
 
@@ -155,8 +183,44 @@ Ferramentas disponiveis:
 - search_dependencies
 - inspect_security
 - preflight_migration
+- inspect_impact — dependentes potenciais de um objeto a partir das
+  migrations historicas (`target`, `depth` e `limit` opcionais)
+- inspect_cycles — ciclos de dependencia (SCCs) no projeto
+- inspect_security_v2 — configuracao de seguranca declarada e mudancas
+  historicas (`profile` e `limit` opcionais)
+- inspect_preflight_v2 — preflight estatico consolidado sobre o historico
+  declarado e um candidato (`candidate`, `postgres_version` e `limit`
+  opcionais)
 
-As seis ferramentas foram testadas com Claude Code e DeepSeek.
+### `inspect_security_v2`
+
+A ferramenta revisa a configuracao de seguranca *declarada* — atributos de
+roles, privilegios de objeto e coluna, ciclo de vida de policies RLS,
+atributos de seguranca de funcoes/views e declaracoes especificas de
+Supabase — alem das mudancas historicas feitas pelas migrations.
+
+Parametros:
+
+| Nome | Tipo | Significado |
+| --- | --- | --- |
+| `profile` | string | Perfil de ambiente declarado: `unknown`, `postgresql`, `supabase_managed` ou `supabase_self_hosted`. Padrao `unknown`. |
+| `limit` | inteiro | Maximo de achados retornados, `1..1000`. Padrao `100`. |
+
+Exemplo (requisicao de cliente MCP):
+
+    {"name": "inspect_security_v2",
+     "arguments": {"profile": "supabase_managed", "limit": 50}}
+
+A resposta sempre declara `scope: "historical_migrations"` e o estado de
+cobertura parcial. Nunca afirma verificar permissoes efetivas em um banco
+real.
+
+**Cobertura parcial.** Quando um limite de parse, bytes, arquivos ou
+declaracoes interrompe a analise, a resposta e marcada como `truncated`
+com `reasons` explicitas (por exemplo `byte_limit`, `file_limit`,
+`edge_limit`). Um resultado truncado nunca e apresentado como completo.
+
+As nove ferramentas foram exercitadas via transporte stdio.
 
 ## Validacao tecnica
 
@@ -172,13 +236,36 @@ As seis ferramentas foram testadas com Claude Code e DeepSeek.
 
 Resultados registrados no ambiente de desenvolvimento:
 
-- **156 verificacoes automatizadas aprovadas.**
-  - 93 selftests dos motores (`migrivex selftest`).
-  - 11 testes de protocolo MCP.
-  - 52 testes `unittest`: localizacao, cobertura estrutural, invalidacao de
-    cache, suite de regressao e 7 testes de empacotamento/instalacao isolada
-    e isolamento de caminhos adicionados para o release 0.1.1.
-- 6 ferramentas MCP, exercitadas via transporte stdio.
+- **2.226 verificacoes automatizadas aprovadas.**
+  - 103 selftests dos motores (`migrivex selftest`).
+  - 63 testes de protocolo MCP via transporte stdio, cobrindo as doze
+    ferramentas (incluindo `inspect_impact`, `inspect_cycles`,
+    `inspect_security_v2`, `inspect_preflight_v2`, `inspect_context_v3` e
+    `diagnose_error_v2`) com consistencia, limites de resposta, rejeicao de
+    caminhos e garantias de nao alegar estado real.
+  - 2.060 testes `unittest`: localizacao, cobertura estrutural,
+    invalidacao de cache, suite de regressao, empacotamento/isolamento de
+    caminhos, testes do Dependency Graph V2, hardening (auditorias C01-C09,
+    H01-H09 e bloqueadores F01-F08, R01-R04), as suites do Security
+    Intelligence V2, 128 testes do Migration Preflight V2 (diagnosticos,
+    orquestracao, limites e CLI/MCP) 84 testes de inteligencia de tarefas do
+    Context Optimizer V3, 80 testes de relevancia e ranking (BM25,
+    PageRank personalizado, RRF, correspondencia exata, integracao) e 60
+    testes de grafo de contexto (direcao, profundidade, caminhos, orcamento,
+    ciclos, contexto obrigatorio e regressoes da auditoria do Core 02), 68
+    testes de compressao semantica (fatos, modos, deduplicacao, perdas,
+    evidencias e metricas em bytes), 58 testes de orcamento de tokens
+    (modos de contagem, aritmetica de reservas, selecao, verificacao) e 42
+    testes de preservacao de evidencias (registro, proveniencia, verificacao
+    de requisitos, atribuicao de perdas, preservacao de conflitos,
+    integridade de referencias) e 59 testes de cache e recuperacao
+    (fingerprints, store atomico, invalidacao, recuperacao de corrupcao,
+    paginacao, cursores obsoletos, equivalencia cold/warm) e 29 testes de
+    montagem de contexto (orquestracao, contrato JSON, serializacao,
+    equivalencia cold/warm, tokenizador indisponivel), 105 testes de Error
+    Intelligence V2 (Cores 01-06), 84 testes (Cores 07-08) e 13 testes de
+    integracao entre motores.
+- 12 ferramentas MCP, exercitadas via transporte stdio.
 - Cache incremental no schema V2 com invalidacao explicita.
 - Limites de contexto em caracteres validados.
 - Nenhum comando PostgreSQL executado durante a analise.
@@ -199,11 +286,30 @@ Declaracoes historicas nao comprovam permissoes efetivas.
 
 Uma migration sem alertas nao possui garantia de execucao segura.
 
+O Migrivex nao garante a seguranca de um banco de dados. Ele analisa apenas
+o texto SQL presente nos arquivos de migration.
+
+- Nunca executa SQL e nunca abre conexao com um banco.
+- Nunca verifica permissoes efetivas, aplicacao de RLS, heranca de roles ou
+  comportamento de `BYPASSRLS` em um servidor real.
+- Privilegios e policies sao reportados como *declarados* nas migrations,
+  nao como *efetivos* em nenhum banco em execucao.
+- Expressoes complexas de policy nao sao avaliadas; apenas uma
+  classificacao limitada e conservadora e tentada.
+- A cobertura e parcial por design: comandos nao suportados sao expostos, e
+  a reconstrucao historica incompleta e reportada.
+
+Consulte [docs/security-v2/LIMITATIONS.md](docs/security-v2/LIMITATIONS.md)
+para a lista completa de limitacoes semanticas e de recursos.
+
 Consulte [SECURITY.md](SECURITY.md) para o modelo de ameacas e riscos residuais.
 
 ## Status
 
-O Migrivex 0.1.1 e uma versao inicial de desenvolvimento.
+O Migrivex 0.2.0 e uma versao inicial de desenvolvimento. Ela contem seis
+motores estaticos integrados: PostgreSQL AST V2, Dependency Graph V2, Security
+Intelligence V2, Migration Preflight V2, Context Optimizer V3 e Error
+Intelligence V2.
 
 - Apenas analise estatica; nenhum SQL e executado e nenhum banco e acessado.
 - A cobertura e ampla, mas nao exaustiva (ver objetos `coverage: "limited"`).

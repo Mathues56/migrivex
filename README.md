@@ -65,13 +65,16 @@ Recorded test results from the synthetic Demo Shop project.
 | Project Resolver | Automatic migration discovery |
 | PostgreSQL AST | Structural SQL analysis (V2) |
 | Source Location Intelligence | Parser-verified line, column and offset |
-| Dependency Graph | Object relationships |
+| Dependency Graph | Object relationships (V2: SCCs, topology, impact) |
 | Context Optimizer | Budget-controlled context |
-| Error Intelligence | SQLSTATE classification |
+| Error Intelligence V2 | SQLSTATE classification, root cause, correlation and resolution |
 | Security Engine | Historical security declarations |
+| Security Intelligence V2 | Declared authorization, RLS lifecycle, Supabase |
 | Error Memory | Local investigation history |
 | Incremental Cache | Reuse unchanged migration analysis (schema V2) |
 | Migration Preflight | Static migration risk inspection |
+| Migration Preflight V2 | Eight-core consolidated risk & diagnostic intelligence |
+| Context Optimizer V3 | Task intelligence, ranking, expansion, compression and token budgeting |
 | Docker Doctor | Read-only infrastructure diagnostics |
 
 ### PostgreSQL AST V2
@@ -90,16 +93,81 @@ Recorded test results from the synthetic Demo Shop project.
 
 ## Validation
 
-- **156 automated checks passed locally.**
-  - 93 engine selftests (`migrivex selftest`).
-  - 11 MCP protocol tests.
-  - 52 `unittest` tests: source location, structural coverage, cache
-    invalidation, the regression suite, and 7 packaging/isolated-install
-    and path-isolation tests added for the 0.1.1 release.
-- 6 MCP tools, exercised over the stdio transport.
+- **2,226 automated checks passed locally.**
+  - 103 engine selftests (`migrivex selftest`), including 10 Dependency
+    Graph V2 structural checks.
+  - 63 MCP protocol tests over the stdio transport, covering all twelve
+    tools (including `inspect_impact`, `inspect_cycles`,
+    `inspect_security_v2`, `inspect_preflight_v2`, `inspect_context_v3` and
+    `diagnose_error_v2`) with completeness, condensation consistency,
+    construction accounting, response bounding, path rejection and the
+    no-live-claim guarantees.
+  - 2,060 `unittest` tests: source location, structural coverage, cache
+    invalidation, regression suite, packaging/path isolation, Dependency
+    Graph V2 tests, the hardening audits (C01–C09, H01–H09, F01–F08,
+    R01–R04), the Security Intelligence V2 suites, 128 Migration
+    Preflight V2 tests (diagnostics, orchestration, limits, CLI/MCP), 84
+    Context Optimizer V3 task-intelligence tests, 80 relevance/ranking tests
+    (BM25, personalized PageRank, RRF, exact matching, integration), 60
+    context-graph tests (expansion direction, depth, paths, budgets, cycles,
+    mandatory context and Core 02 audit regressions), 68 semantic-
+    compression tests (facts, modes, deduplication, loss accounting,
+    evidence and byte metrics), 58 token-budget tests (counting modes,
+    reservation arithmetic, selection, verification), 42 evidence-
+    preservation tests (registry, provenance, requirement verification,
+    loss attribution, conflict preservation, reference integrity), 59
+    cache/retrieval tests (fingerprints, atomic store, invalidation,
+    corruption recovery, pagination, stale cursors, cold/warm equivalence),
+    29 context-assembly tests (orchestration, JSON contract, serialization,
+    cold/warm equivalence, tokenizer-unavailable), 105 Error Intelligence V2
+    Cores 01–06 tests, 84 Cores 07–08 tests, and 13 cross-engine
+    integration tests.
+- 12 MCP tools (the original six plus `inspect_impact`, `inspect_cycles`,
+  `inspect_security_v2`, `inspect_preflight_v2`, `inspect_context_v3` and
+  `diagnose_error_v2`), exercised over the stdio transport.
 - Incremental cache schema V2 with explicit invalidation.
 - Character-budget enforcement validated.
 - No PostgreSQL execution during analysis.
+
+### Dependency Graph V2
+
+`dependency_graph_v2.py` turns the relationship index into a structural
+graph layer:
+
+- Structural identities (no OIDs), conservative resolution, and typed
+  relationships including column-level foreign keys.
+- Multi-relationship graph with forward/reverse adjacency and shared edge
+  records; state edges (RLS, ownership) never form structural cycles.
+- Iterative BFS, bidirectional shortest paths, Kosaraju SCCs,
+  condensation and dependency-first topological ordering — all bounded
+  and explicitly reporting `truncated` with reasons.
+- Impact analysis that reports *potential* dependents from historical
+  migrations, never guarantees about a live database.
+
+See [docs/architecture/dependency-graph-v2.md](docs/architecture/dependency-graph-v2.md)
+for the model, the PostgreSQL/NetworkX traceability matrix, and measured
+complexity.
+
+### Security Intelligence V2
+
+The Security Intelligence V2 engine performs static review of *declared*
+security configuration across historical migrations:
+
+- **Security State Core** — explicit object identities, generation tracking
+  and conservative handling of incomplete migrations.
+- **Authorization Core** — role declarations and attributes, memberships,
+  object and column privileges, default privileges.
+- **RLS Semantic Core** — policy lifecycle, command/mode classification and
+  bounded predicate composition.
+- **Object / Supabase / Change cores** — function and view security
+  attributes, Supabase-specific declarations, and security-relevant
+  transitions between migration states.
+- **Diagnostic, validation and evidence contracts** — stable rule
+  identifiers, bounded serialization and attribute-level provenance.
+
+It never executes SQL and never verifies effective permissions on a live
+database. See [Security](#security) and
+[docs/security-v2/LIMITATIONS.md](docs/security-v2/LIMITATIONS.md).
 
 ## Quick Start
 
@@ -128,6 +196,9 @@ The official command is `migrivex`. It keeps the original subcommand syntax:
     migrivex diagnose  --sqlstate 42P01 --target orders --project examples/demo-shop
     migrivex security  orders --project examples/demo-shop
     migrivex preflight --project examples/demo-shop --file supabase/migrations/0001_initial.sql
+    migrivex preflight-v2 --project . --candidate migrations/0003_change.sql
+    migrivex context-v3 --project . --query orders
+    migrivex diagnose-v2 --sqlstate 42P01 --target public.orders
     migrivex memory    init --project examples/demo-shop
     migrivex doctor
 
@@ -187,7 +258,7 @@ The graph represents historical migration declarations, not verified live databa
 
 Animated replay of validated Claude Code integration results.
 
-Six tools are currently available:
+Twelve tools are currently available:
 
 - project_summary
 - inspect_context
@@ -195,6 +266,46 @@ Six tools are currently available:
 - search_dependencies
 - inspect_security
 - preflight_migration
+- inspect_impact — potential dependents of an object from historical
+  migrations (`target`, optional `depth`, `limit`)
+- inspect_cycles — dependency cycles (SCCs) across the project
+- inspect_security_v2 — declared security configuration and historical
+  changes (`profile`, optional `limit`)
+- inspect_preflight_v2 — consolidated static migration preflight over the
+  project's declared history and one candidate (`candidate`, optional
+  `postgres_version`, `limit`)
+- inspect_context_v3 — bounded, verified context for a query
+  (`query`, optional `token_budget`, `use_cache`)
+- diagnose_error_v2 — static diagnosis of one reported error over the
+  authorized project (`sqlstate`, `message`, `target`)
+
+### `inspect_security_v2`
+
+The Security Intelligence V2 tool reviews *declared* security
+configuration — role attributes, object and column privileges, RLS policy
+lifecycle, function/view security attributes and Supabase-specific
+declarations — plus the historical changes made by migrations.
+
+Arguments:
+
+| Name | Type | Meaning |
+| --- | --- | --- |
+| `profile` | string | Declared environment profile: `unknown`, `postgresql`, `supabase_managed` or `supabase_self_hosted`. Defaults to `unknown`. |
+| `limit` | integer | Maximum findings returned, `1..1000`. Defaults to `100`. |
+
+Example (MCP client request):
+
+    {"name": "inspect_security_v2",
+     "arguments": {"profile": "supabase_managed", "limit": 50}}
+
+The response always states `scope: "historical_migrations"` and the
+partial-coverage state. It never claims to verify effective permissions
+on a live database.
+
+**Partial coverage.** When a parse, byte, file or declaration limit stops
+the analysis, the response is marked `truncated` with explicit `reasons`
+(for example `byte_limit`, `file_limit`, `edge_limit`). A truncated result
+never masquerades as complete.
 
 ## Benchmarks
 
@@ -235,11 +346,34 @@ Historical declarations do not establish effective permissions or live database 
 
 A clean preflight result does not guarantee safe execution.
 
+Migrivex is not a database security guarantee. It analyzes the SQL text
+present in migration files, nothing more.
+
+- It never runs SQL and never opens a database connection.
+- It never verifies effective permissions, row-level security enforcement,
+  role inheritance or `BYPASSRLS` behavior on a live server.
+- Privileges and policies are reported as *declared* in the migrations, not
+  as *effective* in any running database.
+- Complex policy expressions are not evaluated; only a bounded, conservative
+  classification is attempted.
+- Coverage is partial by design: unsupported statements are surfaced rather
+  than silently ignored, and incomplete historical replay is reported.
+
+A clean preflight-v2 result means no finding was observed and every
+coverage domain completed within the model; it is never an upper bound on
+the risk of the migration.
+
+See [docs/security-v2/LIMITATIONS.md](docs/security-v2/LIMITATIONS.md) and
+[docs/preflight-v2/LIMITATIONS.md](docs/preflight-v2/LIMITATIONS.md) for
+the full lists of known semantic and resource limitations.
+
 See [SECURITY.md](SECURITY.md) for the threat model and residual risks.
 
 ## Project Status
 
-Migrivex 0.1.1 is an initial development release.
+Migrivex 0.2.0 is an initial development release. It contains six integrated
+static engines: PostgreSQL AST V2, Dependency Graph V2, Security Intelligence
+V2, Migration Preflight V2, Context Optimizer V3 and Error Intelligence V2.
 
 - Static analysis only; no SQL is executed and no database is contacted.
 - Coverage is broad but not exhaustive (see `coverage: "limited"` objects).

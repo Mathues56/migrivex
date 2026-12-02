@@ -34,13 +34,13 @@ Guidance for AI coding agents working in this repository.
 ## Verification commands
 
     .\.venv-audit\Scripts\python.exe -m ruff check src scripts tests --force-exclude
-    .\.venv-audit\Scripts\python.exe -m bandit -r src
-    .\.venv\Scripts\python.exe src/sql_toolkit/cli.py selftest
+    .\.venv-audit\Scripts\python.exe scripts/check_bandit.py
+    .\.venv\Scripts\python.exe -m sql_toolkit selftest
     .\.venv\Scripts\python.exe scripts/test_mcp.py
     .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 
-Expected: Ruff clean; Bandit 4 low findings (reviewed); selftest 93/93;
-MCP 11/11; unittest 52 passing.
+Expected: Ruff clean; Bandit 5 low findings (reviewed, `scripts/check_bandit.py`);
+selftest 103/103; MCP 38/38 over nine tools; unittest 920 passing.
 
 ## Invariants to preserve
 

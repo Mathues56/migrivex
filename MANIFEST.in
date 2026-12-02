@@ -6,6 +6,11 @@ include CHANGELOG.md
 include ROADMAP.md
 include AGENTS.md
 include pyproject.toml
+include requirements.txt
+
+# Technical documentation ships in the source distribution only. The wheel
+# carries just the package, so docs stay out of the installed tree.
+recursive-include docs *.md *.json
 
 recursive-include tests *.py
 recursive-include scripts *.py
@@ -17,15 +22,22 @@ prune .git
 prune .github
 prune .venv
 prune .venv-audit
+prune .venv-release
 prune cache
 prune reports
 prune benchmarks
 prune assets
-prune docs
 prune dist
+prune dist-ci-validation
+prune dist-release
 prune build
 prune .ruff_cache
+prune .pytest_cache
 prune src/*.egg-info
 exclude setup.cfg
 
+# Never ship secrets, local virtualenvs, caches or local runtime state.
+global-exclude .env
+global-exclude .env.*
 global-exclude *.py[cod] __pycache__ *.sqlite3 *.sqlite *.db
+global-exclude *.log *.tmp *.bak *.orig

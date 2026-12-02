@@ -43,9 +43,15 @@ developer tool and is documented rather than silently assumed safe.
 Both use `shell=False`, an explicit `timeout`, and an explicit
 `check=False` so exit codes are inspected instead of raising.
 
-Bandit reports four low-severity findings for these (`B404`, `B603` ×2).
-They are intentional and reviewed; they are **not** suppressed with
-`# nosec`.
+Bandit reports eight low-severity findings: `B404` and `B603` ×2 from the two
+fixed subprocess wrappers above; one `B105` false positive for the
+`PredicateResult.PASS = "pass"` predicate-classification keyword in
+`security_v2/policy_composition.py`; and three `B105` false positives in
+`context_v3/context_contract.py` where the JSON contract compares a count
+mode against the literals `"estimated"` and `"exact"` (tokenizer modes, not
+credentials) and uses a `"False"` fallback. They are intentional and
+reviewed; they are **not** suppressed with `# nosec`. The reviewed set is
+pinned in `scripts/check_bandit.py` so any new finding fails CI.
 
 Residual risk: `shutil.which` resolves the Docker executable through
 `PATH`. An attacker who can place a malicious `docker` earlier on `PATH`

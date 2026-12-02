@@ -1,0 +1,120 @@
+{
+  "tool": "migrivex",
+  "version": "0.2.0",
+  "generated_from": "source inspection",
+  "engines": [
+    {
+      "number": 1,
+      "name": "PostgreSQL AST V2",
+      "modules": 1,
+      "primary": "postgres_ast.py",
+      "public_api": [
+        "extract",
+        "analyze"
+      ],
+      "cli": "ast",
+      "mcp": [],
+      "contract": "engine report dict"
+    },
+    {
+      "number": 2,
+      "name": "Dependency Graph V2",
+      "modules": 1,
+      "primary": "dependency_graph_v2.py",
+      "public_api": [
+        "build_structured_graph",
+        "impact_analysis",
+        "condensation"
+      ],
+      "cli": "graph",
+      "mcp": [
+        "search_dependencies",
+        "inspect_impact",
+        "inspect_cycles"
+      ],
+      "contract": "graph/impact JSON"
+    },
+    {
+      "number": 3,
+      "name": "Security Intelligence V2",
+      "modules": 36,
+      "primary": "security_v2/",
+      "public_api": [
+        "security_review_v2"
+      ],
+      "cli": "security",
+      "mcp": [
+        "inspect_security_v2"
+      ],
+      "contract": "versioned JSON"
+    },
+    {
+      "number": 4,
+      "name": "Migration Preflight V2",
+      "modules": 45,
+      "primary": "preflight_v2/",
+      "public_api": [
+        "MigrationPreflightEngine.analyze",
+        "preflight_v2"
+      ],
+      "cli": "preflight-v2",
+      "mcp": [
+        "inspect_preflight_v2"
+      ],
+      "contract": "versioned JSON"
+    },
+    {
+      "number": 5,
+      "name": "Context Optimizer V3",
+      "modules": 48,
+      "primary": "context_v3/",
+      "public_api": [
+        "ContextOptimizerV3.optimize_document"
+      ],
+      "cli": "context-v3",
+      "mcp": [
+        "inspect_context_v3"
+      ],
+      "contract": "versioned JSON"
+    },
+    {
+      "number": 6,
+      "name": "Error Intelligence V2",
+      "modules": 26,
+      "primary": "error_v2/",
+      "public_api": [
+        "ErrorIntelligenceV2.diagnose",
+        "diagnose",
+        "diagnose_document"
+      ],
+      "cli": "diagnose-v2",
+      "mcp": [
+        "diagnose_error_v2"
+      ],
+      "contract": "diagnostic 1.0"
+    }
+  ],
+  "counts": {
+    "mcp_tools": 12,
+    "cli_commands": 13,
+    "total_unit_tests": 2060,
+    "selftests": 103,
+    "mcp_checks": 63,
+    "bandit_findings_low": 8,
+    "bandit_findings_medium": 0,
+    "bandit_findings_high": 0,
+    "new_dependencies": 0
+  },
+  "cross_engine_tests": "tests/test_v2_cross_engine_integration.py",
+  "benchmarks": [
+    "scripts/benchmark_error_intelligence_v2_integrated.py",
+    "scripts/benchmark_migrivex_v2.py"
+  ],
+  "limitations": [
+    "static analysis only; no SQL executed",
+    "no live-database verification",
+    "no confirmed root cause or resolution",
+    "no token savings claimed without a tokenizer",
+    "8 Low Bandit findings reviewed, not suppressed"
+  ]
+}
