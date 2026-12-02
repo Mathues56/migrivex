@@ -20,16 +20,22 @@ Local PostgreSQL intelligence for developers and AI coding agents.
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/v2/hero-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/brand/v2/hero-light.svg">
-  <img alt="Migrivex architecture and verified checks" src="assets/brand/v2/hero-light.svg" width="100%">
+  <img alt="Migrivex architecture: migrations feed six engines that back a Python API, a CLI and an MCP server" src="assets/brand/v2/hero-light.svg" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/v2/metrics-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/brand/v2/metrics-light.svg">
+  <img alt="Migrivex v0.2.0 verified metrics: 2,226 checks, 6 engines, 12 MCP tools, 2,060 unit tests, 261 SQLSTATE conditions, 0 Medium/High Bandit findings" src="assets/brand/v2/metrics-light.svg" width="100%">
 </picture>
 </div>
 
 <!-- MIGRIVEX-NAV-START -->
 <div align="center">
 
-**English** / [PortuguÃªs](README.pt-BR.md)
+**English** / [Português](README.pt-BR.md)
 
-[Overview](#overview) &nbsp;Â·&nbsp; [Quick Start](#quick-start) &nbsp;Â·&nbsp; [Architecture](#architecture) &nbsp;Â·&nbsp; [MCP Integration](#mcp-integration) &nbsp;Â·&nbsp; [Security](#security)
+[Overview](#overview) &nbsp;·&nbsp; [Quick Start](#quick-start) &nbsp;·&nbsp; [Architecture](#architecture) &nbsp;·&nbsp; [MCP Integration](#mcp-integration) &nbsp;·&nbsp; [Security](#security)
 
 </div>
 <!-- MIGRIVEX-NAV-END -->
@@ -47,35 +53,56 @@ Migrivex analyzes PostgreSQL migrations and provides structured context about da
 
 ## See Migrivex in action
 
-![Migrivex terminal demonstration](assets/demos/terminal.gif)
+![Migrivex terminal demonstration showing the six engines](assets/demos/terminal.gif)
 
-Recorded test results from the synthetic Demo Shop project.
-
-> Historical demonstration. Captured before PostgreSQL AST V2 and Source
-> Location Intelligence, so the metrics in the animation are outdated. See
-> [Validation](#validation) for current numbers.
+Each of the six engines over the synthetic Demo Shop project, using the real
+`migrivex` CLI and its captured output. No SQL is executed and no database is
+contacted.
 
 ## Features
 
+Six static engines. Each reads migrations and returns evidence; none executes
+SQL or contacts a database.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/engines/engine-01-ast-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/engines/engine-01-ast-light.svg">
+  <img alt="PostgreSQL AST V2: structural facts with file, line and offset evidence" src="assets/engines/engine-01-ast-light.svg" width="100%">
+</picture>
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/engines/engine-02-graph-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/engines/engine-02-graph-light.svg">
+  <img alt="Dependency Graph V2: typed edges, generations and impact" src="assets/engines/engine-02-graph-light.svg" width="100%">
+</picture>
 
-| Engine | Capability |
-| --- | --- |
-| Project Resolver | Automatic migration discovery |
-| PostgreSQL AST | Structural SQL analysis (V2) |
-| Source Location Intelligence | Parser-verified line, column and offset |
-| Dependency Graph | Object relationships (V2: SCCs, topology, impact) |
-| Context Optimizer | Budget-controlled context |
-| Error Intelligence V2 | SQLSTATE classification, root cause, correlation and resolution |
-| Security Engine | Historical security declarations |
-| Security Intelligence V2 | Declared authorization, RLS lifecycle, Supabase |
-| Error Memory | Local investigation history |
-| Incremental Cache | Reuse unchanged migration analysis (schema V2) |
-| Migration Preflight | Static migration risk inspection |
-| Migration Preflight V2 | Eight-core consolidated risk & diagnostic intelligence |
-| Context Optimizer V3 | Task intelligence, ranking, expansion, compression and token budgeting |
-| Docker Doctor | Read-only infrastructure diagnostics |
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/engines/engine-03-security-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/engines/engine-03-security-light.svg">
+  <img alt="Security Intelligence V2: declared roles, RLS policies and privilege events" src="assets/engines/engine-03-security-light.svg" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/engines/engine-04-preflight-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/engines/engine-04-preflight-light.svg">
+  <img alt="Migration Preflight V2: one candidate operation and its declared impact" src="assets/engines/engine-04-preflight-light.svg" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/engines/engine-05-context-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/engines/engine-05-context-light.svg">
+  <img alt="Context Optimizer V3: selection, compression and a verified token budget" src="assets/engines/engine-05-context-light.svg" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/engines/engine-06-error-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/engines/engine-06-error-light.svg">
+  <img alt="Error Intelligence V2: reported condition, bounded hypotheses and validated evidence" src="assets/engines/engine-06-error-light.svg" width="100%">
+</picture>
+
+Supporting modules — Project Resolver, Error Memory, Incremental Cache and
+Docker Doctor — add discovery, history, reuse and read-only infrastructure
+diagnostics.
 
 ### PostgreSQL AST V2
 
@@ -220,20 +247,12 @@ Set `MIGRIVEX_DATA_DIR` to override the base directory.
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/architecture/system-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/architecture/system-light.svg">
-  <img alt="Migrivex architecture" src="assets/architecture/system-light.svg" width="100%">
+  <img alt="Migrivex architecture: SQL migrations feed six static engines, which back a Python API, a CLI and an MCP server" src="assets/architecture/system-light.svg" width="100%">
 </picture>
 
-    AI Coding Agents / CLI
-              |
-        MCP Server
-              |
-      Migrivex Engines
-              |
-      PostgreSQL AST
-              |
-      Incremental Cache
-              |
-      Local SQL Migrations
+Each interface selects the engines it needs. No request runs all six engines
+obligatorily; a request that supplies no earlier report simply reports the
+missing source as a coverage gap.
 
 
 ## Dependency Intelligence
@@ -310,16 +329,17 @@ never masquerades as complete.
 ## Benchmarks
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/benchmarks/performance-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/benchmarks/performance-light.svg">
-  <img alt="Migrivex engineering validation: 156 checks passed" src="assets/benchmarks/performance-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/v2/metrics-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/brand/v2/metrics-light.svg">
+  <img alt="Migrivex v0.2.0 verified metrics: 2,226 checks, 6 engines, 12 MCP tools, 2,060 unit tests, 261 SQLSTATE conditions, 0 Medium/High Bandit findings" src="assets/brand/v2/metrics-light.svg" width="100%">
 </picture>
 
-> Historical demonstration. This chart was generated before PostgreSQL AST V2
-> and Source Location Intelligence. It is kept for provenance, not as a
-> current benchmark.
+`scripts/benchmark_migrivex_v2.py` measures each engine and the integrated
+pipeline locally; the integrated number is measured directly, not summed from
+isolated runs. Token and latency figures are local and indicative, not a
+cross-machine guarantee.
 
-Recorded demo results (pre-V2):
+Historical demo results (pre-V2, kept for provenance):
 
 | Metric | Result |
 | --- | --- |

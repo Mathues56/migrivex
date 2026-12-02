@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="900" height="300" viewBox="0 0 900 300"
+     role="img" aria-label="Security Intelligence V2: Declared roles, RLS policies and privilege events">
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif; }
+    .mono { font-family: 'Cascadia Mono', Consolas, monospace; }
+    .lbl { font-size: 15px; fill: #F5F5F5; }
+    .sm { font-size: 13px; fill: #9198A1; }
+    .node { fill: #161B22; stroke: #30363D; }
+    .act { fill: #13291E; stroke: #39DA91; }
+  </style>
+  <rect width="900" height="300" fill="#0D1117"/>
+  <rect x="1" y="1" width="898" height="298" rx="12"
+        fill="none" stroke="#30363D"/>
+
+  <text x="40" y="48" font-size="12" letter-spacing="2"
+        fill="#39DA91">ENGINE 3 / 06</text>
+  <text x="40" y="86" font-size="26" font-weight="600"
+        fill="#F5F5F5">Security Intelligence V2</text>
+  <text x="40" y="112" font-size="14" fill="#9198A1">Declared roles, RLS policies and privilege events</text>
+  <path d="M40 132H860" stroke="#30363D"/>
+
+
+  <g class="mono">
+    <rect x="60" y="150" width="300" height="26" rx="5" class="node"/>
+    <text x="72" y="168" class="lbl">ALTER TABLE public.orders</text>
+    <rect x="60" y="190" width="300" height="26" rx="5" class="act"/>
+    <text x="72" y="208" class="lbl">ENABLE ROW LEVEL SECURITY</text>
+    <rect x="60" y="230" width="300" height="26" rx="5" class="node"/>
+    <text x="72" y="248" class="lbl">CREATE POLICY ...</text>
+  </g>
+  <text x="420" y="168" class="lbl">Declared events</text>
+  <text x="420" y="190" class="sm">table_created: 3</text>
+  <text x="420" y="208" class="sm">rls_enabled: 1</text>
+  <text x="420" y="226" class="sm">tenant column: organization_id</text>
+  <text x="420" y="252" class="sm">status: review_required</text>
+
+  <text x="860" y="276" text-anchor="end" font-size="11"
+        fill="#9198A1">Static analysis · no SQL executed</text>
+</svg>

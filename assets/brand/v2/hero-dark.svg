@@ -1,106 +1,67 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg"
-     width="1000" height="240"
-     viewBox="0 0 1000 240">
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1000" height="300" viewBox="0 0 1000 300"
+     role="img" aria-label="Migrivex architecture: SQL migrations flow into
+     Migrivex and out to AI coding agents, backed by six intelligence
+     engines, a Python API, a CLI, an MCP server and JSON contracts.">
+  <style>
+    text {{ font-family: Arial, Helvetica, sans-serif; }}
+    .label {{ font-size: 17px; font-weight: 500; fill: #F5F5F5; }}
+    .sub {{ font-size: 12px; fill: #9198A1; }}
+    .node {{ fill: #161B22; stroke: #30363D; }}
+    .act {{ fill: #13291E; stroke: #39DA91; }}
+    .metric {{ font-size: 26px; font-weight: 600; fill: #39DA91; }}
+  </style>
+  <rect width="1000" height="300" fill="#0D1117"/>
+  <rect x="1" y="1" width="998" height="298" rx="12"
+        fill="none" stroke="#30363D"/>
 
-  <defs>
-    <style>
-      text {
-        font-family: Arial, Helvetica, sans-serif;
-        fill: #F5F5F5;
-      }
-      .secondary {
-        fill: #9198A1;
-        font-size: 13px;
-      }
-      .node {
-        fill: #161B22;
-        stroke: #30363D;
-      }
-      .label {
-        font-size: 18px;
-        font-weight: 500;
-      }
-      .metric {
-        font-size: 32px;
-        font-weight: 600;
-        fill: #39DA91;
-      }
-    </style>
-  </defs>
+  <g>
+    <rect x="40" y="34" width="210" height="70" rx="8" class="node"/>
+    <rect x="395" y="34" width="210" height="70" rx="8" class="act"/>
+    <rect x="750" y="34" width="210" height="70" rx="8" class="node"/>
 
-  <rect x="30" y="15" width="280" height="85"
-        rx="8" class="node"/>
+    <text x="145" y="66" text-anchor="middle" class="label">SQL Migrations</text>
+    <text x="145" y="86" text-anchor="middle" class="sub">local source files</text>
 
-  <rect x="360" y="15" width="280" height="85"
-        rx="8" fill="#13291E"
-        stroke="#39DA91"/>
+    <text x="500" y="66" text-anchor="middle" class="label">Migrivex</text>
+    <text x="500" y="86" text-anchor="middle" class="sub">six static engines</text>
 
-  <rect x="690" y="15" width="280" height="85"
-        rx="8" class="node"/>
-
-  <g text-anchor="middle">
-
-    <text x="170" y="50" class="label">
-      SQL Migrations
-    </text>
-
-    <text x="170" y="73" class="secondary">
-      Local source files
-    </text>
-
-    <text x="500" y="50" class="label">
-      Migrivex
-    </text>
-
-    <text x="500" y="73" class="secondary">
-      Structural intelligence
-    </text>
-
-    <text x="830" y="50" class="label">
-      AI Coding Agents
-    </text>
-
-    <text x="830" y="73" class="secondary">
-      Structured context
-    </text>
-
+    <text x="855" y="66" text-anchor="middle" class="label">AI Coding Agents</text>
+    <text x="855" y="86" text-anchor="middle" class="sub">structured context</text>
   </g>
 
-  <g stroke="#39DA91"
-     stroke-width="1.5"
-     fill="none">
-
-    <path d="M310 57H360"/>
-    <path d="M640 57H690"/>
-
-    <path d="M352 52L360 57L352 62"/>
-    <path d="M682 52L690 57L682 62"/>
-
+  <g stroke="#39DA91" stroke-width="1.5" fill="none">
+    <path d="M250 69H395"/>
+    <path d="M605 69H750"/>
+    <path d="M387 64L395 69L387 74"/>
+    <path d="M742 64L750 69L742 74"/>
   </g>
 
-  <path d="M30 128H970" stroke="#30363D"/>
-
-  <path d="M335 150V214M665 150V214"
-        stroke="#30363D"/>
-
-  <g text-anchor="middle">
-
-    <text x="170" y="180" class="metric">156</text>
-    <text x="170" y="205" class="secondary">
-      Verified checks
-    </text>
-
-    <text x="500" y="180" class="metric">10</text>
-    <text x="500" y="205" class="secondary">
-      Core engines
-    </text>
-
-    <text x="830" y="180" class="metric">6</text>
-    <text x="830" y="205" class="secondary">
-      MCP tools
-    </text>
-
+  <g stroke="#30363D" fill="none">
+    <path d="M40 126H960"/>
   </g>
 
+  <g>
+    <rect x="40" y="150" width="280" height="52" rx="7" class="node"/>
+    <rect x="360" y="150" width="280" height="52" rx="7" class="node"/>
+    <rect x="680" y="150" width="280" height="52" rx="7" class="node"/>
+    <text x="60" y="172" class="label">Python API</text>
+    <text x="60" y="190" class="sub">ErrorIntelligenceV2 · engines</text>
+    <text x="380" y="172" class="label">CLI · 13 commands</text>
+    <text x="380" y="190" class="sub">migrivex diagnose-v2 · preflight-v2</text>
+    <text x="700" y="172" class="label">MCP · 12 tools</text>
+    <text x="700" y="190" class="sub">stdio transport · offline</text>
+  </g>
+
+  <g>
+    <rect x="40" y="216" width="280" height="52" rx="7" class="node"/>
+    <rect x="360" y="216" width="280" height="52" rx="7" class="node"/>
+    <rect x="680" y="216" width="280" height="52" rx="7" class="node"/>
+    <text x="60" y="238" class="label">JSON contracts</text>
+    <text x="60" y="256" class="sub">versioned · validated after serialization</text>
+    <text x="380" y="238" class="label">Evidence preservation</text>
+    <text x="380" y="256" class="sub">every reference resolves</text>
+    <text x="700" y="238" class="label">Incremental cache</text>
+    <text x="700" y="256" class="sub">schema versioned · invalidated explicitly</text>
+  </g>
 </svg>
-

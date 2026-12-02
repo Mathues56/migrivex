@@ -15,16 +15,22 @@ Inteligencia local PostgreSQL para desenvolvedores e agentes de IA.
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/v2/hero-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/brand/v2/hero-light.svg">
-  <img alt="Migrivex architecture and verified checks" src="assets/brand/v2/hero-light.svg" width="100%">
+  <img alt="Arquitetura do Migrivex: migrations alimentam seis motores que sustentam uma API Python, uma CLI e um servidor MCP" src="assets/brand/v2/hero-light.svg" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/v2/metrics-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/brand/v2/metrics-light.svg">
+  <img alt="Metricas verificadas da v0.2.0: 2.226 verificacoes, 6 motores, 12 ferramentas MCP, 2.060 testes unitarios, 261 condicoes SQLSTATE e 0 findings Medium/High do Bandit" src="assets/brand/v2/metrics-light.svg" width="100%">
 </picture>
 </div>
 
 <!-- MIGRIVEX-NAV-START -->
 <div align="center">
 
-[English](README.md) / **PortuguÃªs**
+[English](README.md) / **Português**
 
-[Visao geral](#visao-geral) &nbsp;Â·&nbsp; [Arquitetura](#arquitetura) &nbsp;Â·&nbsp; [Primeiros passos](#primeiros-passos) &nbsp;Â·&nbsp; [Integracao MCP](#integracao-mcp) &nbsp;Â·&nbsp; [Seguranca](#seguranca)
+[Visao geral](#visao-geral) &nbsp;·&nbsp; [Arquitetura](#arquitetura) &nbsp;·&nbsp; [Primeiros passos](#primeiros-passos) &nbsp;·&nbsp; [Integracao MCP](#integracao-mcp) &nbsp;·&nbsp; [Seguranca](#seguranca)
 
 </div>
 <!-- MIGRIVEX-NAV-END -->
@@ -42,32 +48,56 @@ A ferramenta foi desenvolvida para reduzir investigacoes repetitivas sem executa
 
 ## Demonstracao
 
-![Terminal](assets/demos/terminal.gif)
+![Demonstracao de terminal do Migrivex com os seis motores](assets/demos/terminal.gif)
 
-> Demonstracao historica. Gravada antes do PostgreSQL AST V2 e do Source
-> Location Intelligence; as metricas exibidas na animacao estao desatualizadas.
-> Consulte [Validacao tecnica](#validacao-tecnica) para os numeros atuais.
+Cada um dos seis motores sobre o projeto sintetico Demo Shop, usando a CLI
+real do `migrivex` e sua saida capturada. Nenhum SQL e executado e nenhum
+banco e acessado.
 
 ## Funcionalidades
 
+Seis motores estaticos. Cada um le migrations e retorna evidencias; nenhum
+executa SQL nem acessa um banco.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/engines/engine-01-ast-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/engines/engine-01-ast-light.svg">
+  <img alt="PostgreSQL AST V2: fatos estruturais com evidencia de arquivo, linha e offset" src="assets/engines/engine-01-ast-light.svg" width="100%">
+</picture>
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/engines/engine-02-graph-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/engines/engine-02-graph-light.svg">
+  <img alt="Dependency Graph V2: arestas tipadas, geracoes e impacto" src="assets/engines/engine-02-graph-light.svg" width="100%">
+</picture>
 
-| Motor | Responsabilidade |
-| --- | --- |
-| Project Resolver | Descoberta de migrations |
-| PostgreSQL AST | Analise estrutural de SQL (V2) |
-| Source Location Intelligence | Linha, coluna e offset verificados pelo parser |
-| Dependency Graph | Relacionamentos entre objetos |
-| Context Optimizer | Contexto com limite de caracteres |
-| Error Intelligence V2 | Classificacao, causa raiz, correlacao e resolucao |
-| Security Engine | Analise de declaracoes de seguranca |
-| Error Memory | Historico local de investigacoes |
-| Incremental Cache | Reutilizacao de analises (schema V2) |
-| Migration Preflight | Inspecao estatica de riscos |
-| Migration Preflight V2 | Inteligencia consolidada de risco e diagnosticos (oito nucleos) |
-| Context Optimizer V3 | Inteligencia de tarefas, ranking, expansao, compressao e orcamento de tokens |
-| Docker Doctor | Diagnostico de infraestrutura |
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/engines/engine-03-security-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/engines/engine-03-security-light.svg">
+  <img alt="Security Intelligence V2: roles declarados, policies RLS e eventos de privilegio" src="assets/engines/engine-03-security-light.svg" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/engines/engine-04-preflight-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/engines/engine-04-preflight-light.svg">
+  <img alt="Migration Preflight V2: uma operacao candidata e seu impacto declarado" src="assets/engines/engine-04-preflight-light.svg" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/engines/engine-05-context-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/engines/engine-05-context-light.svg">
+  <img alt="Context Optimizer V3: selecao, compressao e um orcamento de tokens verificado" src="assets/engines/engine-05-context-light.svg" width="100%">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/engines/engine-06-error-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/engines/engine-06-error-light.svg">
+  <img alt="Error Intelligence V2: condicao reportada, hipoteses limitadas e evidencia validada" src="assets/engines/engine-06-error-light.svg" width="100%">
+</picture>
+
+Modulos de apoio — Project Resolver, Error Memory, Incremental Cache e Docker
+Doctor — adicionam descoberta, historico, reuso e diagnostico de
+infraestrutura apenas em leitura.
 
 ### PostgreSQL AST V2
 
@@ -89,8 +119,12 @@ A ferramenta foi desenvolvida para reduzir investigacoes repetitivas sem executa
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/architecture/system-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/architecture/system-light.svg">
-  <img alt="Migrivex architecture" src="assets/architecture/system-light.svg" width="100%">
+  <img alt="Arquitetura do Migrivex: migrations alimentam seis motores estaticos que sustentam uma API Python, uma CLI e um servidor MCP" src="assets/architecture/system-light.svg" width="100%">
 </picture>
+
+Cada interface seleciona os motores de que precisa. Nenhuma requisicao executa
+os seis motores obrigatoriamente; uma requisicao sem relatorios anteriores
+apenas reporta a fonte ausente como lacuna de cobertura.
 
 ## Dependencias
 
@@ -191,6 +225,10 @@ Ferramentas disponiveis:
 - inspect_preflight_v2 — preflight estatico consolidado sobre o historico
   declarado e um candidato (`candidate`, `postgres_version` e `limit`
   opcionais)
+- inspect_context_v3 — contexto limitado e verificado para uma consulta
+  (`query`, `token_budget` e `use_cache` opcionais)
+- diagnose_error_v2 — diagnostico estatico de um erro sobre o projeto
+  autorizado (`sqlstate`, `message` e `target`)
 
 ### `inspect_security_v2`
 
@@ -220,19 +258,22 @@ declaracoes interrompe a analise, a resposta e marcada como `truncated`
 com `reasons` explicitas (por exemplo `byte_limit`, `file_limit`,
 `edge_limit`). Um resultado truncado nunca e apresentado como completo.
 
-As nove ferramentas foram exercitadas via transporte stdio.
+As doze ferramentas foram exercitadas via transporte stdio.
 
 ## Validacao tecnica
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/benchmarks/performance-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/benchmarks/performance-light.svg">
-  <img alt="Migrivex engineering validation: 156 checks passed" src="assets/benchmarks/performance-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/v2/metrics-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/brand/v2/metrics-light.svg">
+  <img alt="Metricas verificadas da v0.2.0: 2.226 verificacoes, 6 motores, 12 ferramentas MCP, 2.060 testes unitarios, 261 condicoes SQLSTATE e 0 findings Medium/High do Bandit" src="assets/brand/v2/metrics-light.svg" width="100%">
 </picture>
 
-> Demonstracao historica. Este grafico foi gerado antes do PostgreSQL AST V2
-> e do Source Location Intelligence. E mantido por rastreabilidade, nao como
-> benchmark atual.
+`scripts/benchmark_migrivex_v2.py` mede cada motor e o pipeline integrado
+localmente; o numero integrado e medido diretamente, nao somado a partir de
+execucoes isoladas. Metricas de tokens e latencia sao locais e indicativas,
+nao uma garantia entre maquinas.
+
+Resultados historicos (pre-V2, mantidos por rastreabilidade):
 
 Resultados registrados no ambiente de desenvolvimento:
 

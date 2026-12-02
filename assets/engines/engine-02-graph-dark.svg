@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="900" height="300" viewBox="0 0 900 300"
+     role="img" aria-label="Dependency Graph V2: Typed edges, generations and impact across objects">
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif; }
+    .mono { font-family: 'Cascadia Mono', Consolas, monospace; }
+    .lbl { font-size: 15px; fill: #F5F5F5; }
+    .sm { font-size: 13px; fill: #9198A1; }
+    .node { fill: #161B22; stroke: #30363D; }
+    .act { fill: #13291E; stroke: #39DA91; }
+  </style>
+  <rect width="900" height="300" fill="#0D1117"/>
+  <rect x="1" y="1" width="898" height="298" rx="12"
+        fill="none" stroke="#30363D"/>
+
+  <text x="40" y="48" font-size="12" letter-spacing="2"
+        fill="#39DA91">ENGINE 2 / 06</text>
+  <text x="40" y="86" font-size="26" font-weight="600"
+        fill="#F5F5F5">Dependency Graph V2</text>
+  <text x="40" y="112" font-size="14" fill="#9198A1">Typed edges, generations and impact across objects</text>
+  <path d="M40 132H860" stroke="#30363D"/>
+
+
+  <g>
+    <rect x="70" y="170" width="120" height="30" rx="6" class="node"/>
+    <text x="86" y="190" class="lbl">organizations</text>
+    <rect x="330" y="150" width="120" height="30" rx="6" class="node"/>
+    <text x="348" y="170" class="lbl">customers</text>
+    <rect x="330" y="210" width="120" height="30" rx="6" class="node"/>
+    <text x="356" y="230" class="lbl">orders</text>
+    <rect x="600" y="190" width="130" height="30" rx="6" class="act"/>
+    <text x="612" y="210" class="lbl">orders_customer_idx</text>
+
+    <path d="M190 185H330" stroke="#39DA91" fill="none"/>
+    <path d="M450 165V210" stroke="#39DA91" fill="none"/>
+    <path d="M450 225H600" stroke="#39DA91" fill="none"/>
+    <path d="M190 185C260 185 260 225 330 225"
+          stroke="#30363D" fill="none" stroke-dasharray="3 4"/>
+  </g>
+  <text x="70" y="150" class="sm">14 nodes · 21 edges</text>
+  <text x="600" y="160" class="sm">foreign_key · index_on · rls</text>
+  <text x="600" y="246" class="sm">dependencies_verified: false</text>
+
+  <text x="860" y="276" text-anchor="end" font-size="11"
+        fill="#9198A1">Static analysis · no SQL executed</text>
+</svg>

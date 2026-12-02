@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="900" height="300" viewBox="0 0 900 300"
+     role="img" aria-label="PostgreSQL AST V2: Structural facts with file, line and offset evidence">
+  <style>
+    text { font-family: Arial, Helvetica, sans-serif; }
+    .mono { font-family: 'Cascadia Mono', Consolas, monospace; }
+    .lbl { font-size: 15px; fill: #F5F5F5; }
+    .sm { font-size: 13px; fill: #9198A1; }
+    .node { fill: #161B22; stroke: #30363D; }
+    .act { fill: #13291E; stroke: #39DA91; }
+  </style>
+  <rect width="900" height="300" fill="#0D1117"/>
+  <rect x="1" y="1" width="898" height="298" rx="12"
+        fill="none" stroke="#30363D"/>
+
+  <text x="40" y="48" font-size="12" letter-spacing="2"
+        fill="#39DA91">ENGINE 1 / 06</text>
+  <text x="40" y="86" font-size="26" font-weight="600"
+        fill="#F5F5F5">PostgreSQL AST V2</text>
+  <text x="40" y="112" font-size="14" fill="#9198A1">Structural facts with file, line and offset evidence</text>
+  <path d="M40 132H860" stroke="#30363D"/>
+
+
+  <g class="mono">
+    <text x="80" y="168" class="lbl">CREATE TABLE</text>
+    <path d="M116 176V196H180" stroke="#30363D" fill="none"/>
+    <path d="M116 176V236H180" stroke="#30363D" fill="none"/>
+    <path d="M116 176V276H180" stroke="#30363D" fill="none"/>
+    <rect x="60" y="150" width="112" height="26" rx="6" class="act"/>
+    <text x="70" y="168" class="lbl">organizations</text>
+    <rect x="180" y="184" width="120" height="24" rx="6" class="node"/>
+    <text x="190" y="201" class="lbl">id · PK</text>
+    <rect x="180" y="224" width="120" height="24" rx="6" class="node"/>
+    <text x="190" y="241" class="lbl">name · NOT NULL</text>
+    <rect x="180" y="264" width="120" height="24" rx="6" class="node"/>
+    <text x="190" y="281" class="lbl">3 tables · 5 stmts</text>
+  </g>
+  <text x="360" y="170" class="lbl">Structural facts</text>
+  <text x="360" y="192" class="sm">file · line · column · offset</text>
+  <text x="360" y="210" class="sm">location_source: lexer_token</text>
+  <text x="360" y="228" class="sm">coverage: full / limited</text>
+
+  <text x="860" y="276" text-anchor="end" font-size="11"
+        fill="#9198A1">Static analysis · no SQL executed</text>
+</svg>

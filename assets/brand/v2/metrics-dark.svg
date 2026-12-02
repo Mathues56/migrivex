@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1000" height="260" viewBox="0 0 1000 260"
+     role="img" aria-label="Migrivex v0.2.0 verified metrics: 2,226 total
+     automated checks, 6 intelligence engines, 12 MCP tools, 2,060 unit
+     tests, 261 SQLSTATE conditions and 0 medium or high Bandit findings.">
+  <style>
+    text {{ font-family: Arial, Helvetica, sans-serif; }}
+    .value {{ font-size: 40px; font-weight: 600; fill: #F5F5F5; }}
+    .value-a {{ font-size: 40px; font-weight: 600; fill: #39DA91; }}
+    .cap {{ font-size: 13px; fill: #9198A1; }}
+  </style>
+  <rect width="1000" height="260" fill="#0D1117"/>
+  <rect x="1" y="1" width="998" height="258" rx="12"
+        fill="none" stroke="#30363D"/>
+
+  <text x="40" y="42" font-size="12" letter-spacing="2"
+        fill="#39DA91">VERIFIED IN v0.2.0</text>
+
+  <g text-anchor="middle">
+    <text x="180" y="104" class="value-a">2,226</text>
+    <text x="180" y="130" class="cap">Verified checks</text>
+
+    <text x="500" y="104" class="value">6</text>
+    <text x="500" y="130" class="cap">Intelligence engines</text>
+
+    <text x="820" y="104" class="value">12</text>
+    <text x="820" y="130" class="cap">MCP tools</text>
+  </g>
+
+  <path d="M340 70V140M660 70V140" stroke="#30363D"/>
+  <path d="M40 156H960" stroke="#30363D"/>
+
+  <g text-anchor="middle">
+    <text x="180" y="204" class="value">2,060</text>
+    <text x="180" y="230" class="cap">Unit tests</text>
+
+    <text x="500" y="204" class="value">261</text>
+    <text x="500" y="230" class="cap">SQLSTATE conditions</text>
+
+    <text x="820" y="204" class="value">0</text>
+    <text x="820" y="230" class="cap">Medium / High Bandit findings</text>
+  </g>
+
+  <path d="M340 170V240M660 170V240" stroke="#30363D"/>
+</svg>
