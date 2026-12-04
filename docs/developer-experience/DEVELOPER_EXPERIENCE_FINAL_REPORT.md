@@ -67,7 +67,9 @@ distinct on purpose.
 - Unsupported SQL constructs (`CREATE DOMAIN`, range types) surface as
   `kind: "other"` with a coverage limitation.
 - The GitHub Action has not run remotely.
-- No project license exists yet.
+- Licensed under Apache-2.0 (`LICENSE`, adopted after this report's phases);
+  `pglast` remains GPL-3.0-or-later as a separate dependency
+  (`THIRD_PARTY_NOTICES.md`).
 
 ## Remaining blockers before public release (v0.3.0)
 

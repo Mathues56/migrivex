@@ -8,6 +8,8 @@ version = "0.2.0"
 description = "Local PostgreSQL intelligence for developers and AI coding agents"
 readme = "README.md"
 requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
 keywords = ["postgresql", "sql", "ast", "mcp", "static-analysis", "supabase"]
 classifiers = [
     "Development Status :: 3 - Alpha",

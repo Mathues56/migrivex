@@ -26,8 +26,10 @@ external step), **BLOCKED** (cannot proceed yet), **NOT APPLICABLE**.
 
 | Item | Status | Note |
 | --- | --- | --- |
-| `LICENSE` file | **PENDING** | **No project license exists yet.** `pyproject.toml` has no `license` field. The copyright holder must choose and add one before publishing. This report does not invent a license. |
-| `pyproject.toml` license metadata | PENDING | add together with the LICENSE file |
+| `LICENSE` file | READY | Apache License 2.0, byte-identical to the official text (SHA-256 `cfc7749b…`), adopted 2026-12-04. Copyright line intentionally left as the Apache template pending confirmation of ownership. |
+| `pyproject.toml` license metadata | READY | `license = "Apache-2.0"`, `license-files = ["LICENSE"]` (PEP 639) |
+| `THIRD_PARTY_NOTICES.md` | READY | runtime + transitive dependency licenses; pglast (GPL-3.0-or-later) and Supabase datasets (Apache-2.0) recorded |
+| Redistribution rights confirmation | **PENDING** | copyright holder must confirm ownership of code and contributions before public distribution; **pglast is GPL-3.0-or-later** and must not be vendored into the wheel/sdist |
 
 ## Distribution
 
@@ -79,9 +81,11 @@ external step), **BLOCKED** (cannot proceed yet), **NOT APPLICABLE**.
 
 ## Blockers before v0.3.0
 
-1. **License decision** (copyright holder) — blocks PyPI/Marketplace and any
-   public distribution claim.
-2. **Publish local commits** and choose whether to push/tag.
+1. **Confirm redistribution rights** (copyright holder) — Apache-2.0 is adopted
+   as the license, but ownership of the code and contributions must be
+   confirmed, and the **pglast GPL-3.0-or-later** dependency must be reviewed
+   (see `THIRD_PARTY_NOTICES.md`). This blocks PyPI/Marketplace publication.
+2. **Publish local commits** and choose whether to tag.
 3. **Remote GitHub Actions run** of `action-validation.yml` to confirm the
    workflow on GitHub (local runs only so far).
 

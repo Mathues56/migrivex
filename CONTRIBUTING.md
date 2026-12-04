@@ -109,6 +109,12 @@ repositories or `dist/` artifacts.
 
 ## License
 
-There is no project license yet. By contributing you agree that your
-contribution may be distributed under the license the copyright holder chooses
-later. Do not add third-party code with an incompatible license.
+Migrivex is licensed under the **Apache License 2.0** (see `LICENSE`). By
+submitting a contribution you agree that it is licensed under the same terms
+(Apache-2.0), including the patent grant in Section 3. Do not add third-party
+code with an incompatible license; if a dependency is not Apache-2.0
+compatible, document it in `THIRD_PARTY_NOTICES.md` and raise it in the pull
+request before merging.
+
+The copyright holder retains the right to confirm ownership of contributed
+code before any public distribution.

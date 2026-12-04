@@ -8,6 +8,20 @@ is the initial development release, the public API may still change.
 
 ## [Unreleased]
 
+### Changed — Apache-2.0 license and distribution compliance
+
+- Adopted the **Apache License 2.0** (`LICENSE`, byte-identical to the official
+  text). `pyproject.toml` now declares `license = "Apache-2.0"` and
+  `license-files = ["LICENSE"]` (PEP 639); the classifier was added.
+- Added `THIRD_PARTY_NOTICES.md` recording runtime and transitive dependency
+  licenses. `pglast` is **GPL-3.0-or-later** and is a separately installed
+  dependency, not vendored; the Supabase evaluation datasets are Apache-2.0 and
+  not redistributed.
+- READMEs, CONTRIBUTING and AGENTS updated to state the license and the
+  third-party notices. Historical reports are unchanged.
+- Distribution rights and pglast compatibility remain subject to confirmation
+  by the copyright holder before publishing (see `docs/release/V030_READINESS.md`).
+
 ### Changed — Documentation consolidation (Developer Experience, Phase 06)
 
 - New central documentation index `docs/README.md` organised into four areas:

@@ -56,6 +56,8 @@ need.
 | [Evaluation metrics](evaluation/METRICS.md) | Precision, recall, coverage, determinism |
 | [Evaluation limitations](evaluation/LIMITATIONS.md) | What the numbers do and do not mean |
 | [Contributing](../CONTRIBUTING.md) | Setup, conventions, quality gate |
+| [License](../LICENSE) | Apache License 2.0 |
+| [Third-party notices](../THIRD_PARTY_NOTICES.md) | Dependency licenses, incl. pglast (GPL-3.0-or-later) |
 | [Changelog](../CHANGELOG.md) | Release history |
 | [Roadmap](../ROADMAP.md) | Intent, not commitment |
 | [Release readiness](release/V030_READINESS.md) | Pre-release checklist for v0.3.0 |

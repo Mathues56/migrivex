@@ -355,9 +355,9 @@ Intelligence V2.
 - Apenas analise estatica; nenhum SQL e executado e nenhum banco e acessado.
 - A cobertura e ampla, mas nao exaustiva (ver objetos `coverage: "limited"`).
 - Benchmarks de tokens e latencia ainda nao sao reproduziveis.
-- Uma licenca de projeto ainda nao foi adicionada; o titular dos direitos
-  autorais deve confirma-la antes da definicao final dos termos de
-  distribuicao.
+- Distribuido sob a Apache License 2.0 (ver [LICENSE](LICENSE)). Dependencias
+  de terceiros mantem suas proprias licencas; ver
+  [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ---
 

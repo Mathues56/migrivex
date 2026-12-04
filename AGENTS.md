@@ -23,6 +23,10 @@ Guidance for AI coding agents working in this repository.
     scripts/test_mcp.py   MCP protocol test
     examples/demo-shop/   synthetic fixture project
 
+License: Apache-2.0 (`LICENSE`). Third-party dependency licenses, including
+`pglast` (GPL-3.0-or-later), are recorded in `THIRD_PARTY_NOTICES.md`; do not
+vendor third-party code into the package.
+
 ## Hard constraints
 
 1. **Never execute SQL.** No database connection, no migration applied.

@@ -405,8 +405,8 @@ V2, Migration Preflight V2, Context Optimizer V3 and Error Intelligence V2.
 - Static analysis only; no SQL is executed and no database is contacted.
 - Coverage is broad but not exhaustive (see `coverage: "limited"` objects).
 - Benchmarks for token usage and latency are not yet reproducible.
-- A project license has not been added; the copyright holder must confirm it
-  before distribution terms are final.
+- Released under the Apache License 2.0 (see [LICENSE](LICENSE)). Third-party
+  dependencies retain their own licenses; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ---
 

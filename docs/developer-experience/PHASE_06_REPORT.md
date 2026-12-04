@@ -79,7 +79,9 @@ files checked, 0 problems** (exit 0).
   PyPI publication, commit push, tag/release, remote GitHub Actions run.
 - **NOT APPLICABLE:** wheel committed to `dist/`.
 
-No license was invented; the absence is recorded as a blocker.
+No license was invented during Phase 06; the absence was recorded as a blocker.
+(The Apache-2.0 license was adopted afterwards in the final release-preparation
+step; see the Unreleased changelog and `docs/release/V030_READINESS.md`.)
 
 ## Visual integration
 
