@@ -1,0 +1,70 @@
+<svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="900"
+        height="450"
+        viewBox="0 0 900 450"
+        role="img"
+        aria-labelledby="title desc">
+
+        <title id="title">
+            Migrivex Migration Preflight
+        </title>
+
+        <desc id="desc">
+            Illustrative static analysis of a candidate
+            migration. Shows a declared operation,
+            potential dependency impact, source evidence
+            and unknown runtime lock duration.
+            No SQL execution or runtime verification.
+        </desc>
+
+        <rect x="1" y="1" width="898" height="448" rx="12" fill="#FFFFFF" stroke="#E5E9E6"/>
+<rect x="30" y="27" width="31" height="31" rx="6" fill="#FFFFFF" stroke="#15803D"/>
+<path d="M47 33L37 44H45L43 53L55 40H47Z" fill="none" stroke="#15803D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="76" y="37" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="600" text-anchor="start" letter-spacing="1.8" xml:space="preserve" fill="#15803D">ENGINE 04</text>
+<text x="76" y="58" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" text-anchor="start" letter-spacing="-0.7" xml:space="preserve" fill="#142019">Migration Preflight</text>
+<text x="30" y="88" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#647067">Understand potential migration impact before applying database changes.</text>
+<rect x="30" y="112" width="840" height="85" rx="7" fill="#F6F8F7" stroke="#E5E9E6"/>
+<text x="48" y="136" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="600" text-anchor="start" letter-spacing="1.1" xml:space="preserve" fill="#647067">CANDIDATE MIGRATION</text>
+<text x="852" y="136" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="end" letter-spacing="0" xml:space="preserve" fill="#647067">004_update_orders.sql</text>
+
+        <text
+            x="48"
+            y="173"
+            font-family="Consolas, Liberation Mono, monospace"
+            font-size="15"
+            xml:space="preserve"><tspan fill="#15803D">ALTER TABLE</tspan><tspan fill="#142019"> public.orders </tspan><tspan fill="#946014">DROP COLUMN</tspan><tspan fill="#142019"> total;</tspan></text>
+    
+<rect x="700" y="152" width="152" height="28" rx="4" fill="#FFF7E8" stroke="none"/>
+<circle cx="714" cy="166" r="3" fill="#946014"/>
+<text x="725" y="170" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#946014">Review required</text>
+<path d="M450 197V220 M445 214L450 220L455 214" fill="none" stroke="#15803D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="30" y="230" width="405" height="150" rx="7" fill="#F6F8F7" stroke="#E5E9E6"/>
+<text x="48" y="253" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="600" text-anchor="start" letter-spacing="1.2" xml:space="preserve" fill="#647067">IMPACT ASSESSMENT</text>
+<line x1="48" y1="267" x2="417" y2="267" stroke="#E5E9E6"/>
+<text x="48" y="288" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#647067">Structural operation</text>
+<text x="417" y="288" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="600" text-anchor="end" letter-spacing="0" xml:space="preserve" fill="#142019">DROP COLUMN</text>
+<line x1="48" y1="301" x2="417" y2="301" stroke="#E5E9E6"/>
+<text x="48" y="322" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#647067">Dependent objects</text>
+<text x="417" y="322" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="600" text-anchor="end" letter-spacing="0" xml:space="preserve" fill="#946014">Potential impact</text>
+<line x1="48" y1="335" x2="417" y2="335" stroke="#E5E9E6"/>
+<text x="48" y="356" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#647067">Runtime lock duration</text>
+<text x="417" y="356" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="600" text-anchor="end" letter-spacing="0" xml:space="preserve" fill="#647067">Unknown</text>
+<rect x="455" y="230" width="415" height="150" rx="7" fill="#F6F8F7" stroke="#E5E9E6"/>
+<text x="473" y="253" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="600" text-anchor="start" letter-spacing="1.2" xml:space="preserve" fill="#15803D">DEPENDENCY EVIDENCE</text>
+<rect x="473" y="268" width="379" height="47" rx="5" fill="#EAF7EE" stroke="none"/>
+<text x="487" y="285" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#15803D">DECLARED VIEW</text>
+<text x="487" y="303" font-family="Consolas, Liberation Mono, monospace" font-size="13" font-weight="600" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#142019">public.sales_summary</text>
+<text x="473" y="337" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#647067">References the orders table.</text>
+<text x="473" y="355" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#946014">Column-level impact requires verification.</text>
+<line x1="30" y1="403" x2="870" y2="403" stroke="#E5E9E6"/>
+<circle cx="34" cy="426" r="3" fill="#15803D"/>
+<text x="45" y="430" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#647067">Candidate isolation</text>
+<circle cx="249" cy="426" r="3" fill="#15803D"/>
+<text x="260" y="430" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#647067">Impact assessment</text>
+<circle cx="464" cy="426" r="3" fill="#15803D"/>
+<text x="475" y="430" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#647067">Evidence tracking</text>
+<circle cx="679" cy="426" r="3" fill="#15803D"/>
+<text x="690" y="430" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#647067">No SQL execution</text>
+
+    </svg>

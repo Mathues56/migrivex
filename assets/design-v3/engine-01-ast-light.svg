@@ -1,0 +1,67 @@
+<svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="900"
+        height="390"
+        viewBox="0 0 900 390"
+        role="img"
+        aria-labelledby="title desc">
+
+        <title id="title">
+            Migrivex PostgreSQL AST
+        </title>
+
+        <desc id="desc">
+            Illustrative SQL declaration and its
+            structural representation, including
+            table identity and column types.
+            No SQL execution.
+        </desc>
+
+        <rect x="1" y="1" width="898" height="388" rx="12" fill="#FFFFFF" stroke="#E5E9E6"/>
+<rect x="30" y="27" width="31" height="31" rx="6" fill="#FFFFFF" stroke="#15803D"/>
+<path d="M40 36L34 42L40 48 M51 36L57 42L51 48 M47 34L43 50" fill="none" stroke="#15803D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="76" y="37" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="600" letter-spacing="1.8" text-anchor="start" xml:space="preserve" fill="#15803D">ENGINE 01</text>
+<text x="76" y="58" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" letter-spacing="-0.7" text-anchor="start" xml:space="preserve" fill="#142019">PostgreSQL AST</text>
+<text x="30" y="88" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" letter-spacing="0" text-anchor="start" xml:space="preserve" fill="#647067">Extract structural facts directly from PostgreSQL declarations.</text>
+<rect x="30" y="112" width="389" height="198" rx="7" fill="#F6F8F7" stroke="#E5E9E6"/>
+<text x="47" y="134" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" letter-spacing="0" text-anchor="start" xml:space="preserve" fill="#647067">001_create_orders.sql</text>
+<line x1="30" y1="146" x2="419" y2="146" stroke="#E5E9E6"/>
+<text x="46" y="169" font-family="Consolas, Liberation Mono, monospace" font-size="10" font-weight="400" letter-spacing="0" text-anchor="start" xml:space="preserve" fill="#849087">1</text>
+<text x="72" y="169" font-family="Consolas, Liberation Mono, monospace" font-size="12" font-weight="400" letter-spacing="0" text-anchor="start" xml:space="preserve" fill="#15803D">CREATE TABLE public.orders (</text>
+<text x="46" y="191" font-family="Consolas, Liberation Mono, monospace" font-size="10" font-weight="400" letter-spacing="0" text-anchor="start" xml:space="preserve" fill="#849087">2</text>
+<text x="72" y="191" font-family="Consolas, Liberation Mono, monospace" font-size="12" font-weight="400" letter-spacing="0" text-anchor="start" xml:space="preserve" fill="#142019">  id BIGINT PRIMARY KEY,</text>
+<text x="46" y="213" font-family="Consolas, Liberation Mono, monospace" font-size="10" font-weight="400" letter-spacing="0" text-anchor="start" xml:space="preserve" fill="#849087">3</text>
+<text x="72" y="213" font-family="Consolas, Liberation Mono, monospace" font-size="12" font-weight="400" letter-spacing="0" text-anchor="start" xml:space="preserve" fill="#142019">  customer_id BIGINT NOT NULL,</text>
+<text x="46" y="235" font-family="Consolas, Liberation Mono, monospace" font-size="10" font-weight="400" letter-spacing="0" text-anchor="start" xml:space="preserve" fill="#849087">4</text>
+<text x="72" y="235" font-family="Consolas, Liberation Mono, monospace" font-size="12" font-weight="400" letter-spacing="0" text-anchor="start" xml:space="preserve" fill="#142019">  created_at TIMESTAMPTZ</text>
+<text x="46" y="257" font-family="Consolas, Liberation Mono, monospace" font-size="10" font-weight="400" letter-spacing="0" text-anchor="start" xml:space="preserve" fill="#849087">5</text>
+<text x="72" y="257" font-family="Consolas, Liberation Mono, monospace" font-size="12" font-weight="400" letter-spacing="0" text-anchor="start" xml:space="preserve" fill="#15803D">    DEFAULT now()</text>
+<text x="46" y="279" font-family="Consolas, Liberation Mono, monospace" font-size="10" font-weight="400" letter-spacing="0" text-anchor="start" xml:space="preserve" fill="#849087">6</text>
+<text x="72" y="279" font-family="Consolas, Liberation Mono, monospace" font-size="12" font-weight="400" letter-spacing="0" text-anchor="start" xml:space="preserve" fill="#142019">);</text>
+<path d="M427 211H465 M459 205L465 211L459 217" fill="none" stroke="#15803D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="480" y="112" width="390" height="198" rx="7" fill="#F3FAF5" stroke="#B8DFCA"/>
+<text x="497" y="134" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="600" letter-spacing="0" text-anchor="start" xml:space="preserve" fill="#15803D">STRUCTURAL REPRESENTATION</text>
+<line x1="480" y1="146" x2="870" y2="146" stroke="#B8DFCA"/>
+<rect x="500" y="158" width="174" height="30" rx="4" fill="#DCFCE7" stroke="#B8DFCA"/>
+<text x="514" y="177" font-family="Consolas, Liberation Mono, monospace" font-size="12" font-weight="600" letter-spacing="0" text-anchor="start" xml:space="preserve" fill="#15803D">public.orders</text>
+<path d="M514 188V282 M514 212H538 M514 247H538 M514 282H538" fill="none" stroke="#A5CFB3" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="538" y="199" width="312" height="26" rx="4" fill="#FFFFFF" stroke="#DDE8E0"/>
+<text x="550" y="216" font-family="Consolas, Liberation Mono, monospace" font-size="11" font-weight="400" letter-spacing="0" text-anchor="start" xml:space="preserve" fill="#142019">id</text>
+<text x="836" y="216" font-family="Consolas, Liberation Mono, monospace" font-size="10" font-weight="400" letter-spacing="0" text-anchor="end" xml:space="preserve" fill="#15803D">BIGINT</text>
+<rect x="538" y="234" width="312" height="26" rx="4" fill="#FFFFFF" stroke="#DDE8E0"/>
+<text x="550" y="251" font-family="Consolas, Liberation Mono, monospace" font-size="11" font-weight="400" letter-spacing="0" text-anchor="start" xml:space="preserve" fill="#142019">customer_id</text>
+<text x="836" y="251" font-family="Consolas, Liberation Mono, monospace" font-size="10" font-weight="400" letter-spacing="0" text-anchor="end" xml:space="preserve" fill="#15803D">BIGINT</text>
+<rect x="538" y="269" width="312" height="26" rx="4" fill="#FFFFFF" stroke="#DDE8E0"/>
+<text x="550" y="286" font-family="Consolas, Liberation Mono, monospace" font-size="11" font-weight="400" letter-spacing="0" text-anchor="start" xml:space="preserve" fill="#142019">created_at</text>
+<text x="836" y="286" font-family="Consolas, Liberation Mono, monospace" font-size="10" font-weight="400" letter-spacing="0" text-anchor="end" xml:space="preserve" fill="#15803D">TIMESTAMPTZ</text>
+<line x1="30" y1="337" x2="870" y2="337" stroke="#E5E9E6"/>
+<circle cx="34" cy="362" r="3" fill="#15803D"/>
+<text x="45" y="366" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" letter-spacing="0" text-anchor="start" xml:space="preserve" fill="#647067">Structural facts</text>
+<circle cx="249" cy="362" r="3" fill="#15803D"/>
+<text x="260" y="366" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" letter-spacing="0" text-anchor="start" xml:space="preserve" fill="#647067">Source locations</text>
+<circle cx="464" cy="362" r="3" fill="#15803D"/>
+<text x="475" y="366" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" letter-spacing="0" text-anchor="start" xml:space="preserve" fill="#647067">Static parsing</text>
+<circle cx="679" cy="362" r="3" fill="#15803D"/>
+<text x="690" y="366" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" letter-spacing="0" text-anchor="start" xml:space="preserve" fill="#647067">No SQL execution</text>
+
+    </svg>

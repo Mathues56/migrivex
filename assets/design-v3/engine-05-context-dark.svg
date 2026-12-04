@@ -1,0 +1,91 @@
+<svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="900"
+        height="450"
+        viewBox="0 0 900 450"
+        role="img"
+        aria-labelledby="title desc">
+
+        <title id="title">
+            Migrivex Context Optimizer
+        </title>
+
+        <desc id="desc">
+            Illustrative context optimization workflow.
+            Shows source context, relevance ranking,
+            dependency expansion, budget allocation,
+            evidence validation and assembled context.
+            Budget bar is illustrative and does not
+            represent measured token savings.
+        </desc>
+
+        <rect x="1" y="1" width="898" height="448" rx="12" fill="#0D1117" stroke="#30363D"/>
+<rect x="30" y="27" width="31" height="31" rx="6" fill="#0D1117" stroke="#4ADE80"/>
+<path d="M35 38L45.5 32L56 38L45.5 44Z M35 44L45.5 50L56 44 M35 50L45.5 56L56 50" fill="none" stroke="#4ADE80" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="76" y="37" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="600" text-anchor="start" letter-spacing="1.8" xml:space="preserve" fill="#4ADE80">ENGINE 05</text>
+<text x="76" y="58" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" text-anchor="start" letter-spacing="-0.7" xml:space="preserve" fill="#F0F6FC">Context Optimizer</text>
+<text x="30" y="88" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#919BA7">Select relevant structural context while preserving essential evidence.</text>
+<rect x="30" y="112" width="840" height="45" rx="6" fill="#141A21" stroke="#30363D"/>
+<circle cx="48" cy="135" r="3" fill="#4ADE80" stroke="none"/>
+<text x="61" y="139" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="600" text-anchor="start" letter-spacing="0.8" xml:space="preserve" fill="#4ADE80">QUERY</text>
+<text x="124" y="139" font-family="Consolas, Liberation Mono, monospace" font-size="12" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#F0F6FC">Review dependencies and RLS for public.orders</text>
+<rect x="30" y="177" width="230" height="205" rx="7" fill="#141A21" stroke="#30363D"/>
+<text x="46" y="201" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="600" text-anchor="start" letter-spacing="1" xml:space="preserve" fill="#919BA7">SOURCE CONTEXT</text>
+<rect x="46" y="216" width="198" height="28" rx="4" fill="#0D1117" stroke="#30363D"/>
+<rect x="57" y="226" width="9" height="9" rx="2" fill="none" stroke="#919BA7"/>
+<text x="77" y="234" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#F0F6FC">Table declarations</text>
+<rect x="46" y="251" width="198" height="28" rx="4" fill="#0D1117" stroke="#30363D"/>
+<rect x="57" y="261" width="9" height="9" rx="2" fill="none" stroke="#919BA7"/>
+<text x="77" y="269" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#F0F6FC">Dependency paths</text>
+<rect x="46" y="286" width="198" height="28" rx="4" fill="#0D1117" stroke="#30363D"/>
+<rect x="57" y="296" width="9" height="9" rx="2" fill="none" stroke="#919BA7"/>
+<text x="77" y="304" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#F0F6FC">RLS policies</text>
+<rect x="46" y="321" width="198" height="28" rx="4" fill="#0D1117" stroke="#30363D"/>
+<rect x="57" y="331" width="9" height="9" rx="2" fill="none" stroke="#919BA7"/>
+<text x="77" y="339" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#F0F6FC">Unrelated objects</text>
+<path d="M270 280H301 M295 275L301 280L295 285" fill="none" stroke="#4ADE80" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="311" y="177" width="232" height="205" rx="7" fill="#101A16" stroke="#28563A"/>
+<text x="327" y="201" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="600" text-anchor="start" letter-spacing="1" xml:space="preserve" fill="#4ADE80">INTELLIGENT SELECTION</text>
+<circle cx="340" cy="230" r="11" fill="#172C20" stroke="#28563A"/>
+<text x="340" y="233" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400" text-anchor="middle" letter-spacing="0" xml:space="preserve" fill="#4ADE80">01</text>
+<text x="359" y="234" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#F0F6FC">Relevance ranking</text>
+<line x1="340" y1="241" x2="340" y2="254" stroke="#28563A"/>
+<circle cx="340" cy="265" r="11" fill="#172C20" stroke="#28563A"/>
+<text x="340" y="268" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400" text-anchor="middle" letter-spacing="0" xml:space="preserve" fill="#4ADE80">02</text>
+<text x="359" y="269" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#F0F6FC">Dependency expansion</text>
+<line x1="340" y1="276" x2="340" y2="289" stroke="#28563A"/>
+<circle cx="340" cy="300" r="11" fill="#172C20" stroke="#28563A"/>
+<text x="340" y="303" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400" text-anchor="middle" letter-spacing="0" xml:space="preserve" fill="#4ADE80">03</text>
+<text x="359" y="304" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#F0F6FC">Budget allocation</text>
+<line x1="340" y1="311" x2="340" y2="324" stroke="#28563A"/>
+<circle cx="340" cy="335" r="11" fill="#172C20" stroke="#28563A"/>
+<text x="340" y="338" font-family="Arial, Helvetica, sans-serif" font-size="8" font-weight="400" text-anchor="middle" letter-spacing="0" xml:space="preserve" fill="#4ADE80">04</text>
+<text x="359" y="339" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#F0F6FC">Evidence validation</text>
+<path d="M553 280H584 M578 275L584 280L578 285" fill="none" stroke="#4ADE80" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="594" y="177" width="276" height="205" rx="7" fill="#141A21" stroke="#30363D"/>
+<text x="610" y="201" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="600" text-anchor="start" letter-spacing="1" xml:space="preserve" fill="#919BA7">ASSEMBLED CONTEXT</text>
+<path d="M611 224l3 3 6 -7" fill="none" stroke="#4ADE80" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="630" y="228" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#F0F6FC">Object identity</text>
+<path d="M611 249l3 3 6 -7" fill="none" stroke="#4ADE80" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="630" y="253" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#F0F6FC">Relevant dependencies</text>
+<path d="M611 274l3 3 6 -7" fill="none" stroke="#4ADE80" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="630" y="278" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#F0F6FC">Policy declarations</text>
+<path d="M611 299l3 3 6 -7" fill="none" stroke="#4ADE80" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="630" y="303" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#F0F6FC">Source evidence</text>
+<line x1="610" y1="316" x2="854" y2="316" stroke="#30363D"/>
+<text x="610" y="335" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#919BA7">Illustrative budget allocation</text>
+<rect x="610" y="346" width="244" height="8" rx="3" fill="#30363D" stroke="none"/>
+<rect x="610" y="346" width="148" height="8" rx="3" fill="#4ADE80" stroke="none"/>
+<text x="610" y="370" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#919BA7">Selected</text>
+<text x="854" y="370" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400" text-anchor="end" letter-spacing="0" xml:space="preserve" fill="#919BA7">Available budget</text>
+<line x1="30" y1="403" x2="870" y2="403" stroke="#30363D"/>
+<circle cx="34" cy="426" r="3" fill="#4ADE80" stroke="none"/>
+<text x="45" y="430" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#919BA7">Selective retrieval</text>
+<circle cx="249" cy="426" r="3" fill="#4ADE80" stroke="none"/>
+<text x="260" y="430" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#919BA7">Budget-aware assembly</text>
+<circle cx="464" cy="426" r="3" fill="#4ADE80" stroke="none"/>
+<text x="475" y="430" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#919BA7">Evidence preservation</text>
+<circle cx="679" cy="426" r="3" fill="#4ADE80" stroke="none"/>
+<text x="690" y="430" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#919BA7">Local processing</text>
+
+    </svg>

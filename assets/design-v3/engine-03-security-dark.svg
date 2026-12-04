@@ -1,0 +1,79 @@
+<svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="900"
+        height="430"
+        viewBox="0 0 900 430"
+        role="img"
+        aria-labelledby="title desc">
+
+        <title id="title">
+            Migrivex Security Intelligence
+        </title>
+
+        <desc id="desc">
+            Illustrative declared PostgreSQL security
+            state for public.orders, showing RLS,
+            policy declarations and source evidence.
+            Runtime authorization is unverified.
+            This is not a live security audit.
+        </desc>
+
+        <rect x="1" y="1" width="898" height="428" rx="12" fill="#0D1117" stroke="#30363D"/>
+<rect x="30" y="27" width="31" height="31" rx="6" fill="#0D1117" stroke="#4ADE80"/>
+<path d="M45.5 33L55 37V43Q55 50 45.5 54Q36 50 36 43V37Z" fill="none" stroke="#4ADE80" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M41 43L44 46L50 40" fill="none" stroke="#4ADE80" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="76" y="37" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="600" text-anchor="start" letter-spacing="1.8" xml:space="preserve" fill="#4ADE80">ENGINE 03</text>
+<text x="76" y="58" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" text-anchor="start" letter-spacing="-0.7" xml:space="preserve" fill="#F0F6FC">Security Intelligence</text>
+<text x="30" y="88" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#919BA7">Analyze declared authorization, row-level security and privilege changes.</text>
+<rect x="30" y="112" width="370" height="242" rx="7" fill="#141A21" stroke="#30363D"/>
+<text x="48" y="137" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="600" text-anchor="start" letter-spacing="1.2" xml:space="preserve" fill="#919BA7">OBJECT SECURITY</text>
+<text x="48" y="166" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="600" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#F0F6FC">public.orders</text>
+<line x1="48" y1="182" x2="382" y2="182" stroke="#30363D"/>
+<text x="48" y="209" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#919BA7">Row-level security</text>
+<rect x="268" y="192" width="114" height="25" rx="4" fill="#172C20" stroke="none"/>
+<text x="325" y="208" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="500" text-anchor="middle" letter-spacing="0" xml:space="preserve" fill="#4ADE80">Enabled</text>
+<line x1="48" y1="222" x2="382" y2="222" stroke="#30363D"/>
+<text x="48" y="246" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#919BA7">Force RLS</text>
+<rect x="268" y="229" width="114" height="25" rx="4" fill="#292218" stroke="none"/>
+<text x="325" y="245" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="500" text-anchor="middle" letter-spacing="0" xml:space="preserve" fill="#E9B872">Not declared</text>
+<line x1="48" y1="259" x2="382" y2="259" stroke="#30363D"/>
+<text x="48" y="283" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#919BA7">Declared policies</text>
+<rect x="268" y="266" width="114" height="25" rx="4" fill="#172C20" stroke="none"/>
+<text x="325" y="282" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="500" text-anchor="middle" letter-spacing="0" xml:space="preserve" fill="#4ADE80">1</text>
+<line x1="48" y1="296" x2="382" y2="296" stroke="#30363D"/>
+<text x="48" y="320" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#919BA7">Runtime authorization</text>
+<rect x="268" y="303" width="114" height="25" rx="4" fill="#292218" stroke="none"/>
+<text x="325" y="319" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="500" text-anchor="middle" letter-spacing="0" xml:space="preserve" fill="#E9B872">Unverified</text>
+<rect x="420" y="112" width="450" height="242" rx="7" fill="#141A21" stroke="#30363D"/>
+<circle cx="438" cy="133" r="3" fill="#4ADE80"/>
+<text x="450" y="137" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="600" text-anchor="start" letter-spacing="1.2" xml:space="preserve" fill="#4ADE80">DECLARATION EVIDENCE</text>
+<text x="852" y="137" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="end" letter-spacing="0" xml:space="preserve" fill="#919BA7">002_security.sql</text>
+<line x1="420" y1="150" x2="870" y2="150" stroke="#30363D"/>
+<text x="438" y="174" font-family="Consolas, Liberation Mono, monospace" font-size="10" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#919BA7">1</text>
+<text x="463" y="174" font-family="Consolas, Liberation Mono, monospace" font-size="12" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#4ADE80">ALTER TABLE public.orders</text>
+<text x="438" y="193" font-family="Consolas, Liberation Mono, monospace" font-size="10" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#919BA7">2</text>
+<text x="463" y="193" font-family="Consolas, Liberation Mono, monospace" font-size="12" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#4ADE80">  ENABLE ROW LEVEL SECURITY;</text>
+<text x="438" y="212" font-family="Consolas, Liberation Mono, monospace" font-size="10" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#919BA7">3</text>
+<text x="463" y="212" font-family="Consolas, Liberation Mono, monospace" font-size="12" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#F0F6FC"></text>
+<text x="438" y="231" font-family="Consolas, Liberation Mono, monospace" font-size="10" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#919BA7">4</text>
+<text x="463" y="231" font-family="Consolas, Liberation Mono, monospace" font-size="12" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#4ADE80">CREATE POLICY orders_read</text>
+<text x="438" y="250" font-family="Consolas, Liberation Mono, monospace" font-size="10" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#919BA7">5</text>
+<text x="463" y="250" font-family="Consolas, Liberation Mono, monospace" font-size="12" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#F0F6FC">  ON public.orders FOR SELECT</text>
+<text x="438" y="269" font-family="Consolas, Liberation Mono, monospace" font-size="10" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#919BA7">6</text>
+<text x="463" y="269" font-family="Consolas, Liberation Mono, monospace" font-size="12" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#F0F6FC">  TO app_reader</text>
+<text x="438" y="288" font-family="Consolas, Liberation Mono, monospace" font-size="10" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#919BA7">7</text>
+<text x="463" y="288" font-family="Consolas, Liberation Mono, monospace" font-size="12" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#4ADE80">  USING (owner_id = current_user);</text>
+<rect x="436" y="312" width="418" height="27" rx="4" fill="#292218" stroke="none"/>
+<circle cx="450" cy="325" r="3" fill="#E9B872"/>
+<text x="461" y="329" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#E9B872">Declared policy does not establish runtime access.</text>
+<line x1="30" y1="377" x2="870" y2="377" stroke="#30363D"/>
+<circle cx="34" cy="403" r="3" fill="#4ADE80"/>
+<text x="45" y="407" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#919BA7">RLS &amp; policies</text>
+<circle cx="249" cy="403" r="3" fill="#4ADE80"/>
+<text x="260" y="407" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#919BA7">Role privileges</text>
+<circle cx="464" cy="403" r="3" fill="#4ADE80"/>
+<text x="475" y="407" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#919BA7">Source evidence</text>
+<circle cx="679" cy="403" r="3" fill="#4ADE80"/>
+<text x="690" y="407" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#919BA7">Static analysis only</text>
+
+    </svg>

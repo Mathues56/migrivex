@@ -1,0 +1,122 @@
+<svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="900"
+        height="460"
+        viewBox="0 0 900 460"
+        role="img"
+        aria-labelledby="title desc">
+
+        <title id="title">
+            Migrivex System Architecture
+        </title>
+
+        <desc id="desc">
+            Six intelligence engines analyze local SQL
+            migrations and provide structured output
+            through CLI, Python API, MCP and JSON.
+        </desc>
+
+        <style>
+            text {
+                font-family: Arial, Helvetica, sans-serif;
+            }
+        </style>
+
+        <rect
+            width="900"
+            height="460"
+            fill="#0D1117"/>
+
+        <text x="30" y="28" font-size="11" font-weight="600" letter-spacing="2.5" text-anchor="start" fill="#4ADE80">SYSTEM ARCHITECTURE</text>
+<text x="30" y="62" font-size="28" font-weight="600" letter-spacing="-1" text-anchor="start" fill="#F0F6FC">Six engines. One intelligence layer.</text>
+<text x="30" y="86" font-size="13" font-weight="400" letter-spacing="0" text-anchor="start" fill="#919BA7">From SQL declarations to structured, evidence-based context.</text>
+<rect x="30" y="115" width="150" height="278" rx="8" fill="#141A21" stroke="#30363D"/>
+
+        <g
+            fill="none"
+            stroke="#4ADE80"
+            stroke-width="1.6"
+            stroke-linejoin="round"
+            stroke-linecap="round">
+
+            <path d="M82 195H113L128 210V251H82Z"/>
+            <path d="M113 195V210H128"/>
+            <path d="M91 223H119"/>
+            <path d="M91 232H119"/>
+            <path d="M91 241H109"/>
+
+        </g>
+    
+<text x="105" y="277" font-size="14" font-weight="600" letter-spacing="0" text-anchor="middle" fill="#F0F6FC">SQL migrations</text>
+<text x="105" y="296" font-size="11" font-weight="400" letter-spacing="0" text-anchor="middle" fill="#919BA7">Local source files</text>
+
+          <path
+            d="M180 254H222
+               M216 249
+               L222 254
+               L216 259"
+            fill="none"
+            stroke="#4ADE80"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"/>
+        
+<rect x="228" y="115" width="444" height="278" rx="8" fill="#101A16" stroke="#28563A"/>
+<circle cx="250" cy="139" r="3" fill="#4ADE80"/>
+<text x="262" y="143" font-size="13" font-weight="600" letter-spacing="0" text-anchor="start" fill="#F0F6FC">Migrivex Intelligence</text>
+<text x="652" y="143" font-size="10" font-weight="400" letter-spacing="0" text-anchor="end" fill="#4ADE80">LOCAL / OFFLINE</text>
+<rect x="244" y="160" width="201" height="56" rx="5" fill="#17231C" stroke="#2A3C31"/>
+<text x="256" y="176" font-size="9" font-weight="600" letter-spacing="0" text-anchor="start" fill="#4ADE80">01</text>
+<text x="256" y="192" font-size="12" font-weight="600" letter-spacing="0" text-anchor="start" fill="#F0F6FC">PostgreSQL AST</text>
+<text x="256" y="207" font-size="10" font-weight="400" letter-spacing="0" text-anchor="start" fill="#919BA7">Structural analysis</text>
+<rect x="453" y="160" width="201" height="56" rx="5" fill="#17231C" stroke="#2A3C31"/>
+<text x="465" y="176" font-size="9" font-weight="600" letter-spacing="0" text-anchor="start" fill="#4ADE80">02</text>
+<text x="465" y="192" font-size="12" font-weight="600" letter-spacing="0" text-anchor="start" fill="#F0F6FC">Dependency Graph</text>
+<text x="465" y="207" font-size="10" font-weight="400" letter-spacing="0" text-anchor="start" fill="#919BA7">Object relationships</text>
+<rect x="244" y="224" width="201" height="56" rx="5" fill="#17231C" stroke="#2A3C31"/>
+<text x="256" y="240" font-size="9" font-weight="600" letter-spacing="0" text-anchor="start" fill="#4ADE80">03</text>
+<text x="256" y="256" font-size="12" font-weight="600" letter-spacing="0" text-anchor="start" fill="#F0F6FC">Security Intelligence</text>
+<text x="256" y="271" font-size="10" font-weight="400" letter-spacing="0" text-anchor="start" fill="#919BA7">Declared security</text>
+<rect x="453" y="224" width="201" height="56" rx="5" fill="#17231C" stroke="#2A3C31"/>
+<text x="465" y="240" font-size="9" font-weight="600" letter-spacing="0" text-anchor="start" fill="#4ADE80">04</text>
+<text x="465" y="256" font-size="12" font-weight="600" letter-spacing="0" text-anchor="start" fill="#F0F6FC">Migration Preflight</text>
+<text x="465" y="271" font-size="10" font-weight="400" letter-spacing="0" text-anchor="start" fill="#919BA7">Potential migration impact</text>
+<rect x="244" y="288" width="201" height="56" rx="5" fill="#17231C" stroke="#2A3C31"/>
+<text x="256" y="304" font-size="9" font-weight="600" letter-spacing="0" text-anchor="start" fill="#4ADE80">05</text>
+<text x="256" y="320" font-size="12" font-weight="600" letter-spacing="0" text-anchor="start" fill="#F0F6FC">Context Optimizer</text>
+<text x="256" y="335" font-size="10" font-weight="400" letter-spacing="0" text-anchor="start" fill="#919BA7">Selective retrieval</text>
+<rect x="453" y="288" width="201" height="56" rx="5" fill="#17231C" stroke="#2A3C31"/>
+<text x="465" y="304" font-size="9" font-weight="600" letter-spacing="0" text-anchor="start" fill="#4ADE80">06</text>
+<text x="465" y="320" font-size="12" font-weight="600" letter-spacing="0" text-anchor="start" fill="#F0F6FC">Error Intelligence</text>
+<text x="465" y="335" font-size="10" font-weight="400" letter-spacing="0" text-anchor="start" fill="#919BA7">Evidence-based diagnosis</text>
+<text x="450" y="373" font-size="11" font-weight="400" letter-spacing="0" text-anchor="middle" fill="#919BA7">Engines selected per request</text>
+
+          <path
+            d="M672 254H714
+               M708 249
+               L714 254
+               L708 259"
+            fill="none"
+            stroke="#4ADE80"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"/>
+        
+<rect x="720" y="115" width="150" height="278" rx="8" fill="#141A21" stroke="#30363D"/>
+<text x="795" y="146" font-size="13" font-weight="600" letter-spacing="0" text-anchor="middle" fill="#F0F6FC">Interfaces</text>
+<rect x="737" y="165" width="116" height="34" rx="4" fill="#0D1117" stroke="#30363D"/>
+<text x="795" y="187" font-size="12" font-weight="400" letter-spacing="0" text-anchor="middle" fill="#F0F6FC">CLI</text>
+<rect x="737" y="209" width="116" height="34" rx="4" fill="#0D1117" stroke="#30363D"/>
+<text x="795" y="231" font-size="12" font-weight="400" letter-spacing="0" text-anchor="middle" fill="#F0F6FC">Python API</text>
+<rect x="737" y="253" width="116" height="34" rx="4" fill="#0D1117" stroke="#30363D"/>
+<text x="795" y="275" font-size="12" font-weight="400" letter-spacing="0" text-anchor="middle" fill="#F0F6FC">MCP</text>
+<rect x="737" y="297" width="116" height="34" rx="4" fill="#0D1117" stroke="#30363D"/>
+<text x="795" y="319" font-size="12" font-weight="400" letter-spacing="0" text-anchor="middle" fill="#F0F6FC">JSON</text>
+<text x="795" y="373" font-size="10" font-weight="400" letter-spacing="0" text-anchor="middle" fill="#919BA7">Structured output</text>
+<line x1="30" y1="416" x2="870" y2="416" stroke="#30363D"/>
+<circle cx="34" cy="439" r="3" fill="#4ADE80"/>
+<text x="45" y="443" font-size="11" font-weight="400" letter-spacing="0" text-anchor="start" fill="#919BA7">No SQL execution</text>
+<text x="450" y="443" font-size="11" font-weight="400" letter-spacing="0" text-anchor="middle" fill="#919BA7">No live database connection</text>
+<text x="870" y="443" font-size="11" font-weight="400" letter-spacing="0" text-anchor="end" fill="#919BA7">Evidence-based analysis</text>
+
+    </svg>

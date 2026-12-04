@@ -18,9 +18,9 @@ Local PostgreSQL intelligence for developers and AI coding agents.
 
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/v2/hero-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/brand/v2/hero-light.svg">
-  <img alt="Migrivex architecture: migrations feed six engines that back a Python API, a CLI and an MCP server" src="assets/brand/v2/hero-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/design-v3/hero-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/design-v3/hero-light.svg">
+  <img alt="Migrivex architecture: migrations feed six engines that back a Python API, a CLI and an MCP server" src="assets/design-v3/hero-light.svg" width="100%">
 </picture>
 
 <picture>
@@ -65,39 +65,39 @@ Six static engines. Each reads migrations and returns evidence; none executes
 SQL or contacts a database.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/engines/engine-01-ast-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/engines/engine-01-ast-light.svg">
-  <img alt="PostgreSQL AST V2: structural facts with file, line and offset evidence" src="assets/engines/engine-01-ast-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/design-v3/engine-01-ast-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/design-v3/engine-01-ast-light.svg">
+  <img alt="PostgreSQL AST: structural facts with file, line and offset evidence" src="assets/design-v3/engine-01-ast-light.svg" width="100%">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/engines/engine-02-graph-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/engines/engine-02-graph-light.svg">
-  <img alt="Dependency Graph V2: typed edges, generations and impact" src="assets/engines/engine-02-graph-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/design-v3/engine-02-graph-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/design-v3/engine-02-graph-light.svg">
+  <img alt="Dependency Graph: typed edges, generations and impact" src="assets/design-v3/engine-02-graph-light.svg" width="100%">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/engines/engine-03-security-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/engines/engine-03-security-light.svg">
-  <img alt="Security Intelligence V2: declared roles, RLS policies and privilege events" src="assets/engines/engine-03-security-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/design-v3/engine-03-security-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/design-v3/engine-03-security-light.svg">
+  <img alt="Security Intelligence: declared roles, RLS policies and privilege events" src="assets/design-v3/engine-03-security-light.svg" width="100%">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/engines/engine-04-preflight-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/engines/engine-04-preflight-light.svg">
-  <img alt="Migration Preflight V2: one candidate operation and its declared impact" src="assets/engines/engine-04-preflight-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/design-v3/engine-04-preflight-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/design-v3/engine-04-preflight-light.svg">
+  <img alt="Migration Preflight: one candidate operation and its declared impact" src="assets/design-v3/engine-04-preflight-light.svg" width="100%">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/engines/engine-05-context-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/engines/engine-05-context-light.svg">
-  <img alt="Context Optimizer V3: selection, compression and a verified token budget" src="assets/engines/engine-05-context-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/design-v3/engine-05-context-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/design-v3/engine-05-context-light.svg">
+  <img alt="Context Optimizer: selection, compression and a verified token budget" src="assets/design-v3/engine-05-context-light.svg" width="100%">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/engines/engine-06-error-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/engines/engine-06-error-light.svg">
-  <img alt="Error Intelligence V2: reported condition, bounded hypotheses and validated evidence" src="assets/engines/engine-06-error-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/design-v3/engine-06-error-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/design-v3/engine-06-error-light.svg">
+  <img alt="Error Intelligence: reported condition, bounded hypotheses and validated evidence" src="assets/design-v3/engine-06-error-light.svg" width="100%">
 </picture>
 
 Supporting modules — Project Resolver, Error Memory, Incremental Cache and
@@ -252,9 +252,9 @@ Set `MIGRIVEX_DATA_DIR` to override the base directory.
 ## Architecture
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/architecture/system-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/architecture/system-light.svg">
-  <img alt="Migrivex architecture: SQL migrations feed six static engines, which back a Python API, a CLI and an MCP server" src="assets/architecture/system-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/design-v3/architecture-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/design-v3/architecture-light.svg">
+  <img alt="Migrivex architecture: SQL migrations feed six static engines, which back a Python API, a CLI and an MCP server" src="assets/design-v3/architecture-light.svg" width="100%">
 </picture>
 
 Each interface selects the engines it needs. No request runs all six engines

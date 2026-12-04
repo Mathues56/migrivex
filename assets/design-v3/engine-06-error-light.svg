@@ -1,0 +1,66 @@
+<svg
+        xmlns="http://www.w3.org/2000/svg"
+        width="900"
+        height="480"
+        viewBox="0 0 900 480"
+        role="img"
+        aria-labelledby="title desc">
+
+        <title id="title">
+            Migrivex Error Intelligence
+        </title>
+
+        <desc id="desc">
+            Illustrative diagnostic for PostgreSQL
+            SQLSTATE 42P01. Separates reported
+            information, an unverified root cause
+            hypothesis, diagnostic evidence and
+            conditional review guidance.
+            Runtime state remains unknown.
+        </desc>
+
+        <rect x="1" y="1" width="898" height="478" rx="12" fill="#FFFFFF" stroke="#E5E9E6"/>
+<rect x="30" y="27" width="31" height="31" rx="6" fill="#FFFFFF" stroke="#15803D"/>
+<path d="M45.5 33L56 51H35Z M45.5 39V44" fill="none" stroke="#15803D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="45.5" cy="47.5" r="0.9" fill="#15803D"/>
+<text x="76" y="37" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="600" text-anchor="start" letter-spacing="1.8" xml:space="preserve" fill="#15803D">ENGINE 06</text>
+<text x="76" y="58" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="600" text-anchor="start" letter-spacing="-0.7" xml:space="preserve" fill="#142019">Error Intelligence</text>
+<text x="30" y="88" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#647067">Transform PostgreSQL errors into structured, evidence-based diagnostics.</text>
+<rect x="30" y="112" width="840" height="94" rx="7" fill="#FFF1F1" stroke="#E5E9E6"/>
+<rect x="46" y="127" width="130" height="25" rx="4" fill="#FFFFFF" stroke="none"/>
+<text x="111" y="143" font-family="Consolas, Liberation Mono, monospace" font-size="11" font-weight="600" text-anchor="middle" letter-spacing="0" xml:space="preserve" fill="#B84040">SQLSTATE 42P01</text>
+<text x="851" y="143" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="end" letter-spacing="0" xml:space="preserve" fill="#B84040">Undefined table</text>
+<text x="48" y="183" font-family="Consolas, Liberation Mono, monospace" font-size="15" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#142019">relation "public.orders" does not exist</text>
+<path d="M450 206V225 M445 220L450 225L455 220" fill="none" stroke="#15803D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="30" y="237" width="405" height="138" rx="7" fill="#F6F8F7" stroke="#E5E9E6"/>
+<text x="48" y="261" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="600" text-anchor="start" letter-spacing="1.2" xml:space="preserve" fill="#946014">ROOT CAUSE HYPOTHESIS</text>
+<text x="48" y="291" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="600" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#142019">Migration order mismatch</text>
+<text x="48" y="315" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#647067">Object may be referenced before declaration.</text>
+<rect x="48" y="333" width="142" height="25" rx="4" fill="#FFF7E8" stroke="none"/>
+<circle cx="60" cy="345" r="3" fill="#946014"/>
+<text x="71" y="349" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#946014">Cause not verified</text>
+<rect x="455" y="237" width="415" height="138" rx="7" fill="#F6F8F7" stroke="#E5E9E6"/>
+<text x="473" y="261" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="600" text-anchor="start" letter-spacing="1.2" xml:space="preserve" fill="#15803D">DIAGNOSTIC EVIDENCE</text>
+<line x1="473" y1="274" x2="852" y2="274" stroke="#E5E9E6"/>
+<text x="473" y="293" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#647067">Reported SQLSTATE</text>
+<text x="852" y="293" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="600" text-anchor="end" letter-spacing="0" xml:space="preserve" fill="#142019">42P01</text>
+<line x1="473" y1="304" x2="852" y2="304" stroke="#E5E9E6"/>
+<text x="473" y="323" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#647067">Object identity</text>
+<text x="852" y="323" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="600" text-anchor="end" letter-spacing="0" xml:space="preserve" fill="#142019">public.orders</text>
+<line x1="473" y1="334" x2="852" y2="334" stroke="#E5E9E6"/>
+<text x="473" y="353" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#647067">Runtime state</text>
+<text x="852" y="353" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="600" text-anchor="end" letter-spacing="0" xml:space="preserve" fill="#946014">Unknown</text>
+<rect x="30" y="389" width="840" height="34" rx="5" fill="#EAF7EE" stroke="none"/>
+<path d="M46 405L50 409L57 401" fill="none" stroke="#15803D" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="67" y="410" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#15803D">Review migration order and declared object identity before applying a fix.</text>
+<line x1="30" y1="440" x2="870" y2="440" stroke="#E5E9E6"/>
+<circle cx="34" cy="460" r="3" fill="#15803D"/>
+<text x="45" y="464" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#647067">SQLSTATE intelligence</text>
+<circle cx="249" cy="460" r="3" fill="#15803D"/>
+<text x="260" y="464" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#647067">Context correlation</text>
+<circle cx="464" cy="460" r="3" fill="#15803D"/>
+<text x="475" y="464" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#647067">Evidence validation</text>
+<circle cx="679" cy="460" r="3" fill="#15803D"/>
+<text x="690" y="464" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="start" letter-spacing="0" xml:space="preserve" fill="#647067">Illustrative diagnostic</text>
+
+    </svg>

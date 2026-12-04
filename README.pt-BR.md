@@ -13,9 +13,9 @@ Inteligencia local PostgreSQL para desenvolvedores e agentes de IA.
 
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/brand/v2/hero-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/brand/v2/hero-light.svg">
-  <img alt="Arquitetura do Migrivex: migrations alimentam seis motores que sustentam uma API Python, uma CLI e um servidor MCP" src="assets/brand/v2/hero-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/design-v3/hero-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/design-v3/hero-light.svg">
+  <img alt="Arquitetura do Migrivex: migrations alimentam seis motores que sustentam uma API Python, uma CLI e um servidor MCP" src="assets/design-v3/hero-light.svg" width="100%">
 </picture>
 
 <picture>
@@ -60,39 +60,39 @@ Seis motores estaticos. Cada um le migrations e retorna evidencias; nenhum
 executa SQL nem acessa um banco.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/engines/engine-01-ast-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/engines/engine-01-ast-light.svg">
-  <img alt="PostgreSQL AST V2: fatos estruturais com evidencia de arquivo, linha e offset" src="assets/engines/engine-01-ast-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/design-v3/engine-01-ast-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/design-v3/engine-01-ast-light.svg">
+  <img alt="PostgreSQL AST: fatos estruturais com evidencia de arquivo, linha e offset" src="assets/design-v3/engine-01-ast-light.svg" width="100%">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/engines/engine-02-graph-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/engines/engine-02-graph-light.svg">
-  <img alt="Dependency Graph V2: arestas tipadas, geracoes e impacto" src="assets/engines/engine-02-graph-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/design-v3/engine-02-graph-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/design-v3/engine-02-graph-light.svg">
+  <img alt="Dependency Graph: arestas tipadas, geracoes e impacto" src="assets/design-v3/engine-02-graph-light.svg" width="100%">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/engines/engine-03-security-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/engines/engine-03-security-light.svg">
-  <img alt="Security Intelligence V2: roles declarados, policies RLS e eventos de privilegio" src="assets/engines/engine-03-security-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/design-v3/engine-03-security-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/design-v3/engine-03-security-light.svg">
+  <img alt="Security Intelligence: roles declarados, policies RLS e eventos de privilegio" src="assets/design-v3/engine-03-security-light.svg" width="100%">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/engines/engine-04-preflight-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/engines/engine-04-preflight-light.svg">
-  <img alt="Migration Preflight V2: uma operacao candidata e seu impacto declarado" src="assets/engines/engine-04-preflight-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/design-v3/engine-04-preflight-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/design-v3/engine-04-preflight-light.svg">
+  <img alt="Migration Preflight: uma operacao candidata e seu impacto declarado" src="assets/design-v3/engine-04-preflight-light.svg" width="100%">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/engines/engine-05-context-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/engines/engine-05-context-light.svg">
-  <img alt="Context Optimizer V3: selecao, compressao e um orcamento de tokens verificado" src="assets/engines/engine-05-context-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/design-v3/engine-05-context-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/design-v3/engine-05-context-light.svg">
+  <img alt="Context Optimizer: selecao, compressao e um orcamento de tokens verificado" src="assets/design-v3/engine-05-context-light.svg" width="100%">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/engines/engine-06-error-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/engines/engine-06-error-light.svg">
-  <img alt="Error Intelligence V2: condicao reportada, hipoteses limitadas e evidencia validada" src="assets/engines/engine-06-error-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/design-v3/engine-06-error-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/design-v3/engine-06-error-light.svg">
+  <img alt="Error Intelligence: condicao reportada, hipoteses limitadas e evidencia validada" src="assets/design-v3/engine-06-error-light.svg" width="100%">
 </picture>
 
 Modulos de apoio — Project Resolver, Error Memory, Incremental Cache e Docker
@@ -117,9 +117,9 @@ infraestrutura apenas em leitura.
 ## Arquitetura
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/architecture/system-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/architecture/system-light.svg">
-  <img alt="Arquitetura do Migrivex: migrations alimentam seis motores estaticos que sustentam uma API Python, uma CLI e um servidor MCP" src="assets/architecture/system-light.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/design-v3/architecture-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/design-v3/architecture-light.svg">
+  <img alt="Arquitetura do Migrivex: migrations alimentam seis motores estaticos que sustentam uma API Python, uma CLI e um servidor MCP" src="assets/design-v3/architecture-light.svg" width="100%">
 </picture>
 
 Cada interface seleciona os motores de que precisa. Nenhuma requisicao executa
