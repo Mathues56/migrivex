@@ -35,7 +35,7 @@ Local PostgreSQL intelligence for developers and AI coding agents.
 
 **English** / [Português](README.pt-BR.md)
 
-[Overview](#overview) &nbsp;·&nbsp; [Quick Start](#quick-start) &nbsp;·&nbsp; [Architecture](#architecture) &nbsp;·&nbsp; [MCP Integration](#mcp-integration) &nbsp;·&nbsp; [Security](#security)
+[Overview](#overview) &nbsp;·&nbsp; [Quick Start](#quick-start) &nbsp;·&nbsp; [Architecture](#architecture) &nbsp;·&nbsp; [MCP Integration](#mcp-integration) &nbsp;·&nbsp; [Security](#security) &nbsp;·&nbsp; [Documentation](docs/README.md)
 
 </div>
 <!-- MIGRIVEX-NAV-END -->

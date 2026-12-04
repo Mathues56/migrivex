@@ -8,6 +8,26 @@ is the initial development release, the public API may still change.
 
 ## [Unreleased]
 
+### Changed — Documentation consolidation (Developer Experience, Phase 06)
+
+- New central documentation index `docs/README.md` organised into four areas:
+  Getting Started, Integrations, Technical Reference, Trust & Engineering.
+- New references derived from the real interfaces:
+  `docs/reference/CLI.md`, `docs/reference/CONFIGURATION.md`,
+  `docs/reference/MCP_TOOLS.md`, and `docs/engines/01..06` (one per engine,
+  using plain engine names).
+- New Getting Started guide (`docs/getting-started/FIRST_PROJECT.md`) and
+  `docs/developer-experience/TROUBLESHOOTING.md`, both built from commands that
+  were actually run.
+- `INSTALLATION.md` now states plainly that Migrivex is not yet on PyPI and
+  documents the wheel and source install paths; `CONTRIBUTING.md` reflects the
+  real quality gate (2,313 tests) and project structure.
+- `docs/evaluation/SUMMARY.md` (honest Phase 05 summary) and
+  `docs/release/V030_READINESS.md` (v0.3.0 readiness).
+- `scripts/check_docs.py`: a standard-library documentation validator (links,
+  images, SVG XML, UTF-8, JSON examples, CLI coverage, version strings).
+- No functionality added; version stays 0.2.0.
+
 ### Added — Real-world Evaluation Framework (Developer Experience, Phase 05)
 
 - `evaluation/` package: a reproducible harness that measures the six engines

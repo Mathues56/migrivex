@@ -44,6 +44,8 @@ not commitment. Items are added only when they can be validated.
       composite action, annotations, Job Summary and SARIF 2.1.0
 - [x] Developer Experience Phase 05 (Real-world Evaluation): reproducible
       framework over pinned real datasets and synthetic scenarios
+- [x] Developer Experience Phase 06 (Developer Documentation): four-area docs,
+      documentation validator, v0.3.0 readiness review
 - [ ] Release 0.2.0 preparation (version bump, release notes, publication)
 - [ ] Independent external audit
 

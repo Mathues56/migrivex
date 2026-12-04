@@ -49,7 +49,7 @@ in-memory; neither touches a database. Even the deep error probe reports
 migrivex doctor --json
 ```
 
-```json
+```text
 {
   "tool": "migrivex",
   "command": "doctor",
@@ -58,7 +58,7 @@ migrivex doctor --json
   "deep": false,
   "counts": {"pass": 6, "warning": 2, "fail": 0,
              "skipped": 1, "not_applicable": 1},
-  "checks": [ ... ],
+  "checks": [ ... ],          # abbreviated; real output lists every check
   "limitations": ["Import checks do not prove an engine runs; use --deep."],
   "network_accessed": false,
   "credentials_collected": false,

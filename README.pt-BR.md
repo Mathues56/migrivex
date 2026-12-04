@@ -30,7 +30,7 @@ Inteligencia local PostgreSQL para desenvolvedores e agentes de IA.
 
 [English](README.md) / **Português**
 
-[Visao geral](#visao-geral) &nbsp;·&nbsp; [Arquitetura](#arquitetura) &nbsp;·&nbsp; [Primeiros passos](#primeiros-passos) &nbsp;·&nbsp; [Integracao MCP](#integracao-mcp) &nbsp;·&nbsp; [Seguranca](#seguranca)
+[Visao geral](#visao-geral) &nbsp;·&nbsp; [Arquitetura](#arquitetura) &nbsp;·&nbsp; [Primeiros passos](#primeiros-passos) &nbsp;·&nbsp; [Integracao MCP](#integracao-mcp) &nbsp;·&nbsp; [Seguranca](#seguranca) &nbsp;·&nbsp; [Documentacao](docs/README.md)
 
 </div>
 <!-- MIGRIVEX-NAV-END -->
