@@ -78,6 +78,11 @@ DEVELOPER_COMMANDS = (
     "mcp-setup",
 )
 
+#: CI command (Phase 04), dispatched in-process like the developer commands.
+CI_COMMANDS = (
+    "ci",
+)
+
 TEST_MODULES = [    "postgres_ast.py",
     "dependency_graph.py",
     "context_optimizer.py",
@@ -297,7 +302,9 @@ def main():
 
     parser.add_argument(
         "command",
-        choices=[*COMMANDS, *DEVELOPER_COMMANDS, "mcp", "selftest"]
+        choices=[
+            *COMMANDS, *DEVELOPER_COMMANDS, *CI_COMMANDS, "mcp", "selftest",
+        ]
     )
 
     parser.add_argument(
@@ -314,6 +321,12 @@ def main():
         handler = developer.HANDLERS[args.command]
 
         return handler(args.arguments)
+
+    if args.command in CI_COMMANDS:
+
+        from .ci import commands as ci
+
+        return ci.HANDLERS[args.command](args.arguments)
 
     if args.command == "selftest":
 

@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 REVIEWED = Counter({
     ("src/sql_toolkit/cli.py", "B404", 17, "LOW", "HIGH"): 1,
-    ("src/sql_toolkit/cli.py", "B603", 115, "LOW", "HIGH"): 1,
+    ("src/sql_toolkit/cli.py", "B603", 120, "LOW", "HIGH"): 1,
     ("src/sql_toolkit/docker_doctor.py", "B404", 4, "LOW", "HIGH"): 1,
     ("src/sql_toolkit/docker_doctor.py", "B603", 63, "LOW", "HIGH"): 1,
     # B105: the literal "pass" in PredicateResult.PASS is an expression
@@ -49,6 +49,15 @@ REVIEWED = Counter({
      "B404", 20, "LOW", "HIGH"): 1,
     ("src/sql_toolkit/developer/mcp_runtime.py",
      "B603", 410, "LOW", "HIGH"): 1,
+    # B404/B603/B607: the CI change detector runs Git with an explicit
+    # argument list, shell=False, a minimal non-interactive environment and a
+    # bounded timeout. Revisions are validated and no command is read from a
+    # config file or interpolated into a shell; "git" is resolved from PATH
+    # (B607) as in the existing Docker wrapper. Reviewed.
+    ("src/sql_toolkit/ci/git.py", "B404", 19, "LOW", "HIGH"): 1,
+    ("src/sql_toolkit/ci/git.py", "B603", 127, "LOW", "HIGH"): 1,
+    ("src/sql_toolkit/ci/git.py", "B607", 183, "LOW", "HIGH"): 1,
+    ("src/sql_toolkit/ci/git.py", "B603", 191, "LOW", "HIGH"): 1,
 })
 
 

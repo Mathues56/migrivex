@@ -1,0 +1,241 @@
+name: "Migrivex Migration Review"
+description: >-
+  Static review of changed PostgreSQL migrations between two Git revisions.
+  Never executes SQL, never contacts a database, never sends telemetry.
+author: "Migrivex"
+
+branding:
+  icon: "database"
+  color: "green"
+
+inputs:
+  project:
+    description: "Project directory containing the migrations (default: repository root)."
+    required: false
+    default: "."
+  migrations:
+    description: "Migration directory relative to the project. Defaults to the auto-discovered directory."
+    required: false
+    default: ""
+  base:
+    description: "Base Git revision. Defaults to the merge base with the PR target, else HEAD~1."
+    required: false
+    default: ""
+  head:
+    description: "Head Git revision (default: HEAD)."
+    required: false
+    default: ""
+  policy:
+    description: "Policy: report-only, fail-on-high, or fail-on-critical."
+    required: false
+    default: "report-only"
+  fail-on-incomplete:
+    description: "Fail the step when the analysis could not cover the change completely."
+    required: false
+    default: "false"
+  format:
+    description: "Primary report format written to the output path: json, summary, or sarif."
+    required: false
+    default: "json"
+  output:
+    description: "File to write the primary report to. Empty writes nothing extra to disk."
+    required: false
+    default: ""
+  sarif-file:
+    description: "If set, also write a SARIF 2.1.0 report to this path."
+    required: false
+    default: ""
+  annotations:
+    description: "Emit GitHub annotations for findings (default: true)."
+    required: false
+    default: "true"
+  step-summary:
+    description: "Append a Markdown report to the Job Summary (default: true)."
+    required: false
+    default: "true"
+
+outputs:
+  analysis-status:
+    description: "ok, partial, or blocked."
+    value: ${{ steps.review.outputs.analysis-status }}
+  policy-status:
+    description: "passed, policy-violation, partial, setup-error, or usage-error."
+    value: ${{ steps.review.outputs.policy-status }}
+  changed-files:
+    description: "Number of migration files changed between the revisions."
+    value: ${{ steps.review.outputs.changed-files }}
+  finding-count:
+    description: "Number of findings observed."
+    value: ${{ steps.review.outputs.finding-count }}
+  report-path:
+    description: "Path of the primary report file, if one was written."
+    value: ${{ steps.review.outputs.report-path }}
+  sarif-path:
+    description: "Path of the SARIF file, if one was written."
+    value: ${{ steps.review.outputs.sarif-path }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.13"
+
+    # Install Migrivex from THIS action repository (the reviewed revision of
+    # the action), never from the analyzed project and never from an
+    # unpinned PyPI release. This keeps trusted action code separate from the
+    # untrusted repository under review.
+    - name: Install Migrivex (from the action revision)
+      shell: bash
+      env:
+        MIGRIVEX_ACTION_DIR: ${{ github.action_path }}
+      run: |
+        set -euo pipefail
+        python -m pip install --upgrade pip >/dev/null
+        python -m pip install --no-deps "${MIGRIVEX_ACTION_DIR}"
+        python -m pip install "mcp==1.30.0" "pglast==7.24" >/dev/null
+
+    - name: Resolve revisions
+      id: revisions
+      shell: bash
+      env:
+        INPUT_BASE: ${{ inputs.base }}
+        INPUT_HEAD: ${{ inputs.head }}
+        EVENT_NAME: ${{ github.event_name }}
+        PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      run: |
+        set -euo pipefail
+        base="${INPUT_BASE}"
+        head="${INPUT_HEAD:-HEAD}"
+
+        if [ -z "${base}" ]; then
+          if [ "${EVENT_NAME}" = "pull_request" ] \
+             && [ -n "${PR_BASE_SHA}" ]; then
+            # Compare against the PR's base commit, which the checkout's
+            # full history (fetch-depth: 0) makes reachable.
+            base="${PR_BASE_SHA}"
+          else
+            base="HEAD~1"
+          fi
+        fi
+
+        echo "base=${base}" >> "${GITHUB_OUTPUT}"
+        echo "head=${head}" >> "${GITHUB_OUTPUT}"
+
+    - name: Review migrations
+      id: review
+      shell: bash
+      # The step intentionally does NOT fail the job on a policy exit code via
+      # its own exit status handling here; it records the outcome and lets the
+      # dedicated gate step decide. This keeps outputs available for the
+      # summary and SARIF upload even when the policy is violated.
+      env:
+        MIGRIVEX_PROJECT: ${{ inputs.project }}
+        MIGRIVEX_MIGRATIONS: ${{ inputs.migrations }}
+        MIGRIVEX_BASE: ${{ steps.revisions.outputs.base }}
+        MIGRIVEX_HEAD: ${{ steps.revisions.outputs.head }}
+        MIGRIVEX_POLICY: ${{ inputs.policy }}
+        MIGRIVEX_FAIL_INCOMPLETE: ${{ inputs.fail-on-incomplete }}
+        MIGRIVEX_FORMAT: ${{ inputs.format }}
+        MIGRIVEX_OUTPUT: ${{ inputs.output }}
+        MIGRIVEX_SARIF: ${{ inputs.sarif-file }}
+        MIGRIVEX_ANNOTATIONS: ${{ inputs.annotations }}
+        MIGRIVEX_STEP_SUMMARY: ${{ inputs.step-summary }}
+        MIGRIVEX_JSON_REPORT: ${{ runner.temp }}/migrivex-report.json
+      run: |
+        set -uo pipefail
+
+        args=(ci
+          --project "${MIGRIVEX_PROJECT}"
+          --base "${MIGRIVEX_BASE}"
+          --head "${MIGRIVEX_HEAD}"
+          --policy "${MIGRIVEX_POLICY}"
+          --json-report "${MIGRIVEX_JSON_REPORT}"
+        )
+
+        if [ -n "${MIGRIVEX_OUTPUT}" ]; then
+          args+=(--format "${MIGRIVEX_FORMAT}" --output "${MIGRIVEX_OUTPUT}")
+        fi
+
+        if [ -n "${MIGRIVEX_MIGRATIONS}" ]; then
+          args+=(--migrations "${MIGRIVEX_MIGRATIONS}")
+        fi
+
+        if [ "${MIGRIVEX_FAIL_INCOMPLETE}" = "true" ]; then
+          args+=(--fail-on-incomplete)
+        fi
+
+        if [ "${MIGRIVEX_ANNOTATIONS}" = "true" ]; then
+          args+=(--annotations)
+        fi
+
+        if [ "${MIGRIVEX_STEP_SUMMARY}" = "true" ]; then
+          args+=(--write-step-summary)
+        fi
+
+        if [ -n "${MIGRIVEX_SARIF}" ]; then
+          args+=(--sarif "${MIGRIVEX_SARIF}")
+        fi
+
+        set +e
+        migrivex "${args[@]}"
+        code=$?
+        set -e
+
+        # Publish outputs from the JSON report, which is written even when the
+        # policy fails, so downstream steps always have a report.
+        python - <<'PY'
+        import json, os, sys
+        path = os.environ["MIGRIVEX_JSON_REPORT"]
+        out = os.environ["GITHUB_OUTPUT"]
+        try:
+            with open(path, encoding="utf-8") as handle:
+                doc = json.load(handle)
+        except (OSError, ValueError):
+            doc = {}
+        changed = doc.get("changed") or []
+        findings = doc.get("findings") or []
+        values = {
+            "analysis-status": doc.get("status", "blocked"),
+            "policy-status": doc.get("outcome", "setup-error"),
+            "changed-files": str(len(changed)),
+            "finding-count": str(len(findings)),
+            "report-path": os.environ.get("MIGRIVEX_OUTPUT", ""),
+            "sarif-path": os.environ.get("MIGRIVEX_SARIF", ""),
+        }
+        with open(out, "a", encoding="utf-8") as handle:
+            for key, value in values.items():
+                handle.write(f"{key}={value}\n")
+        PY
+
+        # Exit codes: 0 passed, 2 policy violation, 3 partial, 1 setup,
+        # 4 usage. The action never fails the job for a *policy* result here;
+        # it records the outcome as an output and lets the dedicated gate step
+        # decide, so the summary and SARIF upload always have data. A setup or
+        # usage error (1/4) is a real failure and stops the job.
+        echo "migrivex exit code: ${code}" >&2
+        case "${code}" in
+          0|2|3) exit 0 ;;
+          *) exit 1 ;;
+        esac
+
+    - name: Enforce policy
+      shell: bash
+      env:
+        MIGRIVEX_POLICY_STATUS: ${{ steps.review.outputs.policy-status }}
+        MIGRIVEX_ANALYSIS_STATUS: ${{ steps.review.outputs.analysis-status }}
+      run: |
+        set -euo pipefail
+        echo "analysis: ${MIGRIVEX_ANALYSIS_STATUS}"
+        echo "policy:   ${MIGRIVEX_POLICY_STATUS}"
+        if [ "${MIGRIVEX_POLICY_STATUS}" = "policy-violation" ]; then
+          echo "::error title=Migrivex::Migration policy violated."
+          exit 1
+        fi
+        if [ "${MIGRIVEX_POLICY_STATUS}" = "setup-error" ] \
+           || [ "${MIGRIVEX_POLICY_STATUS}" = "usage-error" ]; then
+          echo "::error title=Migrivex::The review could not be performed."
+          exit 1
+        fi
+        exit 0

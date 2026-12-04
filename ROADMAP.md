@@ -40,6 +40,8 @@ not commitment. Items are added only when they can be validated.
       `migrivex.json` for `--project`/`--migrations`
 - [x] Developer Experience Phase 03 (MCP Setup Intelligence):
       `mcp setup|status|doctor|tools`
+- [x] Developer Experience Phase 04 (GitHub Action): `migrivex ci`,
+      composite action, annotations, Job Summary and SARIF 2.1.0
 - [ ] Release 0.2.0 preparation (version bump, release notes, publication)
 - [ ] Independent external audit
 

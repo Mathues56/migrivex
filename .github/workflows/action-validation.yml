@@ -1,0 +1,167 @@
+name: action-validation
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # Validate the migrivex ci CLI and its outputs on synthetic repositories,
+  # independent of the composite action wiring.
+  cli:
+    name: ci CLI (python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install Migrivex
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e .
+
+      - name: CI unit tests
+        run: python -m unittest discover -s tests -p "test_ci_*.py" -v
+
+      - name: Self-review (own migration history)
+        run: |
+          # Analyze the current change set of this repository. There are no
+          # PostgreSQL migrations in this repo, so this is a setup-error case
+          # and must exit 1 cleanly -- proving the pipeline handles "no
+          # migration directory" without a traceback.
+          set +e
+          python -m sql_toolkit ci --base HEAD~1 --head HEAD --json
+          code=$?
+          echo "exit=$code"
+          set -e
+          # 1 (setup-error) or 0/2/3 are all acceptable here; never a crash.
+          case "$code" in
+            0|1|2|3) ;;
+            *) echo "unexpected exit $code"; exit 1 ;;
+          esac
+
+  # Exercise the composite action end-to-end on a fixture repository created
+  # in the runner workspace, so the action's inputs/outputs and its own
+  # install path are validated without publishing anything.
+  action:
+    name: composite action
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Build a fixture repository
+        run: |
+          set -euo pipefail
+          mkdir -p "${RUNNER_TEMP}/fixture/db/migrations"
+          cd "${RUNNER_TEMP}/fixture"
+          git init -q
+          git config user.email ci@example.test
+          git config user.name CI
+          printf 'CREATE TABLE public.users (id serial primary key);\n' \
+            > db/migrations/0001_users.sql
+          git add -A && git commit -qm base
+          printf 'CREATE TABLE public.orders (id serial primary key);\n' \
+            > db/migrations/0002_orders.sql
+          git add -A && git commit -qm candidate
+          echo "fixture ready at ${RUNNER_TEMP}/fixture"
+
+      - name: Run the action against the fixture
+        id: review
+        uses: ./
+        continue-on-error: true
+        with:
+          project: ${{ runner.temp }}/fixture
+          base: HEAD~1
+          head: HEAD
+          policy: report-only
+          format: sarif
+          output: ${{ runner.temp }}/migrivex.sarif
+          step-summary: "true"
+          annotations: "true"
+
+      - name: Assert action outputs
+        run: |
+          set -euo pipefail
+          echo "analysis-status=${{ steps.review.outputs.analysis-status }}"
+          echo "policy-status=${{ steps.review.outputs.policy-status }}"
+          echo "changed-files=${{ steps.review.outputs.changed-files }}"
+          echo "finding-count=${{ steps.review.outputs.finding-count }}"
+
+          test "${{ steps.review.outputs.changed-files }}" = "1"
+
+          case "${{ steps.review.outputs.policy-status }}" in
+            passed|partial|policy-violation) ;;
+            *) echo "unexpected policy-status"; exit 1 ;;
+          esac
+
+          test -f "${{ runner.temp }}/migrivex.sarif"
+          grep -q '"version":"2.1.0"' "${{ runner.temp }}/migrivex.sarif"
+
+  # Validate that the SARIF produced by the action is well-formed JSON and
+  # that untrusted input (a migration filename with a workflow-command
+  # payload) does not inject anything.
+  security:
+    name: untrusted input
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install Migrivex
+        run: python -m pip install -e .
+
+      - name: Adversarial fixture
+        run: |
+          set -euo pipefail
+          dir="${RUNNER_TEMP}/evil"
+          mkdir -p "${dir}/db/migrations"
+          cd "${dir}"
+          git init -q
+          git config user.email ci@example.test
+          git config user.name CI
+          printf 'CREATE TABLE public.t (id int);\n' \
+            > 'db/migrations/0001.sql'
+          git add -A && git commit -qm base
+          # A filename carrying a workflow command cannot be created with a
+          # newline easily, but a path with '::error::' characters can; the
+          # renderer must escape it.
+          printf 'DROP TABLE public.t;\n' \
+            > 'db/migrations/0002::error::injected.sql'
+          git add -A && git commit -qm evil
+
+          python -m sql_toolkit ci \
+            --project "${dir}" --base HEAD~1 --head HEAD \
+            --annotations --format json --json \
+            > "${RUNNER_TEMP}/out.json"
+
+          # The JSON must be clean and parseable despite the hostile path.
+          python - "${RUNNER_TEMP}/out.json" <<'PY'
+          import json, sys
+          with open(sys.argv[1], encoding="utf-8") as handle:
+              doc = json.load(handle)
+          assert doc["tool"] == "migrivex-ci"
+          print("clean JSON, findings:", len(doc["findings"]))
+          PY

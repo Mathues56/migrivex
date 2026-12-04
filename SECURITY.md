@@ -43,7 +43,7 @@ developer tool and is documented rather than silently assumed safe.
 Both use `shell=False`, an explicit `timeout`, and an explicit
 `check=False` so exit codes are inspected instead of raising.
 
-Bandit reports thirteen low-severity findings: `B404` and `B603` ×2 from the
+Bandit reports seventeen low-severity findings: `B404` and `B603` ×2 from the
 two fixed subprocess wrappers above; one `B105` false positive for the
 `PredicateResult.PASS = "pass"` predicate-classification keyword in
 `security_v2/policy_composition.py`; three `B105` false positives in
@@ -51,11 +51,14 @@ two fixed subprocess wrappers above; one `B105` false positive for the
 mode against the literals `"estimated"` and `"exact"` (tokenizer modes, not
 credentials) and uses a `"False"` fallback; two `B105` false positives in
 the developer layer where `CheckState.PASS = "pass"` and the display glyph
-table use `"pass"` as a state label; and one `B105` (the same display-label
+table use `"pass"` as a state label; one `B105` (the same display-label
 class), one `B404` and one `B603` from the MCP doctor, which launches the
 packaged server with an explicit argument list, `shell=False`, an inherited
-environment and a bounded timeout. They are intentional and reviewed; they
-are **not** suppressed with `# nosec`. The reviewed set is pinned in
+environment and a bounded timeout; and four (`B404`, `B603` ×2, `B607`) from
+the CI change detector, which runs Git with an explicit argument list,
+`shell=False`, a minimal non-interactive environment and a bounded timeout on
+validated revisions. They are intentional and reviewed; they are **not**
+suppressed with `# nosec`. The reviewed set is pinned in
 `scripts/check_bandit.py` so any new finding fails CI.
 
 Residual risk: `shutil.which` resolves the Docker executable through

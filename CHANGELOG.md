@@ -8,6 +8,31 @@ is the initial development release, the public API may still change.
 
 ## [Unreleased]
 
+### Added — GitHub Action (Developer Experience, Phase 04)
+
+- `migrivex ci --base REV --head REV [--policy MODE] [--json]`: review the
+  PostgreSQL migrations changed between two Git revisions. Static and offline;
+  never executes SQL, never contacts a database, never runs the analyzed
+  project's code.
+- Change detection over added, modified, removed and renamed migrations, with
+  controlled Git access (validated revisions, `shell=False`, no shell
+  interpolation, bounded time and output) and explicit handling of incomplete
+  (shallow) history.
+- Policies `report-only` (default, conservative), `fail-on-high` and
+  `fail-on-critical`, plus `--fail-on-incomplete`. Stable exit codes: `0`
+  passed, `1` setup error, `2` policy violation, `3` partial, `4` usage error.
+- `--format summary|sarif`, `--output FILE`, `--json-report FILE`,
+  `--sarif FILE`, `--annotations` (workflow-command escaped, on stderr) and
+  `--write-step-summary` (`$GITHUB_STEP_SUMMARY`).
+- SARIF 2.1.0 export: real locations only, deterministic, provenance recorded;
+  upload to Code Scanning is the workflow's optional choice.
+- Composite `action.yml` (installs Migrivex from its own revision, never the
+  analyzed project) with `analysis-status`, `policy-status`, `changed-files`,
+  `finding-count`, `report-path` and `sarif-path` outputs.
+- `.github/workflows/action-validation.yml` and the `src/sql_toolkit/ci/`
+  package; 58 tests across `tests/test_ci_*.py`. Phases combine to 2,283 unit
+  tests, 103 selftests, 12 MCP tools unchanged.
+
 ### Added — MCP Setup Intelligence (Developer Experience, Phase 03)
 
 - `migrivex mcp setup --client <claude_code|codex|vscode>`: emit one client's
