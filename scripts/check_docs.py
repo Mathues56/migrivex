@@ -116,7 +116,17 @@ def _check_versions(markdown_paths):
         return ["pyproject.toml: version not found"]
     version = match.group(1)
     pattern = re.compile(r"migrivex\s+(v?\d+\.\d+\.\d+)", re.IGNORECASE)
+
+    # Planned release notes describe a future version on purpose; they are not
+    # a claim about the current package version.
+    planned = {
+        f"docs/releases/v{version_major_minor_next(version)}.md"
+    }
+
     for path in markdown_paths:
+        relative = path.relative_to(ROOT).as_posix()
+        if relative in planned:
+            continue
         text = _read(path)
         if not isinstance(text, str):
             continue
@@ -127,6 +137,15 @@ def _check_versions(markdown_paths):
                     f"{path}: states migrivex {stated}, package is {version}"
                 )
     return problems
+
+
+def version_major_minor_next(version):
+    """Return the next minor version ``MAJOR.MINOR.0`` after ``version``."""
+
+    parts = version.split(".")
+    major = int(parts[0])
+    minor = int(parts[1]) + 1 if len(parts) > 1 else 0
+    return f"{major}.{minor}.0"
 
 
 def _check_cli_reference():
