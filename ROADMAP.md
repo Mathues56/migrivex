@@ -34,6 +34,12 @@ not commitment. Items are added only when they can be validated.
 
 ## 0.2.0 — next
 
+- [x] Developer Experience Phase 01 (installation intelligence):
+      `doctor`, `info`, `init`, `cache`, `mcp-setup`
+- [x] Developer CLI Phase 02: `migrivex config` and consumption of
+      `migrivex.json` for `--project`/`--migrations`
+- [x] Developer Experience Phase 03 (MCP Setup Intelligence):
+      `mcp setup|status|doctor|tools`
 - [ ] Release 0.2.0 preparation (version bump, release notes, publication)
 - [ ] Independent external audit
 

@@ -43,15 +43,20 @@ developer tool and is documented rather than silently assumed safe.
 Both use `shell=False`, an explicit `timeout`, and an explicit
 `check=False` so exit codes are inspected instead of raising.
 
-Bandit reports eight low-severity findings: `B404` and `B603` ×2 from the two
-fixed subprocess wrappers above; one `B105` false positive for the
+Bandit reports thirteen low-severity findings: `B404` and `B603` ×2 from the
+two fixed subprocess wrappers above; one `B105` false positive for the
 `PredicateResult.PASS = "pass"` predicate-classification keyword in
-`security_v2/policy_composition.py`; and three `B105` false positives in
+`security_v2/policy_composition.py`; three `B105` false positives in
 `context_v3/context_contract.py` where the JSON contract compares a count
 mode against the literals `"estimated"` and `"exact"` (tokenizer modes, not
-credentials) and uses a `"False"` fallback. They are intentional and
-reviewed; they are **not** suppressed with `# nosec`. The reviewed set is
-pinned in `scripts/check_bandit.py` so any new finding fails CI.
+credentials) and uses a `"False"` fallback; two `B105` false positives in
+the developer layer where `CheckState.PASS = "pass"` and the display glyph
+table use `"pass"` as a state label; and one `B105` (the same display-label
+class), one `B404` and one `B603` from the MCP doctor, which launches the
+packaged server with an explicit argument list, `shell=False`, an inherited
+environment and a bounded timeout. They are intentional and reviewed; they
+are **not** suppressed with `# nosec`. The reviewed set is pinned in
+`scripts/check_bandit.py` so any new finding fails CI.
 
 Residual risk: `shutil.which` resolves the Docker executable through
 `PATH`. An attacker who can place a malicious `docker` earlier on `PATH`

@@ -6,8 +6,64 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 This project uses [Semantic Versioning](https://semver.org/). Because 0.1.0
 is the initial development release, the public API may still change.
 
-## [0.2.0] - 2026-12-02
+## [Unreleased]
 
+### Added — MCP Setup Intelligence (Developer Experience, Phase 03)
+
+- `migrivex mcp setup --client <claude_code|codex|vscode>`: emit one client's
+  STDIO config. A preview by default; `--write FILE` saves it only inside
+  `--project`, never overwriting an existing file. `--executable absolute`
+  resolves the real launch path for virtualenvs.
+- `migrivex mcp status`: server availability, transport, protocol version,
+  tool count and known config files. Server availability and client
+  connection are reported separately; a config file is never taken as proof
+  of a connection.
+- `migrivex mcp doctor`: a bounded, controlled STDIO handshake
+  (`initialize` + `tools/list`) with subprocess launch, thread-read stdout,
+  line/capture caps, timeout and guaranteed shutdown. No shell, no SQL, no
+  network, no config-derived commands.
+- `migrivex mcp tools`: the tool catalog read from the live server registry
+  (name, description, input schema, required arguments), never a parallel
+  list.
+- `developer/mcp_runtime.py` (registry + probe), `developer/mcp_commands.py`
+  (handlers); `mcp_setup.py` gained client aliases, project target detection
+  and executable resolution.
+- 44 tests in `tests/test_developer_mcp.py`.
+- Phases combine to 2,221 unit tests, 103 selftests, 12 MCP tools unchanged.
+
+### Fixed — Phase 01/02/03 audit
+
+- `mcp status` no longer raises a traceback when the project is missing, is not
+  a directory, or has no resolvable migration directory; it reports
+  `server_available: false` with a `reason` and a clean JSON document.
+- `mcp setup --write` refuses a destination outside `--project` **before**
+  creating any directory, so a refused traversal no longer leaves stray
+  directories outside the project; containment is re-checked after creation.
+- The `mcp` subcommands now refuse an invalid `migrivex.json` in the current
+  directory (`{"reason": "invalid_config"}`), matching the engine commands,
+  instead of silently ignoring it.
+- 4 regression tests added (`tests/test_developer_mcp.py`); phases combine to
+  2,225 unit tests.
+
+### Added — Developer CLI (Phase 02)
+
+- `migrivex config [--project DIR] [--json]`: shows and validates a
+  project's `migrivex.json` — project kind, schema version, and whether each
+  recorded migration directory still exists. Read-only: the file is never
+  repaired or rewritten. Exit codes: `0` valid, `2` missing, `1` invalid.
+- The CLI now **consumes** `migrivex.json`: engine commands (`project`,
+  `ast`, `graph`, `index`, `inspect`, `diagnose`, `security`, `preflight`,
+  `preflight-v2`, `context-v3`, `memory`) and `mcp` fill in `--project` from a
+  config in the current directory, and a single recorded migration directory
+  as `--migrations`. An explicit flag always wins; a present-but-invalid
+  config stops the command. Injected values are announced on stderr so JSON on
+  stdout stays clean.
+- `developer/config_resolution.py`: config inspection, defaulting and a note
+  builder; `ConfigReport` contract and `render_config`.
+- 30 tests in `tests/test_developer_config.py`.
+- Phases combined: 2,177 unit tests, 103 selftests, 12 MCP tools unchanged.
+
+## [0.2.0] - 2026-12-02
 Release notes: `docs/releases/v0.2.0.md`.
 
 Migrivex 0.2.0 completes six integrated static engines. Everything below was

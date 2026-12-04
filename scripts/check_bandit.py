@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 REVIEWED = Counter({
     ("src/sql_toolkit/cli.py", "B404", 17, "LOW", "HIGH"): 1,
-    ("src/sql_toolkit/cli.py", "B603", 103, "LOW", "HIGH"): 1,
+    ("src/sql_toolkit/cli.py", "B603", 115, "LOW", "HIGH"): 1,
     ("src/sql_toolkit/docker_doctor.py", "B404", 4, "LOW", "HIGH"): 1,
     ("src/sql_toolkit/docker_doctor.py", "B603", 63, "LOW", "HIGH"): 1,
     # B105: the literal "pass" in PredicateResult.PASS is an expression
@@ -30,6 +30,25 @@ REVIEWED = Counter({
      "B105", 116, "LOW", "MEDIUM"): 1,
     ("src/sql_toolkit/context_v3/context_contract.py",
      "B105", 397, "LOW", "MEDIUM"): 1,
+    # B105: CheckState.PASS = "pass" and the display glyph table use the
+    # string "pass" as a state label, not a credential. Reviewed false
+    # positives (same class as PredicateResult.PASS above).
+    ("src/sql_toolkit/developer/model.py",
+     "B105", 24, "LOW", "MEDIUM"): 1,
+    ("src/sql_toolkit/developer/diagnostics.py",
+     "B105", 29, "LOW", "MEDIUM"): 1,
+    # B105: the doctor's state-glyph table uses "pass" as a display label,
+    # not a credential. Reviewed false positive (same class as above).
+    ("src/sql_toolkit/developer/mcp_commands.py",
+     "B105", 298, "LOW", "MEDIUM"): 1,
+    # B404/B603: the MCP doctor launches the packaged server with an explicit
+    # argument list, shell=False, an inherited environment, a bounded timeout
+    # and a controlled shutdown. The command comes from trusted literals, never
+    # from a config file. Reviewed.
+    ("src/sql_toolkit/developer/mcp_runtime.py",
+     "B404", 20, "LOW", "HIGH"): 1,
+    ("src/sql_toolkit/developer/mcp_runtime.py",
+     "B603", 410, "LOW", "HIGH"): 1,
 })
 
 

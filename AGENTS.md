@@ -39,8 +39,8 @@ Guidance for AI coding agents working in this repository.
     .\.venv\Scripts\python.exe scripts/test_mcp.py
     .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 
-Expected: Ruff clean; Bandit 5 low findings (reviewed, `scripts/check_bandit.py`);
-selftest 103/103; MCP 38/38 over nine tools; unittest 920 passing.
+Expected: Ruff clean; Bandit 13 low findings (reviewed, `scripts/check_bandit.py`);
+selftest 103/103; MCP 63 checks over twelve tools; unittest 2225 passing.
 
 ## Invariants to preserve
 

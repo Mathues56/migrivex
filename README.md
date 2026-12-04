@@ -227,10 +227,17 @@ The official command is `migrivex`. It keeps the original subcommand syntax:
     migrivex context-v3 --project . --query orders
     migrivex diagnose-v2 --sqlstate 42P01 --target public.orders
     migrivex memory    init --project examples/demo-shop
+    migrivex config    --project examples/demo-shop
     migrivex doctor
 
 The MCP server is exposed as `migrivex-mcp --project <path>` (or
-`migrivex mcp --project <path>`).
+`migrivex mcp --project <path>`). To configure a client, inspect it, or run a
+live handshake:
+
+    migrivex mcp tools  --json
+    migrivex mcp setup  --client claude-code --project .
+    migrivex mcp status --project .
+    migrivex mcp doctor --project .
 
 Runtime data (incremental cache and investigation memory) is written to a
 per-user data directory, never inside the installed package:

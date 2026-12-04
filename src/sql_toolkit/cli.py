@@ -27,6 +27,9 @@ COMMANDS = {
     "doctor": (
         "docker_doctor.py", ["doctor"]
     ),
+    "doctor-docker": (
+        "docker_doctor.py", ["doctor"]
+    ),
     "project": (
         "project.py", []
     ),
@@ -65,8 +68,17 @@ COMMANDS = {
     )
 }
 
-TEST_MODULES = [
-    "postgres_ast.py",
+#: Developer Experience commands, dispatched in-process (no subprocess).
+DEVELOPER_COMMANDS = (
+    "doctor",
+    "info",
+    "init",
+    "config",
+    "cache",
+    "mcp-setup",
+)
+
+TEST_MODULES = [    "postgres_ast.py",
     "dependency_graph.py",
     "context_optimizer.py",
     "error_engine.py",
@@ -185,6 +197,84 @@ def selftest():
     return 0 if success else 1
 
 
+def _apply_config_defaults(command, arguments):
+    """Fill ``--project``/``--migrations`` from ``./migrivex.json``.
+
+    Only subprocess-dispatched engine commands and ``mcp`` are considered;
+    the in-process developer commands already default ``--project`` to the
+    current directory. An explicit flag always wins.
+
+    Returns ``(arguments, ok)``. When a config is present but invalid, ``ok``
+    is ``False`` and the caller must stop; a valid config's injected values
+    are announced on stderr so JSON on stdout stays clean.
+    """
+
+    from .developer.config_resolution import (
+        apply_project_defaults,
+        config_note,
+    )
+    from .developer.model import DevError as DeveloperError
+
+    try:
+        filled, applied = apply_project_defaults(command, arguments)
+    except DeveloperError as error:
+        print(json.dumps({
+            "status": "blocked",
+            "reason": "invalid_config",
+            "message": str(error),
+        }, ensure_ascii=True))
+
+        return arguments, False
+
+    if applied:
+        print(config_note(applied), file=sys.stderr)
+
+    return filled, True
+
+
+def _run_mcp(arguments):
+    """Dispatch ``migrivex mcp``.
+
+    ``migrivex mcp setup|status|doctor|tools ...`` run the developer
+    intelligence commands in-process. Anything else is the existing STDIO
+    server launch (``migrivex mcp --project DIR``), whose behaviour is
+    unchanged apart from the config-default fill-in added in Phase 02.
+    """
+
+    from .developer.mcp_commands import HANDLERS, SUBCOMMANDS
+
+    if arguments and arguments[0] in SUBCOMMANDS:
+        # A config that exists but is invalid must be refused, not ignored:
+        # the engine commands already block on it, and the mcp subcommands
+        # read the project from the same place.
+        from .developer.config_resolution import check_local_config
+        from .developer.model import DevError as DeveloperError
+
+        try:
+            check_local_config()
+        except DeveloperError as error:
+            print(json.dumps({
+                "status": "blocked",
+                "reason": "invalid_config",
+                "message": str(error),
+            }, ensure_ascii=True))
+
+            return 1
+
+        return HANDLERS[arguments[0]](arguments[1:])
+
+    from .mcp_server import main as mcp_main
+
+    filled, ok = _apply_config_defaults("mcp", arguments)
+
+    if not ok:
+        return 1
+
+    sys.argv = ["migrivex-mcp", *filled]
+
+    return mcp_main()
+
+
 def main():
 
     parser = argparse.ArgumentParser(
@@ -207,7 +297,7 @@ def main():
 
     parser.add_argument(
         "command",
-        choices=[*COMMANDS, "mcp", "selftest"]
+        choices=[*COMMANDS, *DEVELOPER_COMMANDS, "mcp", "selftest"]
     )
 
     parser.add_argument(
@@ -216,6 +306,14 @@ def main():
     )
 
     args = parser.parse_args()
+
+    if args.command in DEVELOPER_COMMANDS:
+
+        from .developer import commands as developer
+
+        handler = developer.HANDLERS[args.command]
+
+        return handler(args.arguments)
 
     if args.command == "selftest":
 
@@ -226,19 +324,20 @@ def main():
 
     if args.command == "mcp":
 
-        from .mcp_server import main as mcp_main
-
-        sys.argv = ["migrivex-mcp", *args.arguments]
-
-        return mcp_main()
+        return _run_mcp(args.arguments)
 
     module, prefix = COMMANDS[args.command]
+
+    arguments, ok = _apply_config_defaults(args.command, args.arguments)
+
+    if not ok:
+        return 1
 
     try:
 
         result = invoke(
             module,
-            [*prefix, *args.arguments]
+            [*prefix, *arguments]
         )
 
         return result.returncode
