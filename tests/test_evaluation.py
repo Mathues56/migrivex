@@ -19,6 +19,14 @@ for path in (str(SRC), str(ROOT)):
 
 from evaluation.datasets import content_hash, read_sql_files
 from evaluation.evaluate import evaluate_dataset
+from evaluation.metrics import (
+    coverage,
+    determinism,
+    f1,
+    precision,
+    recall,
+    set_prf,
+)
 from evaluation.model import (
     GroundTruthLabel,
     Tier,
@@ -30,52 +38,50 @@ from evaluation.registry import (
     load_scenarios,
 )
 
-from evaluation import metrics
-
 
 class MetricTests(unittest.TestCase):
     def test_precision_basic(self):
-        metric = metrics.precision(3, 1)
+        metric = precision(3, 1)
         self.assertAlmostEqual(metric.value, 0.75)
         self.assertEqual(metric.samples, 4)
 
     def test_recall_basic(self):
-        metric = metrics.recall(3, 1)
+        metric = recall(3, 1)
         self.assertAlmostEqual(metric.value, 0.75)
 
     def test_f1_basic(self):
-        metric = metrics.f1(3, 1, 1)
+        metric = f1(3, 1, 1)
         self.assertIsNotNone(metric.value)
 
     def test_empty_denominator_is_not_applicable(self):
-        metric = metrics.precision(0, 0)
+        metric = precision(0, 0)
         self.assertIsNone(metric.value)
         self.assertFalse(metric.applicable)
 
     def test_empty_recall_is_not_applicable(self):
-        metric = metrics.recall(0, 0)
+        metric = recall(0, 0)
         self.assertIsNone(metric.value)
 
     def test_f1_with_empty_denominator_is_none(self):
-        metric = metrics.f1(0, 0, 0)
+        metric = f1(0, 0, 0)
         self.assertIsNone(metric.value)
 
     def test_zero_value_is_distinct_from_not_applicable(self):
-        zero = metrics.recall(0, 5)
-        not_applicable = metrics.recall(0, 0)
+        zero = recall(0, 5)
+        not_applicable = recall(0, 0)
         self.assertEqual(zero.value, 0.0)
         self.assertIsNone(not_applicable.value)
 
     def test_coverage(self):
-        metric = metrics.coverage(8, 10)
+        metric = coverage(8, 10)
         self.assertAlmostEqual(metric.value, 0.8)
 
     def test_determinism(self):
-        metric = metrics.determinism(3, 3)
+        metric = determinism(3, 3)
         self.assertEqual(metric.value, 1.0)
 
     def test_set_prf_perfect(self):
-        prf = metrics.set_prf({"a", "b"}, {"a", "b"})
+        prf = set_prf({"a", "b"}, {"a", "b"})
         for metric in prf:
             self.assertEqual(metric.value, 1.0)
 
