@@ -1,0 +1,25 @@
+{
+  "name": "supabase_partitions",
+  "source_kind": "real",
+  "tier": "B",
+  "url": "https://github.com/supabase/supabase",
+  "license": "Apache-2.0",
+  "commit": "9a27a1542c690287bc31d00e608e6609fc1a120a",
+  "directories": [
+    "examples/enterprise-patterns/partitions/supabase/migrations"
+  ],
+  "ordering": "lexicographic",
+  "sql_characteristics": [
+    "partitioned_tables",
+    "range_partition",
+    "list_partition",
+    "foreign_keys"
+  ],
+  "limitations": [
+    "partition mechanics are partially represented by the engines"
+  ],
+  "files": 3,
+  "bytes": 1312,
+  "sha256": "94aae52ce8502c3278cda97f57e7f2382d5c6a37964ebf38093a4350e7f83d3a",
+  "notes": "Supabase enterprise-patterns partitioning example."
+}

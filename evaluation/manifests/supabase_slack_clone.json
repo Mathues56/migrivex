@@ -1,0 +1,26 @@
+{
+  "name": "supabase_slack_clone",
+  "source_kind": "real",
+  "tier": "C",
+  "url": "https://github.com/supabase/supabase",
+  "license": "Apache-2.0",
+  "commit": "9a27a1542c690287bc31d00e608e6609fc1a120a",
+  "directories": [
+    "examples/slack-clone/nextjs-slack-clone/supabase/migrations"
+  ],
+  "ordering": "lexicographic",
+  "sql_characteristics": [
+    "relations",
+    "foreign_keys",
+    "rls",
+    "policies",
+    "functions"
+  ],
+  "limitations": [
+    "two-file history"
+  ],
+  "files": 2,
+  "bytes": 7797,
+  "sha256": "e9c535b4f21559c65c24b321af7c2d56057544d1f67791caada63f07fc7be139",
+  "notes": "Supabase Slack clone example."
+}

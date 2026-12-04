@@ -42,6 +42,8 @@ not commitment. Items are added only when they can be validated.
       `mcp setup|status|doctor|tools`
 - [x] Developer Experience Phase 04 (GitHub Action): `migrivex ci`,
       composite action, annotations, Job Summary and SARIF 2.1.0
+- [x] Developer Experience Phase 05 (Real-world Evaluation): reproducible
+      framework over pinned real datasets and synthetic scenarios
 - [ ] Release 0.2.0 preparation (version bump, release notes, publication)
 - [ ] Independent external audit
 

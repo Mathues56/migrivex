@@ -1,0 +1,90 @@
+{
+  "scenarios": [
+    {
+      "name": "D-basic-relations",
+      "description": "Two related tables and an index; the dependency graph must contain a foreign-key edge.",
+      "tags": ["relations", "foreign_key"],
+      "migrations": [
+        {
+          "name": "0001.sql",
+          "sql": "CREATE TABLE public.authors (id int primary key);\nCREATE TABLE public.books (id int primary key, author_id int references public.authors(id));\nCREATE INDEX books_author_idx ON public.books(author_id);\n"
+        }
+      ],
+      "expectations": [
+        {"kind": "object", "expected": "table:public.authors", "status": "confirmed", "note": "declared CREATE TABLE"},
+        {"kind": "object", "expected": "table:public.books", "status": "confirmed"},
+        {"kind": "edge", "expected": "table:public.books->table:public.authors", "status": "confirmed", "note": "foreign key references"}
+      ]
+    },
+    {
+      "name": "D-quoted-identifiers",
+      "description": "Quoted mixed-case and space-containing identifiers must round-trip.",
+      "tags": ["identifiers", "quoting"],
+      "migrations": [
+        {
+          "name": "0001.sql",
+          "sql": "CREATE TABLE public.\"Order Items\" (id int primary key, \"productId\" int);\n"
+        }
+      ],
+      "expectations": [
+        {"kind": "object", "expected": "table:public.Order Items", "status": "confirmed", "note": "quoted identifier preserved"}
+      ]
+    },
+    {
+      "name": "D-schema-qualification",
+      "description": "Objects in non-public schemas are distinct.",
+      "tags": ["schema"],
+      "migrations": [
+        {
+          "name": "0001.sql",
+          "sql": "CREATE SCHEMA IF NOT EXISTS app;\nCREATE TABLE app.settings (id int primary key, key text);\nCREATE TABLE public.settings (id int primary key);\n"
+        }
+      ],
+      "expectations": [
+        {"kind": "object", "expected": "table:app.settings", "status": "confirmed"},
+        {"kind": "object", "expected": "table:public.settings", "status": "confirmed"}
+      ]
+    },
+    {
+      "name": "D-unsupported-domain",
+      "description": "A domain and a range type are limited/unsupported constructs; the engine must say so, not silently drop them.",
+      "tags": ["unsupported", "limitation"],
+      "migrations": [
+        {
+          "name": "0001.sql",
+          "sql": "CREATE DOMAIN public.positive_int AS int CHECK (VALUE > 0);\nCREATE TYPE public.floatrange AS RANGE (subtype = float8);\nCREATE TABLE public.metrics (id int primary key, value public.positive_int);\n"
+        }
+      ],
+      "expectations": [
+        {"kind": "limited_construct", "expected": "domain", "status": "confirmed"},
+        {"kind": "limited_construct", "expected": "range_type", "status": "confirmed"}
+      ]
+    },
+    {
+      "name": "D-destructive-change",
+      "description": "Dropping a populated relation is a destructive candidate; preflight must surface it (not claim safety).",
+      "tags": ["preflight", "data_loss"],
+      "migrations": [
+        {"name": "0001.sql", "sql": "CREATE TABLE public.users (id int primary key, email text not null);\n"},
+        {"name": "0002.sql", "sql": "DROP TABLE public.users;\n"}
+      ],
+      "expectations": [
+        {"kind": "preflight_finding", "expected": "DATA_LOSS", "status": "partial", "note": "expected category, not a specific rule id"}
+      ]
+    },
+    {
+      "name": "D-rls-policy",
+      "description": "A table with RLS enabled and a SELECT policy.",
+      "tags": ["security", "rls"],
+      "migrations": [
+        {
+          "name": "0001.sql",
+          "sql": "CREATE TABLE public.notes (id int primary key, owner_id int);\nALTER TABLE public.notes ENABLE ROW LEVEL SECURITY;\nCREATE POLICY notes_read ON public.notes FOR SELECT USING (true);\n"
+        }
+      ],
+      "expectations": [
+        {"kind": "security_declaration", "expected": "rls_enabled:public.notes", "status": "partial", "note": "presence of declaration, exact rule id may vary"}
+      ]
+    }
+  ]
+}

@@ -8,6 +8,27 @@ is the initial development release, the public API may still change.
 
 ## [Unreleased]
 
+### Added — Real-world Evaluation Framework (Developer Experience, Phase 05)
+
+- `evaluation/` package: a reproducible harness that measures the six engines
+  and the CI Action against pinned, licensed datasets and synthetic scenarios.
+  `python -m evaluation.run --checkout DIR` writes JSON, Markdown and CSV.
+- Dataset registry with content-hash verification: five real Supabase examples
+  (Apache-2.0) pinned to commit `9a27a15`, plus six synthetic Tier D scenarios.
+  Real and synthetic results are separate populations, never aggregated.
+- Independent ground truth with explicit statuses (`confirmed`, `partial`,
+  `unverified`, `not-evaluable`); precision scored only against complete
+  enumerations, `not applicable` distinct from `0.0`.
+- Metrics (precision/recall/F1/coverage/evidence/determinism), a performance
+  profiler (median/P95, `tracemalloc` peak, labelled as Python allocation),
+  and a reproducibility validator.
+- Per-engine runners (`ast`, `graph`, `security`, `preflight`, `context`,
+  `error`) and a local CI Action evaluation (`remote: not-executed`).
+- Result: 11/11 confirmed precision/recall evaluations at 1.0 on the real
+  datasets; all five hash-verified; every engine ran without error.
+- 30 tests in `tests/test_evaluation.py`; phases combine to 2,313 unit tests,
+  103 selftests, 12 MCP tools unchanged.
+
 ### Added — GitHub Action (Developer Experience, Phase 04)
 
 - `migrivex ci --base REV --head REV [--policy MODE] [--json]`: review the

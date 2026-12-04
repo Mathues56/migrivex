@@ -1,0 +1,20 @@
+{
+  "cases": [
+    {
+      "case": "supabase_supachat/tables",
+      "labels": [
+        {
+          "kind": "table",
+          "expected": "public.chats",
+          "status": "partial",
+          "note": "CREATE TABLE chats (unqualified) -- engine may qualify differently"
+        },
+        {
+          "kind": "table",
+          "expected": "public.chat_messages",
+          "status": "partial"
+        }
+      ]
+    }
+  ]
+}

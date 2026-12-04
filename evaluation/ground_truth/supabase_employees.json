@@ -1,0 +1,21 @@
+{
+  "cases": [
+    {
+      "case": "supabase_employees/tables",
+      "labels": [
+        {
+          "kind": "table",
+          "expected": "public.employees",
+          "status": "confirmed",
+          "note": "read directly from CREATE TABLE (unqualified -> public search_path)"
+        },
+        {
+          "kind": "complete",
+          "expected": "table",
+          "status": "confirmed",
+          "note": "label list enumerates every object of this kind in the dataset"
+        }
+      ]
+    }
+  ]
+}

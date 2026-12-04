@@ -1,0 +1,4833 @@
+{
+  "ci_action": {
+    "cases": [
+      {
+        "case": "no-change",
+        "changed": 0,
+        "exit_code": 0,
+        "json_clean": true,
+        "outcome": "passed",
+        "remote": "not-executed",
+        "status": "ok"
+      },
+      {
+        "case": "added-migration",
+        "changed": 2,
+        "exit_code": 3,
+        "json_clean": true,
+        "outcome": "partial",
+        "remote": "not-executed",
+        "status": "partial"
+      },
+      {
+        "case": "single-added",
+        "changed": 1,
+        "exit_code": 3,
+        "json_clean": true,
+        "outcome": "partial",
+        "remote": "not-executed",
+        "status": "partial"
+      },
+      {
+        "case": "destructive-change",
+        "changed": 1,
+        "exit_code": 3,
+        "json_clean": true,
+        "outcome": "partial",
+        "remote": "not-executed",
+        "status": "partial"
+      },
+      {
+        "case": "policy-violation",
+        "changed": 1,
+        "exit_code": 2,
+        "json_clean": true,
+        "outcome": "policy-violation",
+        "remote": "not-executed",
+        "status": "partial"
+      }
+    ],
+    "note": "These are local in-process runs; the GitHub Actions workflow has not been executed remotely.",
+    "remote_status": "not-executed"
+  },
+  "environment": {
+    "machine": "AMD64",
+    "migrivex_version": "0.2.0",
+    "parser": "pglast v7.24",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "processor": "Intel64 Family 6 Model 42 Stepping 7, GenuineIntel",
+    "python": "3.13.3"
+  },
+  "evaluation_version": "1.0",
+  "population_note": "real datasets and synthetic scenarios are separate populations; they are never aggregated into one score",
+  "real_datasets": [
+    {
+      "actual_sha256": "f6a7202c613a9695185dfdbe89a78bea6471fde4c2b06ec48c0a32f7e5cd8ab7",
+      "bytes": 247,
+      "dataset": "supabase_employees",
+      "engines": {
+        "ast": {
+          "observation": {
+            "dataset": "supabase_employees",
+            "defect_class": null,
+            "elapsed_ms": 1.762,
+            "engine": "ast",
+            "error": null,
+            "facts": {
+              "coverage_full": [
+                "alter_table",
+                "table"
+              ],
+              "coverage_limited": [],
+              "files": 2,
+              "object_count": 2,
+              "objects": [
+                {
+                  "column": 1,
+                  "file": "20241205075911_create_employees_table.sql",
+                  "kind": "table",
+                  "line": 1,
+                  "name": "employees"
+                },
+                {
+                  "column": 1,
+                  "file": "20241205080043_add_department_to_employees_table.sql",
+                  "kind": "alter_table",
+                  "line": 1,
+                  "name": "public.employees"
+                }
+              ],
+              "statement_types": {
+                "AlterTableStmt": 1,
+                "CreateStmt": 1
+              }
+            },
+            "ok": true
+          },
+          "performance": {
+            "max_ms": 3.037,
+            "median_ms": 2.915,
+            "memory_note": "tracemalloc peak (Python allocations), not process RSS",
+            "min_ms": 2.906,
+            "p95_ms": 3.037,
+            "peak_traced_bytes": 15887,
+            "repetitions": 3,
+            "warmup": 1
+          }
+        },
+        "graph": {
+          "observation": {
+            "dataset": "supabase_employees",
+            "defect_class": null,
+            "elapsed_ms": 13.203,
+            "engine": "graph",
+            "error": null,
+            "facts": {
+              "edge_count": 7,
+              "edges": [
+                {
+                  "relation": "schema_membership",
+                  "source": "table:.employees",
+                  "target": "schema:.None"
+                },
+                {
+                  "relation": "column_reference",
+                  "source": "column:.employees.id",
+                  "target": "table:.employees"
+                },
+                {
+                  "relation": "sequence_reference",
+                  "source": "column:.employees.id",
+                  "target": "sequence:.employees_id_seq"
+                },
+                {
+                  "relation": "column_reference",
+                  "source": "column:.employees.name",
+                  "target": "table:.employees"
+                },
+                {
+                  "relation": "column_reference",
+                  "source": "column:.employees.email",
+                  "target": "table:.employees"
+                },
+                {
+                  "relation": "column_reference",
+                  "source": "column:.employees.created_at",
+                  "target": "table:.employees"
+                },
+                {
+                  "relation": "column_reference",
+                  "source": "column:public.employees.department",
+                  "target": "table:public.employees"
+                }
+              ],
+              "isolated": 0,
+              "node_count": 9,
+              "nodes": [
+                {
+                  "kind": "schema",
+                  "name": null,
+                  "schema": null,
+                  "subobject": null
+                },
+                {
+                  "kind": "column",
+                  "name": "employees",
+                  "schema": null,
+                  "subobject": "id"
+                },
+                {
+                  "kind": "column",
+                  "name": "employees",
+                  "schema": null,
+                  "subobject": "email"
+                },
+                {
+                  "kind": "column",
+                  "name": "employees",
+                  "schema": null,
+                  "subobject": "created_at"
+                },
+                {
+                  "kind": "column",
+                  "name": "employees",
+                  "schema": "public",
+                  "subobject": "department"
+                },
+                {
+                  "kind": "sequence",
+                  "name": "employees_id_seq",
+                  "schema": null,
+                  "subobject": null
+                },
+                {
+                  "kind": "table",
+                  "name": "employees",
+                  "schema": "public",
+                  "subobject": null
+                },
+                {
+                  "kind": "table",
+                  "name": "employees",
+                  "schema": null,
+                  "subobject": null
+                },
+                {
+                  "kind": "column",
+                  "name": "employees",
+                  "schema": null,
+                  "subobject": "name"
+                }
+              ],
+              "report": {
+                "bytes_processed": 247,
+                "declarations": 1,
+                "errors": [],
+                "evidence": 7,
+                "files_attempted": 2,
+                "files_failed": 0,
+                "files_scanned": 2,
+                "project_type": "postgresql",
+                "skipped_files": 0,
+                "truncated": false,
+                "truncation_reasons": []
+              }
+            },
+            "ok": true
+          },
+          "performance": {
+            "max_ms": 16.925,
+            "median_ms": 14.27,
+            "memory_note": "tracemalloc peak (Python allocations), not process RSS",
+            "min_ms": 13.249,
+            "p95_ms": 16.925,
+            "peak_traced_bytes": 5262098,
+            "repetitions": 3,
+            "warmup": 1
+          }
+        },
+        "preflight": {
+          "observation": {
+            "dataset": "supabase_employees",
+            "defect_class": null,
+            "elapsed_ms": 17.066,
+            "engine": "preflight",
+            "error": null,
+            "facts": {
+              "candidate": "20241205080043_add_department_to_employees_table.sql",
+              "coverage_complete": false,
+              "findings": [
+                {
+                  "dimension": "AVAILABILITY",
+                  "rule_id": "PREFLIGHT-LOCK-001",
+                  "severity": "HIGH",
+                  "subject": "public.employees"
+                },
+                {
+                  "dimension": "AVAILABILITY",
+                  "rule_id": "PREFLIGHT-LOCK-003",
+                  "severity": "HIGH",
+                  "subject": "public.employees"
+                },
+                {
+                  "dimension": "DEPENDENCY",
+                  "rule_id": "PREFLIGHT-DEPENDENCY-002",
+                  "severity": "MEDIUM",
+                  "subject": "public.employees"
+                },
+                {
+                  "dimension": "AVAILABILITY",
+                  "rule_id": "PREFLIGHT-LOCK-002",
+                  "severity": "MEDIUM",
+                  "subject": "public.employees"
+                },
+                {
+                  "dimension": "SECURITY",
+                  "rule_id": "PREFLIGHT-SECURITY-004",
+                  "severity": "MEDIUM",
+                  "subject": "security_posture"
+                },
+                {
+                  "dimension": "STRUCTURAL",
+                  "rule_id": "PREFLIGHT-STRUCTURAL-003",
+                  "severity": "MEDIUM",
+                  "subject": "structural_state"
+                },
+                {
+                  "dimension": "COMPATIBILITY",
+                  "rule_id": "PREFLIGHT-COMPATIBILITY-004",
+                  "severity": "LOW",
+                  "subject": "public.employees"
+                },
+                {
+                  "dimension": "COVERAGE",
+                  "rule_id": "PREFLIGHT-COVERAGE-002",
+                  "severity": "LOW",
+                  "subject": "migration_state"
+                },
+                {
+                  "dimension": "COVERAGE",
+                  "rule_id": "PREFLIGHT-COVERAGE-002",
+                  "severity": "LOW",
+                  "subject": "security_impact"
+                },
+                {
+                  "dimension": "OPERATIONAL",
+                  "rule_id": "PREFLIGHT-OPERATIONAL-002",
+                  "severity": "INFO",
+                  "subject": "execution_environment"
+                }
+              ],
+              "status": "partial",
+              "summary": {
+                "coverage_complete": false,
+                "critical": 0,
+                "domains_reported": 10,
+                "findings": 10,
+                "high": 2,
+                "info": 1,
+                "low": 3,
+                "medium": 4
+              }
+            },
+            "ok": true
+          },
+          "performance": {
+            "max_ms": 19.593,
+            "median_ms": 17.108,
+            "memory_note": "tracemalloc peak (Python allocations), not process RSS",
+            "min_ms": 17.019,
+            "p95_ms": 19.593,
+            "peak_traced_bytes": 133153,
+            "repetitions": 3,
+            "warmup": 1
+          }
+        },
+        "security": {
+          "observation": {
+            "dataset": "supabase_employees",
+            "defect_class": null,
+            "elapsed_ms": 16.099,
+            "engine": "security",
+            "error": null,
+            "facts": {
+              "finding_count": 0,
+              "findings": [],
+              "limitations": [],
+              "status": "partial"
+            },
+            "ok": true
+          },
+          "performance": {
+            "max_ms": 16.248,
+            "median_ms": 16.196,
+            "memory_note": "tracemalloc peak (Python allocations), not process RSS",
+            "min_ms": 14.464,
+            "p95_ms": 16.248,
+            "peak_traced_bytes": 20458,
+            "repetitions": 3,
+            "warmup": 1
+          }
+        }
+      },
+      "evaluation": {
+        "details": {
+          "confirmed_table": {
+            "expected": [
+              "public.employees"
+            ],
+            "missing": [],
+            "observed_sample": [
+              "public.employees"
+            ],
+            "precision_scored": true
+          },
+          "not_evaluable": []
+        },
+        "metrics": {
+          "confirmed_table": [
+            {
+              "applicable": true,
+              "detail": {
+                "fp": 0,
+                "tp": 1
+              },
+              "name": "confirmed_table_precision",
+              "samples": 1,
+              "value": 1.0
+            },
+            {
+              "applicable": true,
+              "detail": {
+                "fn": 0,
+                "tp": 1
+              },
+              "name": "confirmed_table_recall",
+              "samples": 1,
+              "value": 1.0
+            },
+            {
+              "applicable": true,
+              "detail": {
+                "fn": 0,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "tp": 1
+              },
+              "name": "confirmed_table_f1",
+              "samples": 1,
+              "value": 1.0
+            }
+          ]
+        }
+      },
+      "expected_sha256": "f6a7202c613a9695185dfdbe89a78bea6471fde4c2b06ec48c0a32f7e5cd8ab7",
+      "files": 2,
+      "source_kind": "real",
+      "tier": "A",
+      "verified": true
+    },
+    {
+      "actual_sha256": "94aae52ce8502c3278cda97f57e7f2382d5c6a37964ebf38093a4350e7f83d3a",
+      "bytes": 1312,
+      "dataset": "supabase_partitions",
+      "engines": {
+        "ast": {
+          "observation": {
+            "dataset": "supabase_partitions",
+            "defect_class": null,
+            "elapsed_ms": 3.831,
+            "engine": "ast",
+            "error": null,
+            "facts": {
+              "coverage_full": [
+                "table"
+              ],
+              "coverage_limited": [],
+              "files": 3,
+              "object_count": 9,
+              "objects": [
+                {
+                  "column": 1,
+                  "file": "20000101003625_sales.sql",
+                  "kind": "table",
+                  "line": 2,
+                  "name": "sales"
+                },
+                {
+                  "column": 1,
+                  "file": "20000101003625_sales.sql",
+                  "kind": "table",
+                  "line": 14,
+                  "name": "sales_2000_01"
+                },
+                {
+                  "column": 1,
+                  "file": "20000101003625_sales.sql",
+                  "kind": "table",
+                  "line": 18,
+                  "name": "sales_2000_02"
+                },
+                {
+                  "column": 1,
+                  "file": "20000101003626_customers.sql",
+                  "kind": "table",
+                  "line": 2,
+                  "name": "customers"
+                },
+                {
+                  "column": 1,
+                  "file": "20000101003626_customers.sql",
+                  "kind": "table",
+                  "line": 14,
+                  "name": "customers_americas"
+                },
+                {
+                  "column": 1,
+                  "file": "20000101003626_customers.sql",
+                  "kind": "table",
+                  "line": 18,
+                  "name": "customers_asia"
+                },
+                {
+                  "column": 1,
+                  "file": "20000101003627_products.sql",
+                  "kind": "table",
+                  "line": 1,
+                  "name": "products"
+                },
+                {
+                  "column": 1,
+                  "file": "20000101003627_products.sql",
+                  "kind": "table",
+                  "line": 9,
+                  "name": "products_one"
+                },
+                {
+                  "column": 1,
+                  "file": "20000101003627_products.sql",
+                  "kind": "table",
+                  "line": 13,
+                  "name": "products_two"
+                }
+              ],
+              "statement_types": {
+                "CreateStmt": 3
+              }
+            },
+            "ok": true
+          },
+          "performance": {
+            "max_ms": 5.352,
+            "median_ms": 5.221,
+            "memory_note": "tracemalloc peak (Python allocations), not process RSS",
+            "min_ms": 5.135,
+            "p95_ms": 5.352,
+            "peak_traced_bytes": 32471,
+            "repetitions": 3,
+            "warmup": 1
+          }
+        },
+        "graph": {
+          "observation": {
+            "dataset": "supabase_partitions",
+            "defect_class": null,
+            "elapsed_ms": 18.16,
+            "engine": "graph",
+            "error": null,
+            "facts": {
+              "edge_count": 35,
+              "edges": [
+                {
+                  "relation": "schema_membership",
+                  "source": "table:.sales",
+                  "target": "schema:.None"
+                },
+                {
+                  "relation": "column_reference",
+                  "source": "column:.sales.id",
+                  "target": "table:.sales"
+                },
+                {
+                  "relation": "sequence_reference",
+                  "source": "column:.sales.id",
+                  "target": "sequence:.sales_id_seq"
+                },
+                {
+                  "relation": "column_reference",
+                  "source": "column:.sales.order_date",
+                  "target": "table:.sales"
+                },
+                {
+                  "relation": "column_reference",
+                  "source": "column:.sales.customer_id",
+                  "target": "table:.sales"
+                },
+                {
+                  "relation": "column_reference",
+                  "source": "column:.sales.amount",
+                  "target": "table:.sales"
+                },
+                {
+                  "relation": "schema_membership",
+                  "source": "table:.sales_2000_01",
+                  "target": "schema:.None"
+                },
+                {
+                  "relation": "inherits_from",
+                  "source": "table:.sales_2000_01",
+                  "target": "table:.sales"
+                },
+                {
+                  "relation": "partition_of",
+                  "source": "table:.sales_2000_01",
+                  "target": "table:.sales"
+                },
+                {
+                  "relation": "schema_membership",
+                  "source": "table:.sales_2000_02",
+                  "target": "schema:.None"
+                },
+                {
+                  "relation": "inherits_from",
+                  "source": "table:.sales_2000_02",
+                  "target": "table:.sales"
+                },
+                {
+                  "relation": "partition_of",
+                  "source": "table:.sales_2000_02",
+                  "target": "table:.sales"
+                },
+                {
+                  "relation": "schema_membership",
+                  "source": "table:.customers",
+                  "target": "schema:.None"
+                },
+                {
+                  "relation": "column_reference",
+                  "source": "column:.customers.id",
+                  "target": "table:.customers"
+                },
+                {
+                  "relation": "sequence_reference",
+                  "source": "column:.customers.id",
+                  "target": "sequence:.customers_id_seq"
+                },
+                {
+                  "relation": "column_reference",
+                  "source": "column:.customers.name",
+                  "target": "table:.customers"
+                },
+                {
+                  "relation": "column_reference",
+                  "source": "column:.customers.country",
+                  "target": "table:.customers"
+                },
+                {
+                  "relation": "schema_membership",
+                  "source": "table:.customers_americas",
+                  "target": "schema:.None"
+                },
+                {
+                  "relation": "inherits_from",
+                  "source": "table:.customers_americas",
+                  "target": "table:.customers"
+                },
+                {
+                  "relation": "partition_of",
+                  "source": "table:.customers_americas",
+                  "target": "table:.customers"
+                },
+                {
+                  "relation": "schema_membership",
+                  "source": "table:.customers_asia",
+                  "target": "schema:.None"
+                },
+                {
+                  "relation": "inherits_from",
+                  "source": "table:.customers_asia",
+                  "target": "table:.customers"
+                },
+                {
+                  "relation": "partition_of",
+                  "source": "table:.customers_asia",
+                  "target": "table:.customers"
+                },
+                {
+                  "relation": "schema_membership",
+                  "source": "table:.products",
+                  "target": "schema:.None"
+                },
+                {
+                  "relation": "column_reference",
+                  "source": "column:.products.id",
+                  "target": "table:.products"
+                },
+                {
+                  "relation": "sequence_reference",
+                  "source": "column:.products.id",
+                  "target": "sequence:.products_id_seq"
+                },
+                {
+                  "relation": "column_reference",
+                  "source": "column:.products.name",
+                  "target": "table:.products"
+                },
+                {
+                  "relation": "column_reference",
+                  "source": "column:.products.category",
+                  "target": "table:.products"
+                },
+                {
+                  "relation": "column_reference",
+                  "source": "column:.products.price",
+                  "target": "table:.products"
+                },
+                {
+                  "relation": "schema_membership",
+                  "source": "table:.products_one",
+                  "target": "schema:.None"
+                },
+                {
+                  "relation": "inherits_from",
+                  "source": "table:.products_one",
+                  "target": "table:.products"
+                },
+                {
+                  "relation": "partition_of",
+                  "source": "table:.products_one",
+                  "target": "table:.products"
+                },
+                {
+                  "relation": "schema_membership",
+                  "source": "table:.products_two",
+                  "target": "schema:.None"
+                },
+                {
+                  "relation": "inherits_from",
+                  "source": "table:.products_two",
+                  "target": "table:.products"
+                },
+                {
+                  "relation": "partition_of",
+                  "source": "table:.products_two",
+                  "target": "table:.products"
+                }
+              ],
+              "isolated": 0,
+              "node_count": 24,
+              "nodes": [
+                {
+                  "kind": "column",
+                  "name": "products",
+                  "schema": null,
+                  "subobject": "id"
+                },
+                {
+                  "kind": "table",
+                  "name": "products",
+                  "schema": null,
+                  "subobject": null
+                },
+                {
+                  "kind": "column",
+                  "name": "sales",
+                  "schema": null,
+                  "subobject": "order_date"
+                },
+                {
+                  "kind": "table",
+                  "name": "sales_2000_01",
+                  "schema": null,
+                  "subobject": null
+                },
+                {
+                  "kind": "table",
+                  "name": "customers_americas",
+                  "schema": null,
+                  "subobject": null
+                },
+                {
+                  "kind": "sequence",
+                  "name": "products_id_seq",
+                  "schema": null,
+                  "subobject": null
+                },
+                {
+                  "kind": "column",
+                  "name": "sales",
+                  "schema": null,
+                  "subobject": "customer_id"
+                },
+                {
+                  "kind": "column",
+                  "name": "products",
+                  "schema": null,
+                  "subobject": "price"
+                },
+                {
+                  "kind": "table",
+                  "name": "customers",
+                  "schema": null,
+                  "subobject": null
+                },
+                {
+                  "kind": "column",
+                  "name": "customers",
+                  "schema": null,
+                  "subobject": "name"
+                },
+                {
+                  "kind": "schema",
+                  "name": null,
+                  "schema": null,
+                  "subobject": null
+                },
+                {
+                  "kind": "table",
+                  "name": "products_two",
+                  "schema": null,
+                  "subobject": null
+                },
+                {
+                  "kind": "column",
+                  "name": "sales",
+                  "schema": null,
+                  "subobject": "id"
+                },
+                {
+                  "kind": "column",
+                  "name": "sales",
+                  "schema": null,
+                  "subobject": "amount"
+                },
+                {
+                  "kind": "column",
+                  "name": "products",
+                  "schema": null,
+                  "subobject": "name"
+                },
+                {
+                  "kind": "table",
+                  "name": "sales",
+                  "schema": null,
+                  "subobject": null
+                },
+                {
+                  "kind": "column",
+                  "name": "customers",
+                  "schema": null,
+                  "subobject": "id"
+                },
+                {
+                  "kind": "column",
+                  "name": "customers",
+                  "schema": null,
+                  "subobject": "country"
+                },
+                {
+                  "kind": "table",
+                  "name": "sales_2000_02",
+                  "schema": null,
+                  "subobject": null
+                },
+                {
+                  "kind": "sequence",
+                  "name": "customers_id_seq",
+                  "schema": null,
+                  "subobject": null
+                },
+                {
+                  "kind": "table",
+                  "name": "customers_asia",
+                  "schema": null,
+                  "subobject": null
+                },
+                {
+                  "kind": "sequence",
+                  "name": "sales_id_seq",
+                  "schema": null,
+                  "subobject": null
+                },
+                {
+                  "kind": "table",
+                  "name": "products_one",
+                  "schema": null,
+                  "subobject": null
+                },
+                {
+                  "kind": "column",
+                  "name": "products",
+                  "schema": null,
+                  "subobject": "category"
+                }
+              ],
+              "report": {
+                "bytes_processed": 1312,
+                "declarations": 9,
+                "errors": [],
+                "evidence": 35,
+                "files_attempted": 3,
+                "files_failed": 0,
+                "files_scanned": 3,
+                "project_type": "postgresql",
+                "skipped_files": 0,
+                "truncated": false,
+                "truncation_reasons": []
+              }
+            },
+            "ok": true
+          },
+          "performance": {
+            "max_ms": 21.475,
+            "median_ms": 18.835,
+            "memory_note": "tracemalloc peak (Python allocations), not process RSS",
+            "min_ms": 18.202,
+            "p95_ms": 21.475,
+            "peak_traced_bytes": 5274694,
+            "repetitions": 3,
+            "warmup": 1
+          }
+        },
+        "preflight": {
+          "observation": {
+            "dataset": "supabase_partitions",
+            "defect_class": null,
+            "elapsed_ms": 28.182,
+            "engine": "preflight",
+            "error": null,
+            "facts": {
+              "candidate": "20000101003627_products.sql",
+              "coverage_complete": false,
+              "findings": [
+                {
+                  "dimension": "AVAILABILITY",
+                  "rule_id": "PREFLIGHT-LOCK-001",
+                  "severity": "HIGH",
+                  "subject": "products"
+                },
+                {
+                  "dimension": "AVAILABILITY",
+                  "rule_id": "PREFLIGHT-LOCK-001",
+                  "severity": "HIGH",
+                  "subject": "products_one"
+                },
+                {
+                  "dimension": "AVAILABILITY",
+                  "rule_id": "PREFLIGHT-LOCK-001",
+                  "severity": "HIGH",
+                  "subject": "products_two"
+                },
+                {
+                  "dimension": "SECURITY",
+                  "rule_id": "PREFLIGHT-SECURITY-004",
+                  "severity": "MEDIUM",
+                  "subject": "security_posture"
+                },
+                {
+                  "dimension": "STRUCTURAL",
+                  "rule_id": "PREFLIGHT-STRUCTURAL-003",
+                  "severity": "MEDIUM",
+                  "subject": "structural_state"
+                },
+                {
+                  "dimension": "STRUCTURAL",
+                  "rule_id": "PREFLIGHT-STRUCTURAL-004",
+                  "severity": "MEDIUM",
+                  "subject": "products"
+                },
+                {
+                  "dimension": "STRUCTURAL",
+                  "rule_id": "PREFLIGHT-STRUCTURAL-004",
+                  "severity": "MEDIUM",
+                  "subject": "products_one"
+                },
+                {
+                  "dimension": "STRUCTURAL",
+                  "rule_id": "PREFLIGHT-STRUCTURAL-004",
+                  "severity": "MEDIUM",
+                  "subject": "products_two"
+                },
+                {
+                  "dimension": "COMPATIBILITY",
+                  "rule_id": "PREFLIGHT-COMPATIBILITY-004",
+                  "severity": "LOW",
+                  "subject": "products"
+                },
+                {
+                  "dimension": "COMPATIBILITY",
+                  "rule_id": "PREFLIGHT-COMPATIBILITY-004",
+                  "severity": "LOW",
+                  "subject": "products_one"
+                },
+                {
+                  "dimension": "COMPATIBILITY",
+                  "rule_id": "PREFLIGHT-COMPATIBILITY-004",
+                  "severity": "LOW",
+                  "subject": "products_two"
+                },
+                {
+                  "dimension": "COVERAGE",
+                  "rule_id": "PREFLIGHT-COVERAGE-002",
+                  "severity": "LOW",
+                  "subject": "migration_state"
+                },
+                {
+                  "dimension": "COVERAGE",
+                  "rule_id": "PREFLIGHT-COVERAGE-002",
+                  "severity": "LOW",
+                  "subject": "security_impact"
+                },
+                {
+                  "dimension": "OPERATIONAL",
+                  "rule_id": "PREFLIGHT-OPERATIONAL-002",
+                  "severity": "INFO",
+                  "subject": "execution_environment"
+                }
+              ],
+              "status": "partial",
+              "summary": {
+                "coverage_complete": false,
+                "critical": 0,
+                "domains_reported": 10,
+                "findings": 14,
+                "high": 3,
+                "info": 1,
+                "low": 5,
+                "medium": 5
+              }
+            },
+            "ok": true
+          },
+          "performance": {
+            "max_ms": 31.395,
+            "median_ms": 29.027,
+            "memory_note": "tracemalloc peak (Python allocations), not process RSS",
+            "min_ms": 28.227,
+            "p95_ms": 31.395,
+            "peak_traced_bytes": 175445,
+            "repetitions": 3,
+            "warmup": 1
+          }
+        },
+        "security": {
+          "observation": {
+            "dataset": "supabase_partitions",
+            "defect_class": null,
+            "elapsed_ms": 28.308,
+            "engine": "security",
+            "error": null,
+            "facts": {
+              "finding_count": 0,
+              "findings": [],
+              "limitations": [],
+              "status": "partial"
+            },
+            "ok": true
+          },
+          "performance": {
+            "max_ms": 28.348,
+            "median_ms": 18.014,
+            "memory_note": "tracemalloc peak (Python allocations), not process RSS",
+            "min_ms": 17.138,
+            "p95_ms": 28.348,
+            "peak_traced_bytes": 33571,
+            "repetitions": 3,
+            "warmup": 1
+          }
+        }
+      },
+      "evaluation": {
+        "details": {
+          "confirmed_table": {
+            "expected": [
+              "public.customers",
+              "public.products",
+              "public.sales"
+            ],
+            "missing": [],
+            "observed_sample": [
+              "public.customers",
+              "public.customers_americas",
+              "public.customers_asia",
+              "public.products",
+              "public.products_one",
+              "public.products_two",
+              "public.sales",
+              "public.sales_2000_01",
+              "public.sales_2000_02"
+            ],
+            "precision_scored": false
+          },
+          "not_evaluable": [],
+          "partial_partition": {
+            "expected": [
+              "public.sales_2000_01"
+            ],
+            "matched": [
+              "public.sales_2000_01"
+            ],
+            "missed": [],
+            "note": "partial ground truth: counts are reported, not merged into confirmed precision/recall"
+          }
+        },
+        "metrics": {
+          "confirmed_table_recall": [
+            {
+              "applicable": true,
+              "detail": {
+                "fn": 0,
+                "tp": 3
+              },
+              "name": "confirmed_table_recall",
+              "samples": 3,
+              "value": 1.0
+            }
+          ]
+        }
+      },
+      "expected_sha256": "94aae52ce8502c3278cda97f57e7f2382d5c6a37964ebf38093a4350e7f83d3a",
+      "files": 3,
+      "source_kind": "real",
+      "tier": "B",
+      "verified": true
+    },
+    {
+      "actual_sha256": "e9c535b4f21559c65c24b321af7c2d56057544d1f67791caada63f07fc7be139",
+      "bytes": 7797,
+      "dataset": "supabase_slack_clone",
+      "engines": {
+        "ast": {
+          "observation": {
+            "dataset": "supabase_slack_clone",
+            "defect_class": null,
+            "elapsed_ms": 10.768,
+            "engine": "ast",
+            "error": null,
+            "facts": {
+              "coverage_full": [
+                "alter_table",
+                "drop",
+                "enum",
+                "function",
+                "policy",
+                "table",
+                "trigger"
+              ],
+              "coverage_limited": [
+                "other"
+              ],
+              "files": 2,
+              "object_count": 53,
+              "objects": [
+                {
+                  "column": 1,
+                  "file": "20240214102356_init.sql",
+                  "kind": "enum",
+                  "line": 6,
+                  "name": "public.app_permission"
+                },
+                {
+                  "column": 1,
+                  "file": "20240214102356_init.sql",
+                  "kind": "enum",
+                  "line": 7,
+                  "name": "public.app_role"
+                },
+                {
+                  "column": 1,
+                  "file": "20240214102356_init.sql",
+                  "kind": "enum",
+                  "line": 8,
+                  "name": "public.user_status"
+                },
+                {
+                  "column": 1,
+                  "file": "20240214102356_init.sql",
+                  "kind": "table",
+                  "line": 11,
+                  "name": "public.users"
+                },
+                {
+                  "column": 1,
+                  "file": "20240214102356_init.sql",
+                  "kind": "other",
+                  "line": 16,
+                  "name": "CommentStmt"
+                },
+                {
+                  "column": 1,
+                  "file": "20240214102356_init.sql",
+                  "kind": "other",
+                  "line": 17,
+                  "name": "CommentStmt"
+                },
+                {
+                  "column": 1,
+                  "file": "20240214102356_init.sql",
+                  "kind": "table",
+                  "line": 20,
+                  "name": "public.channels"
+                },
+                {
+                  "column": 1,
+                  "file": "20240214102356_init.sql",
+                  "kind": "other",
+                  "line": 26,
+                  "name": "CommentStmt"
+                },
+                {
+                  "column": 1,
+                  "file": "20240214102356_init.sql",
+                  "kind": "table",
+                  "line": 29,
+                  "name": "public.messages"
+                },
+                {
+                  "column": 1,
+                  "file": "20240214102356_init.sql",
+                  "kind": "other",
+                  "line": 36,
+                  "name": "CommentStmt"
+                },
+                {
+                  "column": 1,
+                  "file": "20240214102356_init.sql",
+                  "kind": "table",
+                  "line": 39,
+                  "name": "public.user_roles"
+                },
+                {
+                  "column": 1,
+                  "file": "20240214102356_init.sql",
+                  "kind": "other",
+                  "line": 45,
+                  "name": "CommentStmt"
+                },
+                {
+                  "column": 1,
+                  "file": "20240214102356_init.sql",
+                  "kind": "table",
+                  "line": 48,
+                  "name": "public.role_permissions"
+                },
+                {
+                  "column": 1,
+                  "file": "20240214102356_init.sql",
+                  "kind": "other",
+                  "line": 54,
+                  "name": "CommentStmt"
+                },
+                {
+                  "column": 1,
+                  "file": "20240214102356_init.sql",
+                  "kind": "function",
+                  "line": 57,
+                  "name": "public.authorize"
+                },
+                {
+                  "column": 1,
+                  "file": "20240214102356_init.sql",
+                  "kind": "alter_table",
+                  "line": 75,
+                  "name": "public.users"
+                },
+                {
+                  "column": 1,
+                  "file": "20240214102356_init.sql",
+                  "kind": "alter_table",
+                  "line": 76,
+                  "name": "public.channels"
+                },
+                {
+                  "column": 1,
+                  "file": "20240214102356_init.sql",
+                  "kind": "alter_table",
+                  "line": 77,
+                  "name": "public.messages"
+                },
+                {
+                  "column": 1,
+                  "file": "20240214102356_init.sql",
+                  "kind": "alter_table",
+                  "line": 78,
+                  "name": "public.user_roles"
+                },
+                {
+                  "column": 1,
+                  "file": "20240214102356_init.sql",
+                  "kind": "alter_table",
+                  "line": 79,
+                  "name": "public.role_permissions"
+                },
+                {
+                  "column": 1,
+                  "file": "20240214102356_init.sql",
+                  "kind": "policy",
+                  "line": 80,
+                  "name": "Allow logged-in read access"
+                },
+                {
+                  "column": 1,
+                  "file": "20240214102356_init.sql",
+                  "kind": "policy",
+                  "line": 81,
+                  "name": "Allow individual insert access"
+                },
+                {
+                  "column": 1,
+                  "file": "20240214102356_init.sql",
+                  "kind": "policy",
+                  "line": 82,
+                  "name": "Allow individual update access"
+                },
+                {
+                  "column": 1,
+                  "file": "20240214102356_init.sql",
+                  "kind": "policy",
+                  "line": 83,
+                  "name": "Allow logged-in read access"
+                },
+                {
+                  "column": 1,
+                  "file": "20240214102356_init.sql",
+                  "kind": "policy",
+                  "line": 84,
+                  "name": "Allow individual insert access"
+                },
+                {
+                  "column": 1,
+                  "file": "20240214102356_init.sql",
+                  "kind": "policy",
+                  "line": 85,
+                  "name": "Allow individual delete access"
+                },
+                {
+                  "column": 1,
+                  "file": "20240214102356_init.sql",
+                  "kind": "policy",
+                  "line": 86,
+                  "name": "Allow authorized delete access"
+                },
+                {
+                  "column": 1,
+                  "file": "20240214102356_init.sql",
+                  "kind": "policy",
+                  "line": 87,
+                  "name": "Allow logged-in read access"
+                },
+                {
+                  "column": 1,
+                  "file": "20240214102356_init.sql",
+                  "kind": "policy",
+                  "line": 88,
+                  "name": "Allow individual insert access"
+                },
+                {
+                  "column": 1,
+                  "file": "20240214102356_init.sql",
+                  "kind": "policy",
+                  "line": 89,
+                  "name": "Allow individual update access"
+                },
+                {
+                  "column": 1,
+                  "file": "20240214102356_init.sql",
+                  "kind": "policy",
+                  "line": 90,
+                  "name": "Allow individual delete access"
+                },
+                {
+                  "column": 1,
+                  "file": "20240214102356_init.sql",
+                  "kind": "policy",
+                  "line": 91,
+                  "name": "Allow authorized delete access"
+                },
+                {
+                  "column": 1,
+                  "file": "20240214102356_init.sql",
+                  "kind": "policy",
+                  "line": 92,
+                  "name": "Allow individual read access"
+                },
+                {
+                  "column": 1,
+                  "file": "20240214102356_init.sql",
+                  "kind": "alter_table",
+                  "line": 95,
+                  "name": "public.users"
+                },
+                {
+                  "column": 1,
+                  "file": "20240214102356_init.sql",
+                  "kind": "alter_table",
+                  "line": 96,
+                  "name": "public.channels"
+                },
+                {
+                  "column": 1,
+                  "file": "20240214102356_init.sql",
+                  "kind": "alter_table",
+                  "line": 97,
+                  "name": "public.messages"
+                },
+                {
+                  "column": 1,
+                  "file": "20240214102356_init.sql",
+                  "kind": "function",
+                  "line": 100,
+                  "name": "public.handle_new_user"
+                },
+                {
+                  "column": 1,
+                  "file": "20240214102356_init.sql",
+                  "kind": "trigger",
+                  "line": 120,
+                  "name": "on_auth_user_created"
+                },
+                {
+                  "column": 1,
+                  "file": "20240214102356_init.sql",
+                  "kind": "other",
+                  "line": 129,
+                  "name": "TransactionStmt"
+                },
+                {
+                  "column": 3,
+                  "file": "20240214102356_init.sql",
+                  "kind": "drop",
+                  "line": 131,
+                  "name": null
+                },
+                {
+                  "column": 3,
+                  "file": "20240214102356_init.sql",
+                  "kind": "other",
+                  "line": 134,
+                  "name": "CreatePublicationStmt"
+                },
+                {
+                  "column": 1,
+                  "file": "20240214102356_init.sql",
+                  "kind": "other",
+                  "line": 135,
+                  "name": "TransactionStmt"
+                },
+                {
+                  "column": 1,
+                  "file": "20240214102356_init.sql",
+                  "kind": "other",
+                  "line": 138,
+                  "name": "AlterPublicationStmt"
+                },
+                {
+                  "column": 1,
+                  "file": "20240214102356_init.sql",
+                  "kind": "other",
+                  "line": 139,
+                  "name": "AlterPublicationStmt"
+                },
+                {
+                  "column": 1,
+                  "file": "20240214102356_init.sql",
+                  "kind": "other",
+                  "line": 140,
+                  "name": "AlterPublicationStmt"
+                },
+                {
+                  "column": 1,
+                  "file": "20240214102356_init.sql",
+                  "kind": "function",
+                  "line": 146,
+                  "name": "public.create_user"
+                },
+                {
+                  "column": 1,
+                  "file": "20240214114147_auth-hook.sql",
+                  "kind": "function",
+                  "line": 8,
+                  "name": "public.custom_access_token_hook"
+                },
+                {
+                  "column": 1,
+                  "file": "20240214114147_auth-hook.sql",
+                  "kind": "other",
+                  "line": 37,
+                  "name": "GrantStmt"
+                },
+                {
+                  "column": 1,
+                  "file": "20240214114147_auth-hook.sql",
+                  "kind": "other",
+                  "line": 39,
+                  "name": "GrantStmt"
+                },
+                {
+                  "column": 1,
+                  "file": "20240214114147_auth-hook.sql",
+                  "kind": "other",
+                  "line": 43,
+                  "name": "GrantStmt"
+                },
+                {
+                  "column": 1,
+                  "file": "20240214114147_auth-hook.sql",
+                  "kind": "other",
+                  "line": 47,
+                  "name": "GrantStmt"
+                },
+                {
+                  "column": 1,
+                  "file": "20240214114147_auth-hook.sql",
+                  "kind": "other",
+                  "line": 51,
+                  "name": "GrantStmt"
+                },
+                {
+                  "column": 1,
+                  "file": "20240214114147_auth-hook.sql",
+                  "kind": "policy",
+                  "line": 55,
+                  "name": "Allow auth admin to read user roles"
+                }
+              ],
+              "statement_types": {
+                "AlterPublicationStmt": 1,
+                "AlterTableStmt": 1,
+                "CommentStmt": 1,
+                "CreateEnumStmt": 1,
+                "CreateFunctionStmt": 2,
+                "CreatePolicyStmt": 2,
+                "CreatePublicationStmt": 1,
+                "CreateStmt": 1,
+                "CreateTrigStmt": 1,
+                "DropStmt": 1,
+                "GrantStmt": 1,
+                "TransactionStmt": 1
+              }
+            },
+            "ok": true
+          },
+          "performance": {
+            "max_ms": 16.526,
+            "median_ms": 13.8,
+            "memory_note": "tracemalloc peak (Python allocations), not process RSS",
+            "min_ms": 11.418,
+            "p95_ms": 16.526,
+            "peak_traced_bytes": 299047,
+            "repetitions": 3,
+            "warmup": 1
+          }
+        },
+        "graph": {
+          "observation": {
+            "dataset": "supabase_slack_clone",
+            "defect_class": null,
+            "elapsed_ms": 24.624,
+            "engine": "graph",
+            "error": null,
+            "facts": {
+              "edge_count": 74,
+              "edges": [
+                {
+                  "relation": "schema_membership",
+                  "source": "table:public.users",
+                  "target": "schema:public.public"
+                },
+                {
+                  "relation": "column_reference",
+                  "source": "column:public.users.id",
+                  "target": "table:public.users"
+                },
+                {
+                  "relation": "foreign_key",
+                  "source": "table:public.users",
+                  "target": "table:auth.users"
+                },
+                {
+                  "relation": "foreign_key_column",
+                  "source": "column:public.users.id",
+                  "target": "table:auth.users"
+                },
+                {
+                  "relation": "column_reference",
+                  "source": "column:public.users.username",
+                  "target": "table:public.users"
+                },
+                {
+                  "relation": "column_reference",
+                  "source": "column:public.users.status",
+                  "target": "table:public.users"
+                },
+                {
+                  "relation": "schema_membership",
+                  "source": "table:public.channels",
+                  "target": "schema:public.public"
+                },
+                {
+                  "relation": "column_reference",
+                  "source": "column:public.channels.id",
+                  "target": "table:public.channels"
+                },
+                {
+                  "relation": "sequence_reference",
+                  "source": "column:public.channels.id",
+                  "target": "sequence:public.channels_id_seq"
+                },
+                {
+                  "relation": "column_reference",
+                  "source": "column:public.channels.inserted_at",
+                  "target": "table:public.channels"
+                },
+                {
+                  "relation": "column_reference",
+                  "source": "column:public.channels.slug",
+                  "target": "table:public.channels"
+                },
+                {
+                  "relation": "column_reference",
+                  "source": "column:public.channels.created_by",
+                  "target": "table:public.channels"
+                },
+                {
+                  "relation": "foreign_key",
+                  "source": "table:public.channels",
+                  "target": "table:public.users"
+                },
+                {
+                  "relation": "foreign_key_column",
+                  "source": "column:public.channels.created_by",
+                  "target": "table:public.users"
+                },
+                {
+                  "relation": "schema_membership",
+                  "source": "table:public.messages",
+                  "target": "schema:public.public"
+                },
+                {
+                  "relation": "column_reference",
+                  "source": "column:public.messages.id",
+                  "target": "table:public.messages"
+                },
+                {
+                  "relation": "sequence_reference",
+                  "source": "column:public.messages.id",
+                  "target": "sequence:public.messages_id_seq"
+                },
+                {
+                  "relation": "column_reference",
+                  "source": "column:public.messages.inserted_at",
+                  "target": "table:public.messages"
+                },
+                {
+                  "relation": "column_reference",
+                  "source": "column:public.messages.message",
+                  "target": "table:public.messages"
+                },
+                {
+                  "relation": "column_reference",
+                  "source": "column:public.messages.user_id",
+                  "target": "table:public.messages"
+                },
+                {
+                  "relation": "foreign_key",
+                  "source": "table:public.messages",
+                  "target": "table:public.users"
+                },
+                {
+                  "relation": "foreign_key_column",
+                  "source": "column:public.messages.user_id",
+                  "target": "table:public.users"
+                },
+                {
+                  "relation": "column_reference",
+                  "source": "column:public.messages.channel_id",
+                  "target": "table:public.messages"
+                },
+                {
+                  "relation": "foreign_key",
+                  "source": "table:public.messages",
+                  "target": "table:public.channels"
+                },
+                {
+                  "relation": "foreign_key_column",
+                  "source": "column:public.messages.channel_id",
+                  "target": "table:public.channels"
+                },
+                {
+                  "relation": "schema_membership",
+                  "source": "table:public.user_roles",
+                  "target": "schema:public.public"
+                },
+                {
+                  "relation": "column_reference",
+                  "source": "column:public.user_roles.id",
+                  "target": "table:public.user_roles"
+                },
+                {
+                  "relation": "sequence_reference",
+                  "source": "column:public.user_roles.id",
+                  "target": "sequence:public.user_roles_id_seq"
+                },
+                {
+                  "relation": "column_reference",
+                  "source": "column:public.user_roles.user_id",
+                  "target": "table:public.user_roles"
+                },
+                {
+                  "relation": "foreign_key",
+                  "source": "table:public.user_roles",
+                  "target": "table:public.users"
+                },
+                {
+                  "relation": "foreign_key_column",
+                  "source": "column:public.user_roles.user_id",
+                  "target": "table:public.users"
+                },
+                {
+                  "relation": "column_reference",
+                  "source": "column:public.user_roles.role",
+                  "target": "table:public.user_roles"
+                },
+                {
+                  "relation": "schema_membership",
+                  "source": "table:public.role_permissions",
+                  "target": "schema:public.public"
+                },
+                {
+                  "relation": "column_reference",
+                  "source": "column:public.role_permissions.id",
+                  "target": "table:public.role_permissions"
+                },
+                {
+                  "relation": "sequence_reference",
+                  "source": "column:public.role_permissions.id",
+                  "target": "sequence:public.role_permissions_id_seq"
+                },
+                {
+                  "relation": "column_reference",
+                  "source": "column:public.role_permissions.role",
+                  "target": "table:public.role_permissions"
+                },
+                {
+                  "relation": "column_reference",
+                  "source": "column:public.role_permissions.permission",
+                  "target": "table:public.role_permissions"
+                },
+                {
+                  "relation": "function_argument_type",
+                  "source": "function:public.authorize",
+                  "target": "type:.app_permission"
+                },
+                {
+                  "relation": "function_return_type",
+                  "source": "function:public.authorize",
+                  "target": "type:pg_catalog.bool"
+                },
+                {
+                  "relation": "rls_enabled",
+                  "source": "table:public.users",
+                  "target": "table:public.users"
+                },
+                {
+                  "relation": "rls_enabled",
+                  "source": "table:public.channels",
+                  "target": "table:public.channels"
+                },
+                {
+                  "relation": "rls_enabled",
+                  "source": "table:public.messages",
+                  "target": "table:public.messages"
+                },
+                {
+                  "relation": "rls_enabled",
+                  "source": "table:public.user_roles",
+                  "target": "table:public.user_roles"
+                },
+                {
+                  "relation": "rls_enabled",
+                  "source": "table:public.role_permissions",
+                  "target": "table:public.role_permissions"
+                },
+                {
+                  "relation": "policy_on",
+                  "source": "policy:public.Allow logged-in read access",
+                  "target": "table:public.users"
+                },
+                {
+                  "relation": "policy_on",
+                  "source": "policy:public.Allow individual insert access",
+                  "target": "table:public.users"
+                },
+                {
+                  "relation": "policy_expression_reference",
+                  "source": "policy:public.Allow individual insert access",
+                  "target": "column:public.users.id"
+                },
+                {
+                  "relation": "policy_on",
+                  "source": "policy:public.Allow individual update access",
+                  "target": "table:public.users"
+                },
+                {
+                  "relation": "policy_expression_reference",
+                  "source": "policy:public.Allow individual update access",
+                  "target": "column:public.users.id"
+                },
+                {
+                  "relation": "policy_on",
+                  "source": "policy:public.Allow logged-in read access",
+                  "target": "table:public.channels"
+                },
+                {
+                  "relation": "policy_on",
+                  "source": "policy:public.Allow individual insert access",
+                  "target": "table:public.channels"
+                },
+                {
+                  "relation": "policy_expression_reference",
+                  "source": "policy:public.Allow individual insert access",
+                  "target": "column:public.channels.created_by"
+                },
+                {
+                  "relation": "policy_on",
+                  "source": "policy:public.Allow individual delete access",
+                  "target": "table:public.channels"
+                },
+                {
+                  "relation": "policy_expression_reference",
+                  "source": "policy:public.Allow individual delete access",
+                  "target": "column:public.channels.created_by"
+                },
+                {
+                  "relation": "policy_on",
+                  "source": "policy:public.Allow authorized delete access",
+                  "target": "table:public.channels"
+                },
+                {
+                  "relation": "policy_on",
+                  "source": "policy:public.Allow logged-in read access",
+                  "target": "table:public.messages"
+                },
+                {
+                  "relation": "policy_on",
+                  "source": "policy:public.Allow individual insert access",
+                  "target": "table:public.messages"
+                },
+                {
+                  "relation": "policy_expression_reference",
+                  "source": "policy:public.Allow individual insert access",
+                  "target": "column:public.messages.user_id"
+                },
+                {
+                  "relation": "policy_on",
+                  "source": "policy:public.Allow individual update access",
+                  "target": "table:public.messages"
+                },
+                {
+                  "relation": "policy_expression_reference",
+                  "source": "policy:public.Allow individual update access",
+                  "target": "column:public.messages.user_id"
+                },
+                {
+                  "relation": "policy_on",
+                  "source": "policy:public.Allow individual delete access",
+                  "target": "table:public.messages"
+                },
+                {
+                  "relation": "policy_expression_reference",
+                  "source": "policy:public.Allow individual delete access",
+                  "target": "column:public.messages.user_id"
+                },
+                {
+                  "relation": "policy_on",
+                  "source": "policy:public.Allow authorized delete access",
+                  "target": "table:public.messages"
+                },
+                {
+                  "relation": "policy_on",
+                  "source": "policy:public.Allow individual read access",
+                  "target": "table:public.user_roles"
+                },
+                {
+                  "relation": "policy_expression_reference",
+                  "source": "policy:public.Allow individual read access",
+                  "target": "column:public.user_roles.user_id"
+                },
+                {
+                  "relation": "function_return_type",
+                  "source": "function:public.handle_new_user",
+                  "target": "type:.trigger"
+                },
+                {
+                  "relation": "trigger_on",
+                  "source": "trigger:auth.on_auth_user_created",
+                  "target": "table:auth.users"
+                },
+                {
+                  "relation": "trigger_calls",
+                  "source": "trigger:auth.on_auth_user_created",
+                  "target": "function:public.handle_new_user"
+                },
+                {
+                  "relation": "function_argument_type",
+                  "source": "function:public.create_user",
+                  "target": "type:.text"
+                },
+                {
+                  "relation": "function_return_type",
+                  "source": "function:public.create_user",
+                  "target": "type:.uuid"
+                },
+                {
+                  "relation": "function_argument_type",
+                  "source": "function:public.custom_access_token_hook",
+                  "target": "type:.jsonb"
+                },
+                {
+                  "relation": "function_return_type",
+                  "source": "function:public.custom_access_token_hook",
+                  "target": "type:.jsonb"
+                },
+                {
+                  "relation": "policy_on",
+                  "source": "policy:public.Allow auth admin to read user roles",
+                  "target": "table:public.user_roles"
+                },
+                {
+                  "relation": "policy_role",
+                  "source": "policy:public.Allow auth admin to read user roles",
+                  "target": "role:.supabase_auth_admin"
+                }
+              ],
+              "isolated": 3,
+              "node_count": 59,
+              "nodes": [
+                {
+                  "kind": "column",
+                  "name": "role_permissions",
+                  "schema": "public",
+                  "subobject": "id"
+                },
+                {
+                  "kind": "table",
+                  "name": "role_permissions",
+                  "schema": "public",
+                  "subobject": null
+                },
+                {
+                  "kind": "policy",
+                  "name": "Allow logged-in read access",
+                  "schema": "public",
+                  "subobject": null
+                },
+                {
+                  "kind": "column",
+                  "name": "users",
+                  "schema": "public",
+                  "subobject": "username"
+                },
+                {
+                  "kind": "trigger",
+                  "name": "on_auth_user_created",
+                  "schema": "auth",
+                  "subobject": null
+                },
+                {
+                  "kind": "sequence",
+                  "name": "messages_id_seq",
+                  "schema": "public",
+                  "subobject": null
+                },
+                {
+                  "kind": "policy",
+                  "name": "Allow logged-in read access",
+                  "schema": "public",
+                  "subobject": null
+                },
+                {
+                  "kind": "policy",
+                  "name": "Allow individual update access",
+                  "schema": "public",
+                  "subobject": null
+                },
+                {
+                  "kind": "column",
+                  "name": "users",
+                  "schema": "public",
+                  "subobject": "id"
+                },
+                {
+                  "kind": "table",
+                  "name": "user_roles",
+                  "schema": "public",
+                  "subobject": null
+                },
+                {
+                  "kind": "column",
+                  "name": "role_permissions",
+                  "schema": "public",
+                  "subobject": "permission"
+                },
+                {
+                  "kind": "column",
+                  "name": "messages",
+                  "schema": "public",
+                  "subobject": "message"
+                },
+                {
+                  "kind": "type",
+                  "name": "jsonb",
+                  "schema": null,
+                  "subobject": null
+                },
+                {
+                  "kind": "schema",
+                  "name": "public",
+                  "schema": "public",
+                  "subobject": null
+                },
+                {
+                  "kind": "type",
+                  "name": "app_permission",
+                  "schema": "public",
+                  "subobject": null
+                },
+                {
+                  "kind": "type",
+                  "name": "bool",
+                  "schema": "pg_catalog",
+                  "subobject": null
+                },
+                {
+                  "kind": "function",
+                  "name": "handle_new_user",
+                  "schema": "public",
+                  "subobject": null
+                },
+                {
+                  "kind": "column",
+                  "name": "user_roles",
+                  "schema": "public",
+                  "subobject": "user_id"
+                },
+                {
+                  "kind": "type",
+                  "name": "uuid",
+                  "schema": null,
+                  "subobject": null
+                },
+                {
+                  "kind": "role",
+                  "name": "supabase_auth_admin",
+                  "schema": null,
+                  "subobject": null
+                },
+                {
+                  "kind": "policy",
+                  "name": "Allow individual insert access",
+                  "schema": "public",
+                  "subobject": null
+                },
+                {
+                  "kind": "policy",
+                  "name": "Allow individual insert access",
+                  "schema": "public",
+                  "subobject": null
+                },
+                {
+                  "kind": "function",
+                  "name": "custom_access_token_hook",
+                  "schema": "public",
+                  "subobject": null
+                },
+                {
+                  "kind": "policy",
+                  "name": "Allow logged-in read access",
+                  "schema": "public",
+                  "subobject": null
+                },
+                {
+                  "kind": "table",
+                  "name": "messages",
+                  "schema": "public",
+                  "subobject": null
+                },
+                {
+                  "kind": "policy",
+                  "name": "Allow auth admin to read user roles",
+                  "schema": "public",
+                  "subobject": null
+                },
+                {
+                  "kind": "policy",
+                  "name": "Allow individual delete access",
+                  "schema": "public",
+                  "subobject": null
+                },
+                {
+                  "kind": "column",
+                  "name": "channels",
+                  "schema": "public",
+                  "subobject": "inserted_at"
+                },
+                {
+                  "kind": "column",
+                  "name": "user_roles",
+                  "schema": "public",
+                  "subobject": "id"
+                },
+                {
+                  "kind": "column",
+                  "name": "user_roles",
+                  "schema": "public",
+                  "subobject": "role"
+                },
+                {
+                  "kind": "function",
+                  "name": "authorize",
+                  "schema": "public",
+                  "subobject": null
+                },
+                {
+                  "kind": "sequence",
+                  "name": "channels_id_seq",
+                  "schema": "public",
+                  "subobject": null
+                },
+                {
+                  "kind": "column",
+                  "name": "messages",
+                  "schema": "public",
+                  "subobject": "channel_id"
+                },
+                {
+                  "kind": "policy",
+                  "name": "Allow authorized delete access",
+                  "schema": "public",
+                  "subobject": null
+                },
+                {
+                  "kind": "policy",
+                  "name": "Allow individual delete access",
+                  "schema": "public",
+                  "subobject": null
+                },
+                {
+                  "kind": "table",
+                  "name": "channels",
+                  "schema": "public",
+                  "subobject": null
+                },
+                {
+                  "kind": "column",
+                  "name": "messages",
+                  "schema": "public",
+                  "subobject": "inserted_at"
+                },
+                {
+                  "kind": "column",
+                  "name": "channels",
+                  "schema": "public",
+                  "subobject": "created_by"
+                },
+                {
+                  "kind": "policy",
+                  "name": "Allow individual read access",
+                  "schema": "public",
+                  "subobject": null
+                },
+                {
+                  "kind": "column",
+                  "name": "role_permissions",
+                  "schema": "public",
+                  "subobject": "role"
+                },
+                {
+                  "kind": "function",
+                  "name": "create_user",
+                  "schema": "public",
+                  "subobject": null
+                },
+                {
+                  "kind": "column",
+                  "name": "messages",
+                  "schema": "public",
+                  "subobject": "user_id"
+                },
+                {
+                  "kind": "column",
+                  "name": "channels",
+                  "schema": "public",
+                  "subobject": "id"
+                },
+                {
+                  "kind": "policy",
+                  "name": "Allow individual insert access",
+                  "schema": "public",
+                  "subobject": null
+                },
+                {
+                  "kind": "column",
+                  "name": "messages",
+                  "schema": "public",
+                  "subobject": "id"
+                },
+                {
+                  "kind": "column",
+                  "name": "users",
+                  "schema": "public",
+                  "subobject": "status"
+                },
+                {
+                  "kind": "sequence",
+                  "name": "user_roles_id_seq",
+                  "schema": "public",
+                  "subobject": null
+                },
+                {
+                  "kind": "policy",
+                  "name": "Allow authorized delete access",
+                  "schema": "public",
+                  "subobject": null
+                },
+                {
+                  "kind": "sequence",
+                  "name": "role_permissions_id_seq",
+                  "schema": "public",
+                  "subobject": null
+                },
+                {
+                  "kind": "type",
+                  "name": "user_status",
+                  "schema": "public",
+                  "subobject": null
+                },
+                {
+                  "kind": "type",
+                  "name": "app_role",
+                  "schema": "public",
+                  "subobject": null
+                },
+                {
+                  "kind": "table",
+                  "name": "users",
+                  "schema": "auth",
+                  "subobject": null
+                },
+                {
+                  "kind": "type",
+                  "name": "trigger",
+                  "schema": null,
+                  "subobject": null
+                },
+                {
+                  "kind": "policy",
+                  "name": "Allow individual update access",
+                  "schema": "public",
+                  "subobject": null
+                },
+                {
+                  "kind": "type",
+                  "name": "text",
+                  "schema": null,
+                  "subobject": null
+                },
+                {
+                  "kind": "type",
+                  "name": "app_permission",
+                  "schema": null,
+                  "subobject": null
+                },
+                {
+                  "kind": "column",
+                  "name": "channels",
+                  "schema": "public",
+                  "subobject": "slug"
+                },
+                {
+                  "kind": "function",
+                  "name": "handle_new_user",
+                  "schema": "public",
+                  "subobject": null
+                },
+                {
+                  "kind": "table",
+                  "name": "users",
+                  "schema": "public",
+                  "subobject": null
+                }
+              ],
+              "report": {
+                "bytes_processed": 7797,
+                "declarations": 27,
+                "errors": [],
+                "evidence": 74,
+                "files_attempted": 2,
+                "files_failed": 0,
+                "files_scanned": 2,
+                "project_type": "postgresql",
+                "skipped_files": 0,
+                "truncated": false,
+                "truncation_reasons": []
+              }
+            },
+            "ok": true
+          },
+          "performance": {
+            "max_ms": 37.356,
+            "median_ms": 29.15,
+            "memory_note": "tracemalloc peak (Python allocations), not process RSS",
+            "min_ms": 24.691,
+            "p95_ms": 37.356,
+            "peak_traced_bytes": 5332962,
+            "repetitions": 3,
+            "warmup": 1
+          }
+        },
+        "preflight": {
+          "observation": {
+            "dataset": "supabase_slack_clone",
+            "defect_class": null,
+            "elapsed_ms": 89.728,
+            "engine": "preflight",
+            "error": null,
+            "facts": {
+              "candidate": "20240214114147_auth-hook.sql",
+              "coverage_complete": false,
+              "findings": [
+                {
+                  "dimension": "SECURITY",
+                  "rule_id": "PREFLIGHT-SECURITY-003",
+                  "severity": "MEDIUM",
+                  "subject": "public.user_roles"
+                },
+                {
+                  "dimension": "SECURITY",
+                  "rule_id": "PREFLIGHT-SECURITY-004",
+                  "severity": "MEDIUM",
+                  "subject": "security_posture"
+                },
+                {
+                  "dimension": "STRUCTURAL",
+                  "rule_id": "PREFLIGHT-STRUCTURAL-003",
+                  "severity": "MEDIUM",
+                  "subject": "structural_state"
+                },
+                {
+                  "dimension": "STRUCTURAL",
+                  "rule_id": "PREFLIGHT-STRUCTURAL-004",
+                  "severity": "MEDIUM",
+                  "subject": "OTHER_DDL"
+                },
+                {
+                  "dimension": "COMPATIBILITY",
+                  "rule_id": "PREFLIGHT-COMPATIBILITY-004",
+                  "severity": "LOW",
+                  "subject": "OTHER_DDL"
+                },
+                {
+                  "dimension": "COMPATIBILITY",
+                  "rule_id": "PREFLIGHT-COMPATIBILITY-004",
+                  "severity": "LOW",
+                  "subject": "GRANT"
+                },
+                {
+                  "dimension": "COMPATIBILITY",
+                  "rule_id": "PREFLIGHT-COMPATIBILITY-004",
+                  "severity": "LOW",
+                  "subject": "public.custom_access_token_hook"
+                },
+                {
+                  "dimension": "COMPATIBILITY",
+                  "rule_id": "PREFLIGHT-COMPATIBILITY-004",
+                  "severity": "LOW",
+                  "subject": "public.custom_access_token_hook"
+                },
+                {
+                  "dimension": "COMPATIBILITY",
+                  "rule_id": "PREFLIGHT-COMPATIBILITY-004",
+                  "severity": "LOW",
+                  "subject": "GRANT"
+                },
+                {
+                  "dimension": "COMPATIBILITY",
+                  "rule_id": "PREFLIGHT-COMPATIBILITY-004",
+                  "severity": "LOW",
+                  "subject": "REVOKE"
+                },
+                {
+                  "dimension": "COMPATIBILITY",
+                  "rule_id": "PREFLIGHT-COMPATIBILITY-004",
+                  "severity": "LOW",
+                  "subject": "public.user_roles"
+                },
+                {
+                  "dimension": "COVERAGE",
+                  "rule_id": "PREFLIGHT-COVERAGE-002",
+                  "severity": "LOW",
+                  "subject": "migration_state"
+                },
+                {
+                  "dimension": "COVERAGE",
+                  "rule_id": "PREFLIGHT-COVERAGE-002",
+                  "severity": "LOW",
+                  "subject": "security_impact"
+                },
+                {
+                  "dimension": "OPERATIONAL",
+                  "rule_id": "PREFLIGHT-OPERATIONAL-002",
+                  "severity": "INFO",
+                  "subject": "execution_environment"
+                }
+              ],
+              "status": "partial",
+              "summary": {
+                "coverage_complete": false,
+                "critical": 0,
+                "domains_reported": 10,
+                "findings": 14,
+                "high": 0,
+                "info": 1,
+                "low": 9,
+                "medium": 4
+              }
+            },
+            "ok": true
+          },
+          "performance": {
+            "max_ms": 92.408,
+            "median_ms": 89.776,
+            "memory_note": "tracemalloc peak (Python allocations), not process RSS",
+            "min_ms": 87.116,
+            "p95_ms": 92.408,
+            "peak_traced_bytes": 460440,
+            "repetitions": 3,
+            "warmup": 1
+          }
+        },
+        "security": {
+          "observation": {
+            "dataset": "supabase_slack_clone",
+            "defect_class": null,
+            "elapsed_ms": 22.182,
+            "engine": "security",
+            "error": null,
+            "facts": {
+              "finding_count": 0,
+              "findings": [],
+              "limitations": [],
+              "status": "partial"
+            },
+            "ok": true
+          },
+          "performance": {
+            "max_ms": 22.214,
+            "median_ms": 21.782,
+            "memory_note": "tracemalloc peak (Python allocations), not process RSS",
+            "min_ms": 19.666,
+            "p95_ms": 22.214,
+            "peak_traced_bytes": 289513,
+            "repetitions": 3,
+            "warmup": 1
+          }
+        }
+      },
+      "evaluation": {
+        "details": {
+          "confirmed_edge": {
+            "expected": [
+              "table:public.messages->table:public.channels",
+              "table:public.messages->table:public.users"
+            ],
+            "missing": [],
+            "observed_sample": [
+              "column:public.channels.created_by->table:public.channels",
+              "column:public.channels.created_by->table:public.users",
+              "column:public.channels.id->sequence:public.channels_id_seq",
+              "column:public.channels.id->table:public.channels",
+              "column:public.channels.inserted_at->table:public.channels",
+              "column:public.channels.slug->table:public.channels",
+              "column:public.messages.channel_id->table:public.channels",
+              "column:public.messages.channel_id->table:public.messages",
+              "column:public.messages.id->sequence:public.messages_id_seq",
+              "column:public.messages.id->table:public.messages",
+              "column:public.messages.inserted_at->table:public.messages",
+              "column:public.messages.message->table:public.messages",
+              "column:public.messages.user_id->table:public.messages",
+              "column:public.messages.user_id->table:public.users",
+              "column:public.role_permissions.id->sequence:public.role_permissions_id_seq",
+              "column:public.role_permissions.id->table:public.role_permissions",
+              "column:public.role_permissions.permission->table:public.role_permissions",
+              "column:public.role_permissions.role->table:public.role_permissions",
+              "column:public.user_roles.id->sequence:public.user_roles_id_seq",
+              "column:public.user_roles.id->table:public.user_roles",
+              "column:public.user_roles.role->table:public.user_roles",
+              "column:public.user_roles.user_id->table:public.user_roles",
+              "column:public.user_roles.user_id->table:public.users",
+              "column:public.users.id->table:auth.users",
+              "column:public.users.id->table:public.users",
+              "column:public.users.status->table:public.users",
+              "column:public.users.username->table:public.users",
+              "function:public.authorize->type:.app_permission",
+              "function:public.authorize->type:pg_catalog.bool",
+              "function:public.create_user->type:.text",
+              "function:public.create_user->type:.uuid",
+              "function:public.custom_access_token_hook->type:.jsonb",
+              "function:public.handle_new_user->type:.trigger",
+              "policy:public.Allow auth admin to read user roles->role:.supabase_auth_admin",
+              "policy:public.Allow auth admin to read user roles->table:public.user_roles",
+              "policy:public.Allow authorized delete access->table:public.channels",
+              "policy:public.Allow authorized delete access->table:public.messages",
+              "policy:public.Allow individual delete access->column:public.channels.created_by",
+              "policy:public.Allow individual delete access->column:public.messages.user_id",
+              "policy:public.Allow individual delete access->table:public.channels",
+              "policy:public.Allow individual delete access->table:public.messages",
+              "policy:public.Allow individual insert access->column:public.channels.created_by",
+              "policy:public.Allow individual insert access->column:public.messages.user_id",
+              "policy:public.Allow individual insert access->column:public.users.id",
+              "policy:public.Allow individual insert access->table:public.channels",
+              "policy:public.Allow individual insert access->table:public.messages",
+              "policy:public.Allow individual insert access->table:public.users",
+              "policy:public.Allow individual read access->column:public.user_roles.user_id",
+              "policy:public.Allow individual read access->table:public.user_roles",
+              "policy:public.Allow individual update access->column:public.messages.user_id",
+              "policy:public.Allow individual update access->column:public.users.id",
+              "policy:public.Allow individual update access->table:public.messages",
+              "policy:public.Allow individual update access->table:public.users",
+              "policy:public.Allow logged-in read access->table:public.channels",
+              "policy:public.Allow logged-in read access->table:public.messages",
+              "policy:public.Allow logged-in read access->table:public.users",
+              "table:public.channels->schema:public.public",
+              "table:public.channels->table:public.channels",
+              "table:public.channels->table:public.users",
+              "table:public.messages->schema:public.public",
+              "table:public.messages->table:public.channels",
+              "table:public.messages->table:public.messages",
+              "table:public.messages->table:public.users",
+              "table:public.role_permissions->schema:public.public",
+              "table:public.role_permissions->table:public.role_permissions",
+              "table:public.user_roles->schema:public.public",
+              "table:public.user_roles->table:public.user_roles",
+              "table:public.user_roles->table:public.users",
+              "table:public.users->schema:public.public",
+              "table:public.users->table:auth.users",
+              "table:public.users->table:public.users",
+              "trigger:auth.on_auth_user_created->function:public.handle_new_user",
+              "trigger:auth.on_auth_user_created->table:auth.users"
+            ],
+            "precision_scored": false
+          },
+          "confirmed_table": {
+            "expected": [
+              "public.channels",
+              "public.messages",
+              "public.role_permissions",
+              "public.user_roles",
+              "public.users"
+            ],
+            "missing": [],
+            "observed_sample": [
+              "public.channels",
+              "public.messages",
+              "public.role_permissions",
+              "public.user_roles",
+              "public.users"
+            ],
+            "precision_scored": true
+          },
+          "not_evaluable": []
+        },
+        "metrics": {
+          "confirmed_edge_recall": [
+            {
+              "applicable": true,
+              "detail": {
+                "fn": 0,
+                "tp": 2
+              },
+              "name": "confirmed_edge_recall",
+              "samples": 2,
+              "value": 1.0
+            }
+          ],
+          "confirmed_table": [
+            {
+              "applicable": true,
+              "detail": {
+                "fp": 0,
+                "tp": 5
+              },
+              "name": "confirmed_table_precision",
+              "samples": 5,
+              "value": 1.0
+            },
+            {
+              "applicable": true,
+              "detail": {
+                "fn": 0,
+                "tp": 5
+              },
+              "name": "confirmed_table_recall",
+              "samples": 5,
+              "value": 1.0
+            },
+            {
+              "applicable": true,
+              "detail": {
+                "fn": 0,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "tp": 5
+              },
+              "name": "confirmed_table_f1",
+              "samples": 5,
+              "value": 1.0
+            }
+          ]
+        }
+      },
+      "expected_sha256": "e9c535b4f21559c65c24b321af7c2d56057544d1f67791caada63f07fc7be139",
+      "files": 2,
+      "source_kind": "real",
+      "tier": "C",
+      "verified": true
+    },
+    {
+      "actual_sha256": "1c54a708f00aed2cc3bdaac1a6f843c2f0d4fc2293f3aa264b94ebc8ca969adc",
+      "bytes": 10756,
+      "dataset": "supabase_supachat",
+      "engines": {
+        "ast": {
+          "observation": {
+            "dataset": "supabase_supachat",
+            "defect_class": null,
+            "elapsed_ms": 37.983,
+            "engine": "ast",
+            "error": null,
+            "facts": {
+              "coverage_full": [
+                "extension",
+                "index",
+                "procedure",
+                "schema",
+                "table"
+              ],
+              "coverage_limited": [],
+              "files": 1,
+              "object_count": 23,
+              "objects": [
+                {
+                  "column": 1,
+                  "file": "20230913205645_supachat.sql",
+                  "kind": "table",
+                  "line": 5,
+                  "name": "chats"
+                },
+                {
+                  "column": 1,
+                  "file": "20230913205645_supachat.sql",
+                  "kind": "table",
+                  "line": 11,
+                  "name": "chat_messages"
+                },
+                {
+                  "column": 1,
+                  "file": "20230913205645_supachat.sql",
+                  "kind": "index",
+                  "line": 21,
+                  "name": null
+                },
+                {
+                  "column": 1,
+                  "file": "20230913205645_supachat.sql",
+                  "kind": "index",
+                  "line": 22,
+                  "name": null
+                },
+                {
+                  "column": 1,
+                  "file": "20230913205645_supachat.sql",
+                  "kind": "schema",
+                  "line": 32,
+                  "name": "app"
+                },
+                {
+                  "column": 1,
+                  "file": "20230913205645_supachat.sql",
+                  "kind": "extension",
+                  "line": 33,
+                  "name": "pg_cron"
+                },
+                {
+                  "column": 1,
+                  "file": "20230913205645_supachat.sql",
+                  "kind": "table",
+                  "line": 35,
+                  "name": "app.chats"
+                },
+                {
+                  "column": 1,
+                  "file": "20230913205645_supachat.sql",
+                  "kind": "index",
+                  "line": 41,
+                  "name": "chats_created_at"
+                },
+                {
+                  "column": 1,
+                  "file": "20230913205645_supachat.sql",
+                  "kind": "table",
+                  "line": 43,
+                  "name": "app.chat_messages"
+                },
+                {
+                  "column": 1,
+                  "file": "20230913205645_supachat.sql",
+                  "kind": "index",
+                  "line": 54,
+                  "name": "chat_messages_created_at"
+                },
+                {
+                  "column": 1,
+                  "file": "20230913205645_supachat.sql",
+                  "kind": "index",
+                  "line": 58,
+                  "name": "chat_messages_chat_id_chat_created_at"
+                },
+                {
+                  "column": 1,
+                  "file": "20230913205645_supachat.sql",
+                  "kind": "procedure",
+                  "line": 63,
+                  "name": "app.create_chats_partition"
+                },
+                {
+                  "column": 1,
+                  "file": "20230913205645_supachat.sql",
+                  "kind": "procedure",
+                  "line": 77,
+                  "name": "app.create_chat_messages_partition"
+                },
+                {
+                  "column": 1,
+                  "file": "20230913205645_supachat.sql",
+                  "kind": "procedure",
+                  "line": 100,
+                  "name": "app.copy_chats_partition"
+                },
+                {
+                  "column": 1,
+                  "file": "20230913205645_supachat.sql",
+                  "kind": "procedure",
+                  "line": 122,
+                  "name": "app.copy_chat_messages_partition"
+                },
+                {
+                  "column": 1,
+                  "file": "20230913205645_supachat.sql",
+                  "kind": "procedure",
+                  "line": 142,
+                  "name": "app.index_and_attach_chats_partition"
+                },
+                {
+                  "column": 1,
+                  "file": "20230913205645_supachat.sql",
+                  "kind": "procedure",
+                  "line": 186,
+                  "name": "app.index_and_attach_chat_messages_partition"
+                },
+                {
+                  "column": 1,
+                  "file": "20230913205645_supachat.sql",
+                  "kind": "procedure",
+                  "line": 235,
+                  "name": "app.load_chats_partition"
+                },
+                {
+                  "column": 1,
+                  "file": "20230913205645_supachat.sql",
+                  "kind": "procedure",
+                  "line": 245,
+                  "name": "app.load_chats_partitions"
+                },
+                {
+                  "column": 1,
+                  "file": "20230913205645_supachat.sql",
+                  "kind": "procedure",
+                  "line": 264,
+                  "name": "app.load_chat_messages_partition"
+                },
+                {
+                  "column": 1,
+                  "file": "20230913205645_supachat.sql",
+                  "kind": "procedure",
+                  "line": 274,
+                  "name": "app.load_chat_messages_partitions"
+                },
+                {
+                  "column": 1,
+                  "file": "20230913205645_supachat.sql",
+                  "kind": "procedure",
+                  "line": 293,
+                  "name": "app.create_daily_partitions"
+                },
+                {
+                  "column": 1,
+                  "file": "20230913205645_supachat.sql",
+                  "kind": "procedure",
+                  "line": 305,
+                  "name": "app.update_chat_sequences"
+                }
+              ],
+              "statement_types": {
+                "CreateExtensionStmt": 1,
+                "CreateFunctionStmt": 1,
+                "CreateSchemaStmt": 1,
+                "CreateStmt": 1,
+                "IndexStmt": 1
+              }
+            },
+            "ok": true
+          },
+          "performance": {
+            "max_ms": 39.065,
+            "median_ms": 6.475,
+            "memory_note": "tracemalloc peak (Python allocations), not process RSS",
+            "min_ms": 6.432,
+            "p95_ms": 39.065,
+            "peak_traced_bytes": 188570,
+            "repetitions": 3,
+            "warmup": 1
+          }
+        },
+        "graph": {
+          "observation": {
+            "dataset": "supabase_supachat",
+            "defect_class": null,
+            "elapsed_ms": 17.496,
+            "engine": "graph",
+            "error": null,
+            "facts": {
+              "edge_count": 43,
+              "edges": [
+                {
+                  "relation": "schema_membership",
+                  "source": "table:.chats",
+                  "target": "schema:.None"
+                },
+                {
+                  "relation": "column_reference",
+                  "source": "column:.chats.id",
+                  "target": "table:.chats"
+                },
+                {
+                  "relation": "column_reference",
+                  "source": "column:.chats.created_at",
+                  "target": "table:.chats"
+                },
+                {
+                  "relation": "schema_membership",
+                  "source": "table:.chat_messages",
+                  "target": "schema:.None"
+                },
+                {
+                  "relation": "column_reference",
+                  "source": "column:.chat_messages.id",
+                  "target": "table:.chat_messages"
+                },
+                {
+                  "relation": "column_reference",
+                  "source": "column:.chat_messages.created_at",
+                  "target": "table:.chat_messages"
+                },
+                {
+                  "relation": "column_reference",
+                  "source": "column:.chat_messages.chat_id",
+                  "target": "table:.chat_messages"
+                },
+                {
+                  "relation": "column_reference",
+                  "source": "column:.chat_messages.chat_created_at",
+                  "target": "table:.chat_messages"
+                },
+                {
+                  "relation": "column_reference",
+                  "source": "column:.chat_messages.message",
+                  "target": "table:.chat_messages"
+                },
+                {
+                  "relation": "foreign_key",
+                  "source": "table:.chat_messages",
+                  "target": "table:.chats"
+                },
+                {
+                  "relation": "foreign_key_column",
+                  "source": "column:.chat_messages.chat_id",
+                  "target": "column:.chats.id"
+                },
+                {
+                  "relation": "index_on",
+                  "source": "index:.unnamed_index",
+                  "target": "table:.chats"
+                },
+                {
+                  "relation": "index_column",
+                  "source": "index:.unnamed_index",
+                  "target": "column:.chats.created_at"
+                },
+                {
+                  "relation": "index_on",
+                  "source": "index:.unnamed_index",
+                  "target": "table:.chat_messages"
+                },
+                {
+                  "relation": "index_column",
+                  "source": "index:.unnamed_index",
+                  "target": "column:.chat_messages.created_at"
+                },
+                {
+                  "relation": "schema_membership",
+                  "source": "table:app.chats",
+                  "target": "schema:app.app"
+                },
+                {
+                  "relation": "column_reference",
+                  "source": "column:app.chats.id",
+                  "target": "table:app.chats"
+                },
+                {
+                  "relation": "column_reference",
+                  "source": "column:app.chats.created_at",
+                  "target": "table:app.chats"
+                },
+                {
+                  "relation": "index_on",
+                  "source": "index:app.chats_created_at",
+                  "target": "table:app.chats"
+                },
+                {
+                  "relation": "index_column",
+                  "source": "index:app.chats_created_at",
+                  "target": "column:app.chats.created_at"
+                },
+                {
+                  "relation": "schema_membership",
+                  "source": "table:app.chat_messages",
+                  "target": "schema:app.app"
+                },
+                {
+                  "relation": "column_reference",
+                  "source": "column:app.chat_messages.id",
+                  "target": "table:app.chat_messages"
+                },
+                {
+                  "relation": "column_reference",
+                  "source": "column:app.chat_messages.created_at",
+                  "target": "table:app.chat_messages"
+                },
+                {
+                  "relation": "column_reference",
+                  "source": "column:app.chat_messages.chat_id",
+                  "target": "table:app.chat_messages"
+                },
+                {
+                  "relation": "column_reference",
+                  "source": "column:app.chat_messages.chat_created_at",
+                  "target": "table:app.chat_messages"
+                },
+                {
+                  "relation": "column_reference",
+                  "source": "column:app.chat_messages.message",
+                  "target": "table:app.chat_messages"
+                },
+                {
+                  "relation": "foreign_key",
+                  "source": "table:app.chat_messages",
+                  "target": "table:app.chats"
+                },
+                {
+                  "relation": "foreign_key_column",
+                  "source": "column:app.chat_messages.chat_id",
+                  "target": "column:app.chats.id"
+                },
+                {
+                  "relation": "foreign_key_column",
+                  "source": "column:app.chat_messages.chat_created_at",
+                  "target": "column:app.chats.created_at"
+                },
+                {
+                  "relation": "index_on",
+                  "source": "index:app.chat_messages_created_at",
+                  "target": "table:app.chat_messages"
+                },
+                {
+                  "relation": "index_column",
+                  "source": "index:app.chat_messages_created_at",
+                  "target": "column:app.chat_messages.created_at"
+                },
+                {
+                  "relation": "index_on",
+                  "source": "index:app.chat_messages_chat_id_chat_created_at",
+                  "target": "table:app.chat_messages"
+                },
+                {
+                  "relation": "index_column",
+                  "source": "index:app.chat_messages_chat_id_chat_created_at",
+                  "target": "column:app.chat_messages.chat_id"
+                },
+                {
+                  "relation": "index_column",
+                  "source": "index:app.chat_messages_chat_id_chat_created_at",
+                  "target": "column:app.chat_messages.chat_created_at"
+                },
+                {
+                  "relation": "function_argument_type",
+                  "source": "procedure:app.create_chats_partition",
+                  "target": "type:.date"
+                },
+                {
+                  "relation": "function_argument_type",
+                  "source": "procedure:app.create_chat_messages_partition",
+                  "target": "type:.date"
+                },
+                {
+                  "relation": "function_argument_type",
+                  "source": "procedure:app.copy_chats_partition",
+                  "target": "type:.date"
+                },
+                {
+                  "relation": "function_argument_type",
+                  "source": "procedure:app.copy_chat_messages_partition",
+                  "target": "type:.date"
+                },
+                {
+                  "relation": "function_argument_type",
+                  "source": "procedure:app.index_and_attach_chats_partition",
+                  "target": "type:.date"
+                },
+                {
+                  "relation": "function_argument_type",
+                  "source": "procedure:app.index_and_attach_chat_messages_partition",
+                  "target": "type:.date"
+                },
+                {
+                  "relation": "function_argument_type",
+                  "source": "procedure:app.load_chats_partition",
+                  "target": "type:.date"
+                },
+                {
+                  "relation": "function_argument_type",
+                  "source": "procedure:app.load_chat_messages_partition",
+                  "target": "type:.date"
+                },
+                {
+                  "relation": "function_argument_type",
+                  "source": "procedure:app.create_daily_partitions",
+                  "target": "type:.date"
+                }
+              ],
+              "isolated": 4,
+              "node_count": 38,
+              "nodes": [
+                {
+                  "kind": "procedure",
+                  "name": "load_chats_partitions",
+                  "schema": "app",
+                  "subobject": null
+                },
+                {
+                  "kind": "index",
+                  "name": "chat_messages_chat_id_chat_created_at",
+                  "schema": "app",
+                  "subobject": null
+                },
+                {
+                  "kind": "column",
+                  "name": "chat_messages",
+                  "schema": "app",
+                  "subobject": "message"
+                },
+                {
+                  "kind": "column",
+                  "name": "chat_messages",
+                  "schema": null,
+                  "subobject": "message"
+                },
+                {
+                  "kind": "column",
+                  "name": "chats",
+                  "schema": "app",
+                  "subobject": "id"
+                },
+                {
+                  "kind": "schema",
+                  "name": "app",
+                  "schema": "app",
+                  "subobject": null
+                },
+                {
+                  "kind": "procedure",
+                  "name": "create_daily_partitions",
+                  "schema": "app",
+                  "subobject": null
+                },
+                {
+                  "kind": "procedure",
+                  "name": "load_chat_messages_partition",
+                  "schema": "app",
+                  "subobject": null
+                },
+                {
+                  "kind": "procedure",
+                  "name": "copy_chats_partition",
+                  "schema": "app",
+                  "subobject": null
+                },
+                {
+                  "kind": "schema",
+                  "name": null,
+                  "schema": null,
+                  "subobject": null
+                },
+                {
+                  "kind": "table",
+                  "name": "chat_messages",
+                  "schema": null,
+                  "subobject": null
+                },
+                {
+                  "kind": "index",
+                  "name": "chat_messages_created_at",
+                  "schema": "app",
+                  "subobject": null
+                },
+                {
+                  "kind": "column",
+                  "name": "chat_messages",
+                  "schema": "app",
+                  "subobject": "created_at"
+                },
+                {
+                  "kind": "table",
+                  "name": "chats",
+                  "schema": "app",
+                  "subobject": null
+                },
+                {
+                  "kind": "column",
+                  "name": "chat_messages",
+                  "schema": "app",
+                  "subobject": "chat_created_at"
+                },
+                {
+                  "kind": "index",
+                  "name": "chats_created_at",
+                  "schema": "app",
+                  "subobject": null
+                },
+                {
+                  "kind": "procedure",
+                  "name": "index_and_attach_chats_partition",
+                  "schema": "app",
+                  "subobject": null
+                },
+                {
+                  "kind": "column",
+                  "name": "chat_messages",
+                  "schema": null,
+                  "subobject": "created_at"
+                },
+                {
+                  "kind": "table",
+                  "name": "chats",
+                  "schema": null,
+                  "subobject": null
+                },
+                {
+                  "kind": "column",
+                  "name": "chats",
+                  "schema": null,
+                  "subobject": "created_at"
+                },
+                {
+                  "kind": "extension",
+                  "name": "pg_cron",
+                  "schema": null,
+                  "subobject": null
+                },
+                {
+                  "kind": "procedure",
+                  "name": "create_chats_partition",
+                  "schema": "app",
+                  "subobject": null
+                },
+                {
+                  "kind": "index",
+                  "name": "unnamed_index",
+                  "schema": null,
+                  "subobject": null
+                },
+                {
+                  "kind": "column",
+                  "name": "chat_messages",
+                  "schema": "app",
+                  "subobject": "id"
+                },
+                {
+                  "kind": "table",
+                  "name": "chat_messages",
+                  "schema": "app",
+                  "subobject": null
+                },
+                {
+                  "kind": "column",
+                  "name": "chat_messages",
+                  "schema": "app",
+                  "subobject": "chat_id"
+                },
+                {
+                  "kind": "procedure",
+                  "name": "create_chat_messages_partition",
+                  "schema": "app",
+                  "subobject": null
+                },
+                {
+                  "kind": "column",
+                  "name": "chat_messages",
+                  "schema": null,
+                  "subobject": "id"
+                },
+                {
+                  "kind": "column",
+                  "name": "chat_messages",
+                  "schema": null,
+                  "subobject": "chat_id"
+                },
+                {
+                  "kind": "type",
+                  "name": "date",
+                  "schema": null,
+                  "subobject": null
+                },
+                {
+                  "kind": "column",
+                  "name": "chats",
+                  "schema": null,
+                  "subobject": "id"
+                },
+                {
+                  "kind": "procedure",
+                  "name": "update_chat_sequences",
+                  "schema": "app",
+                  "subobject": null
+                },
+                {
+                  "kind": "procedure",
+                  "name": "copy_chat_messages_partition",
+                  "schema": "app",
+                  "subobject": null
+                },
+                {
+                  "kind": "procedure",
+                  "name": "load_chat_messages_partitions",
+                  "schema": "app",
+                  "subobject": null
+                },
+                {
+                  "kind": "column",
+                  "name": "chats",
+                  "schema": "app",
+                  "subobject": "created_at"
+                },
+                {
+                  "kind": "procedure",
+                  "name": "load_chats_partition",
+                  "schema": "app",
+                  "subobject": null
+                },
+                {
+                  "kind": "procedure",
+                  "name": "index_and_attach_chat_messages_partition",
+                  "schema": "app",
+                  "subobject": null
+                },
+                {
+                  "kind": "column",
+                  "name": "chat_messages",
+                  "schema": null,
+                  "subobject": "chat_created_at"
+                }
+              ],
+              "report": {
+                "bytes_processed": 10756,
+                "declarations": 23,
+                "errors": [],
+                "evidence": 43,
+                "files_attempted": 1,
+                "files_failed": 0,
+                "files_scanned": 1,
+                "project_type": "postgresql",
+                "skipped_files": 0,
+                "truncated": false,
+                "truncation_reasons": []
+              }
+            },
+            "ok": true
+          },
+          "performance": {
+            "max_ms": 17.571,
+            "median_ms": 16.591,
+            "memory_note": "tracemalloc peak (Python allocations), not process RSS",
+            "min_ms": 16.523,
+            "p95_ms": 17.571,
+            "peak_traced_bytes": 5254827,
+            "repetitions": 3,
+            "warmup": 1
+          }
+        },
+        "preflight": {
+          "observation": {
+            "dataset": "supabase_supachat",
+            "defect_class": null,
+            "elapsed_ms": 10.677,
+            "engine": "preflight",
+            "error": null,
+            "facts": {
+              "candidate": "20230913205645_supachat.sql",
+              "coverage_complete": false,
+              "findings": [],
+              "status": "partial",
+              "summary": {
+                "coverage_complete": false,
+                "critical": 0,
+                "domains_reported": 10,
+                "findings": 0,
+                "high": 0,
+                "info": 0,
+                "low": 0,
+                "medium": 0
+              }
+            },
+            "ok": true
+          },
+          "performance": {
+            "max_ms": 11.123,
+            "median_ms": 11.051,
+            "memory_note": "tracemalloc peak (Python allocations), not process RSS",
+            "min_ms": 10.718,
+            "p95_ms": 11.123,
+            "peak_traced_bytes": 196777,
+            "repetitions": 3,
+            "warmup": 1
+          }
+        },
+        "security": {
+          "observation": {
+            "dataset": "supabase_supachat",
+            "defect_class": null,
+            "elapsed_ms": 13.264,
+            "engine": "security",
+            "error": null,
+            "facts": {
+              "finding_count": 0,
+              "findings": [],
+              "limitations": [],
+              "status": "partial"
+            },
+            "ok": true
+          },
+          "performance": {
+            "max_ms": 13.592,
+            "median_ms": 13.327,
+            "memory_note": "tracemalloc peak (Python allocations), not process RSS",
+            "min_ms": 12.908,
+            "p95_ms": 13.592,
+            "peak_traced_bytes": 193136,
+            "repetitions": 3,
+            "warmup": 1
+          }
+        }
+      },
+      "evaluation": {
+        "details": {
+          "not_evaluable": [],
+          "partial_table": {
+            "expected": [
+              "public.chat_messages",
+              "public.chats"
+            ],
+            "matched": [
+              "public.chat_messages",
+              "public.chats"
+            ],
+            "missed": [],
+            "note": "partial ground truth: counts are reported, not merged into confirmed precision/recall"
+          }
+        },
+        "metrics": {}
+      },
+      "expected_sha256": "1c54a708f00aed2cc3bdaac1a6f843c2f0d4fc2293f3aa264b94ebc8ca969adc",
+      "files": 1,
+      "source_kind": "real",
+      "tier": "C",
+      "verified": true
+    },
+    {
+      "actual_sha256": "5e212e541fe26e64fbd58f913ab9602ba8969ca3a8b778c3aff5db078e877b92",
+      "bytes": 2132,
+      "dataset": "supabase_user_management",
+      "engines": {
+        "ast": {
+          "observation": {
+            "dataset": "supabase_user_management",
+            "defect_class": null,
+            "elapsed_ms": 2.924,
+            "engine": "ast",
+            "error": null,
+            "facts": {
+              "coverage_full": [
+                "alter_table",
+                "function",
+                "policy",
+                "table",
+                "trigger"
+              ],
+              "coverage_limited": [
+                "other"
+              ],
+              "files": 1,
+              "object_count": 11,
+              "objects": [
+                {
+                  "column": 1,
+                  "file": "20221017024722_init.sql",
+                  "kind": "table",
+                  "line": 2,
+                  "name": "profiles"
+                },
+                {
+                  "column": 1,
+                  "file": "20221017024722_init.sql",
+                  "kind": "alter_table",
+                  "line": 14,
+                  "name": "profiles"
+                },
+                {
+                  "column": 1,
+                  "file": "20221017024722_init.sql",
+                  "kind": "policy",
+                  "line": 17,
+                  "name": "Public profiles are viewable by everyone."
+                },
+                {
+                  "column": 1,
+                  "file": "20221017024722_init.sql",
+                  "kind": "policy",
+                  "line": 20,
+                  "name": "Users can insert their own profile."
+                },
+                {
+                  "column": 1,
+                  "file": "20221017024722_init.sql",
+                  "kind": "policy",
+                  "line": 23,
+                  "name": "Users can update own profile."
+                },
+                {
+                  "column": 1,
+                  "file": "20221017024722_init.sql",
+                  "kind": "function",
+                  "line": 28,
+                  "name": "public.handle_new_user"
+                },
+                {
+                  "column": 1,
+                  "file": "20221017024722_init.sql",
+                  "kind": "trigger",
+                  "line": 36,
+                  "name": "on_auth_user_created"
+                },
+                {
+                  "column": 1,
+                  "file": "20221017024722_init.sql",
+                  "kind": "other",
+                  "line": 41,
+                  "name": "InsertStmt"
+                },
+                {
+                  "column": 1,
+                  "file": "20221017024722_init.sql",
+                  "kind": "policy",
+                  "line": 46,
+                  "name": "Avatar images are publicly accessible."
+                },
+                {
+                  "column": 1,
+                  "file": "20221017024722_init.sql",
+                  "kind": "policy",
+                  "line": 49,
+                  "name": "Anyone can upload an avatar."
+                },
+                {
+                  "column": 1,
+                  "file": "20221017024722_init.sql",
+                  "kind": "policy",
+                  "line": 52,
+                  "name": "Anyone can update their own avatar."
+                }
+              ],
+              "statement_types": {
+                "AlterTableStmt": 1,
+                "CreateFunctionStmt": 1,
+                "CreatePolicyStmt": 1,
+                "CreateStmt": 1,
+                "CreateTrigStmt": 1,
+                "InsertStmt": 1
+              }
+            },
+            "ok": true
+          },
+          "performance": {
+            "max_ms": 5.041,
+            "median_ms": 4.591,
+            "memory_note": "tracemalloc peak (Python allocations), not process RSS",
+            "min_ms": 3.826,
+            "p95_ms": 5.041,
+            "peak_traced_bytes": 86751,
+            "repetitions": 3,
+            "warmup": 1
+          }
+        },
+        "graph": {
+          "observation": {
+            "dataset": "supabase_user_management",
+            "defect_class": null,
+            "elapsed_ms": 11.489,
+            "engine": "graph",
+            "error": null,
+            "facts": {
+              "edge_count": 26,
+              "edges": [
+                {
+                  "relation": "schema_membership",
+                  "source": "table:.profiles",
+                  "target": "schema:.None"
+                },
+                {
+                  "relation": "column_reference",
+                  "source": "column:.profiles.id",
+                  "target": "table:.profiles"
+                },
+                {
+                  "relation": "foreign_key",
+                  "source": "table:.profiles",
+                  "target": "table:auth.users"
+                },
+                {
+                  "relation": "foreign_key_column",
+                  "source": "column:.profiles.id",
+                  "target": "table:auth.users"
+                },
+                {
+                  "relation": "column_reference",
+                  "source": "column:.profiles.updated_at",
+                  "target": "table:.profiles"
+                },
+                {
+                  "relation": "column_reference",
+                  "source": "column:.profiles.username",
+                  "target": "table:.profiles"
+                },
+                {
+                  "relation": "column_reference",
+                  "source": "column:.profiles.full_name",
+                  "target": "table:.profiles"
+                },
+                {
+                  "relation": "column_reference",
+                  "source": "column:.profiles.avatar_url",
+                  "target": "table:.profiles"
+                },
+                {
+                  "relation": "column_reference",
+                  "source": "column:.profiles.website",
+                  "target": "table:.profiles"
+                },
+                {
+                  "relation": "constraint_on",
+                  "source": "constraint:.username_length",
+                  "target": "table:.profiles"
+                },
+                {
+                  "relation": "rls_enabled",
+                  "source": "table:.profiles",
+                  "target": "table:.profiles"
+                },
+                {
+                  "relation": "policy_on",
+                  "source": "policy:.Public profiles are viewable by everyone.",
+                  "target": "table:.profiles"
+                },
+                {
+                  "relation": "policy_on",
+                  "source": "policy:.Users can insert their own profile.",
+                  "target": "table:.profiles"
+                },
+                {
+                  "relation": "policy_expression_reference",
+                  "source": "policy:.Users can insert their own profile.",
+                  "target": "column:.profiles.id"
+                },
+                {
+                  "relation": "policy_on",
+                  "source": "policy:.Users can update own profile.",
+                  "target": "table:.profiles"
+                },
+                {
+                  "relation": "policy_expression_reference",
+                  "source": "policy:.Users can update own profile.",
+                  "target": "column:.profiles.id"
+                },
+                {
+                  "relation": "function_return_type",
+                  "source": "function:public.handle_new_user",
+                  "target": "type:.trigger"
+                },
+                {
+                  "relation": "trigger_on",
+                  "source": "trigger:auth.on_auth_user_created",
+                  "target": "table:auth.users"
+                },
+                {
+                  "relation": "trigger_calls",
+                  "source": "trigger:auth.on_auth_user_created",
+                  "target": "function:public.handle_new_user"
+                },
+                {
+                  "relation": "policy_on",
+                  "source": "policy:storage.Avatar images are publicly accessible.",
+                  "target": "table:storage.objects"
+                },
+                {
+                  "relation": "policy_expression_reference",
+                  "source": "policy:storage.Avatar images are publicly accessible.",
+                  "target": "column:storage.objects.bucket_id"
+                },
+                {
+                  "relation": "policy_on",
+                  "source": "policy:storage.Anyone can upload an avatar.",
+                  "target": "table:storage.objects"
+                },
+                {
+                  "relation": "policy_expression_reference",
+                  "source": "policy:storage.Anyone can upload an avatar.",
+                  "target": "column:storage.objects.bucket_id"
+                },
+                {
+                  "relation": "policy_on",
+                  "source": "policy:storage.Anyone can update their own avatar.",
+                  "target": "table:storage.objects"
+                },
+                {
+                  "relation": "policy_expression_reference",
+                  "source": "policy:storage.Anyone can update their own avatar.",
+                  "target": "column:storage.objects.owner"
+                },
+                {
+                  "relation": "policy_expression_reference",
+                  "source": "policy:storage.Anyone can update their own avatar.",
+                  "target": "column:storage.objects.bucket_id"
+                }
+              ],
+              "isolated": 0,
+              "node_count": 23,
+              "nodes": [
+                {
+                  "kind": "column",
+                  "name": "objects",
+                  "schema": "storage",
+                  "subobject": "owner"
+                },
+                {
+                  "kind": "column",
+                  "name": "objects",
+                  "schema": "storage",
+                  "subobject": "bucket_id"
+                },
+                {
+                  "kind": "trigger",
+                  "name": "on_auth_user_created",
+                  "schema": "auth",
+                  "subobject": null
+                },
+                {
+                  "kind": "column",
+                  "name": "profiles",
+                  "schema": null,
+                  "subobject": "avatar_url"
+                },
+                {
+                  "kind": "constraint",
+                  "name": "username_length",
+                  "schema": null,
+                  "subobject": null
+                },
+                {
+                  "kind": "policy",
+                  "name": "Anyone can update their own avatar.",
+                  "schema": "storage",
+                  "subobject": null
+                },
+                {
+                  "kind": "policy",
+                  "name": "Avatar images are publicly accessible.",
+                  "schema": "storage",
+                  "subobject": null
+                },
+                {
+                  "kind": "policy",
+                  "name": "Users can update own profile.",
+                  "schema": null,
+                  "subobject": null
+                },
+                {
+                  "kind": "column",
+                  "name": "profiles",
+                  "schema": null,
+                  "subobject": "updated_at"
+                },
+                {
+                  "kind": "column",
+                  "name": "profiles",
+                  "schema": null,
+                  "subobject": "website"
+                },
+                {
+                  "kind": "schema",
+                  "name": null,
+                  "schema": null,
+                  "subobject": null
+                },
+                {
+                  "kind": "function",
+                  "name": "handle_new_user",
+                  "schema": "public",
+                  "subobject": null
+                },
+                {
+                  "kind": "column",
+                  "name": "profiles",
+                  "schema": null,
+                  "subobject": "username"
+                },
+                {
+                  "kind": "table",
+                  "name": "users",
+                  "schema": "auth",
+                  "subobject": null
+                },
+                {
+                  "kind": "policy",
+                  "name": "Public profiles are viewable by everyone.",
+                  "schema": null,
+                  "subobject": null
+                },
+                {
+                  "kind": "type",
+                  "name": "trigger",
+                  "schema": null,
+                  "subobject": null
+                },
+                {
+                  "kind": "column",
+                  "name": "profiles",
+                  "schema": null,
+                  "subobject": "full_name"
+                },
+                {
+                  "kind": "table",
+                  "name": "objects",
+                  "schema": "storage",
+                  "subobject": null
+                },
+                {
+                  "kind": "policy",
+                  "name": "Anyone can upload an avatar.",
+                  "schema": "storage",
+                  "subobject": null
+                },
+                {
+                  "kind": "column",
+                  "name": "profiles",
+                  "schema": null,
+                  "subobject": "id"
+                },
+                {
+                  "kind": "policy",
+                  "name": "Users can insert their own profile.",
+                  "schema": null,
+                  "subobject": null
+                },
+                {
+                  "kind": "table",
+                  "name": "profiles",
+                  "schema": null,
+                  "subobject": null
+                },
+                {
+                  "kind": "function",
+                  "name": "handle_new_user",
+                  "schema": "public",
+                  "subobject": null
+                }
+              ],
+              "report": {
+                "bytes_processed": 2132,
+                "declarations": 9,
+                "errors": [],
+                "evidence": 27,
+                "files_attempted": 1,
+                "files_failed": 0,
+                "files_scanned": 1,
+                "project_type": "postgresql",
+                "skipped_files": 0,
+                "truncated": false,
+                "truncation_reasons": []
+              }
+            },
+            "ok": true
+          },
+          "performance": {
+            "max_ms": 16.427,
+            "median_ms": 12.109,
+            "memory_note": "tracemalloc peak (Python allocations), not process RSS",
+            "min_ms": 11.532,
+            "p95_ms": 16.427,
+            "peak_traced_bytes": 5254795,
+            "repetitions": 3,
+            "warmup": 1
+          }
+        },
+        "preflight": {
+          "observation": {
+            "dataset": "supabase_user_management",
+            "defect_class": null,
+            "elapsed_ms": 7.645,
+            "engine": "preflight",
+            "error": null,
+            "facts": {
+              "candidate": "20221017024722_init.sql",
+              "coverage_complete": false,
+              "findings": [],
+              "status": "partial",
+              "summary": {
+                "coverage_complete": false,
+                "critical": 0,
+                "domains_reported": 10,
+                "findings": 0,
+                "high": 0,
+                "info": 0,
+                "low": 0,
+                "medium": 0
+              }
+            },
+            "ok": true
+          },
+          "performance": {
+            "max_ms": 8.339,
+            "median_ms": 7.78,
+            "memory_note": "tracemalloc peak (Python allocations), not process RSS",
+            "min_ms": 7.681,
+            "p95_ms": 8.339,
+            "peak_traced_bytes": 97201,
+            "repetitions": 3,
+            "warmup": 1
+          }
+        },
+        "security": {
+          "observation": {
+            "dataset": "supabase_user_management",
+            "defect_class": null,
+            "elapsed_ms": 10.811,
+            "engine": "security",
+            "error": null,
+            "facts": {
+              "finding_count": 0,
+              "findings": [],
+              "limitations": [],
+              "status": "partial"
+            },
+            "ok": true
+          },
+          "performance": {
+            "max_ms": 13.359,
+            "median_ms": 11.945,
+            "memory_note": "tracemalloc peak (Python allocations), not process RSS",
+            "min_ms": 10.84,
+            "p95_ms": 13.359,
+            "peak_traced_bytes": 89218,
+            "repetitions": 3,
+            "warmup": 1
+          }
+        }
+      },
+      "evaluation": {
+        "details": {
+          "confirmed_table": {
+            "expected": [
+              "public.profiles"
+            ],
+            "missing": [],
+            "observed_sample": [
+              "public.profiles"
+            ],
+            "precision_scored": true
+          },
+          "not_evaluable": [
+            "supabase_user_management/security"
+          ]
+        },
+        "metrics": {
+          "confirmed_table": [
+            {
+              "applicable": true,
+              "detail": {
+                "fp": 0,
+                "tp": 1
+              },
+              "name": "confirmed_table_precision",
+              "samples": 1,
+              "value": 1.0
+            },
+            {
+              "applicable": true,
+              "detail": {
+                "fn": 0,
+                "tp": 1
+              },
+              "name": "confirmed_table_recall",
+              "samples": 1,
+              "value": 1.0
+            },
+            {
+              "applicable": true,
+              "detail": {
+                "fn": 0,
+                "fp": 0,
+                "precision": 1.0,
+                "recall": 1.0,
+                "tp": 1
+              },
+              "name": "confirmed_table_f1",
+              "samples": 1,
+              "value": 1.0
+            }
+          ]
+        }
+      },
+      "expected_sha256": "5e212e541fe26e64fbd58f913ab9602ba8969ca3a8b778c3aff5db078e877b92",
+      "files": 1,
+      "source_kind": "real",
+      "tier": "B",
+      "verified": true
+    }
+  ],
+  "synthetic_scenarios": [
+    {
+      "description": "Two related tables and an index; the dependency graph must contain a foreign-key edge.",
+      "engines": {
+        "ast": {
+          "dataset": "D-basic-relations",
+          "defect_class": null,
+          "elapsed_ms": 1.358,
+          "engine": "ast",
+          "error": null,
+          "facts": {
+            "coverage_full": [
+              "index",
+              "table"
+            ],
+            "coverage_limited": [],
+            "files": 1,
+            "object_count": 3,
+            "objects": [
+              {
+                "column": 1,
+                "file": "0001.sql",
+                "kind": "table",
+                "line": 1,
+                "name": "public.authors"
+              },
+              {
+                "column": 1,
+                "file": "0001.sql",
+                "kind": "table",
+                "line": 2,
+                "name": "public.books"
+              },
+              {
+                "column": 1,
+                "file": "0001.sql",
+                "kind": "index",
+                "line": 3,
+                "name": "books_author_idx"
+              }
+            ],
+            "statement_types": {
+              "CreateStmt": 1,
+              "IndexStmt": 1
+            }
+          },
+          "ok": true
+        },
+        "graph": {
+          "dataset": "D-basic-relations",
+          "defect_class": null,
+          "elapsed_ms": 10.42,
+          "engine": "graph",
+          "error": null,
+          "facts": {
+            "edge_count": 9,
+            "edges": [
+              {
+                "relation": "schema_membership",
+                "source": "table:public.authors",
+                "target": "schema:public.public"
+              },
+              {
+                "relation": "column_reference",
+                "source": "column:public.authors.id",
+                "target": "table:public.authors"
+              },
+              {
+                "relation": "schema_membership",
+                "source": "table:public.books",
+                "target": "schema:public.public"
+              },
+              {
+                "relation": "column_reference",
+                "source": "column:public.books.id",
+                "target": "table:public.books"
+              },
+              {
+                "relation": "column_reference",
+                "source": "column:public.books.author_id",
+                "target": "table:public.books"
+              },
+              {
+                "relation": "foreign_key",
+                "source": "table:public.books",
+                "target": "table:public.authors"
+              },
+              {
+                "relation": "foreign_key_column",
+                "source": "column:public.books.author_id",
+                "target": "column:public.authors.id"
+              },
+              {
+                "relation": "index_on",
+                "source": "index:public.books_author_idx",
+                "target": "table:public.books"
+              },
+              {
+                "relation": "index_column",
+                "source": "index:public.books_author_idx",
+                "target": "column:public.books.author_id"
+              }
+            ],
+            "isolated": 0,
+            "node_count": 7,
+            "nodes": [
+              {
+                "kind": "table",
+                "name": "books",
+                "schema": "public",
+                "subobject": null
+              },
+              {
+                "kind": "column",
+                "name": "books",
+                "schema": "public",
+                "subobject": "author_id"
+              },
+              {
+                "kind": "table",
+                "name": "authors",
+                "schema": "public",
+                "subobject": null
+              },
+              {
+                "kind": "column",
+                "name": "books",
+                "schema": "public",
+                "subobject": "id"
+              },
+              {
+                "kind": "column",
+                "name": "authors",
+                "schema": "public",
+                "subobject": "id"
+              },
+              {
+                "kind": "index",
+                "name": "books_author_idx",
+                "schema": "public",
+                "subobject": null
+              },
+              {
+                "kind": "schema",
+                "name": "public",
+                "schema": "public",
+                "subobject": null
+              }
+            ],
+            "report": {
+              "bytes_processed": 201,
+              "declarations": 3,
+              "errors": [],
+              "evidence": 9,
+              "files_attempted": 1,
+              "files_failed": 0,
+              "files_scanned": 1,
+              "project_type": "postgresql",
+              "skipped_files": 0,
+              "truncated": false,
+              "truncation_reasons": []
+            }
+          },
+          "ok": true
+        }
+      },
+      "expectations": [
+        {
+          "case": "D-basic-relations/object",
+          "expected": "table:public.authors",
+          "kind": "object",
+          "note": "declared CREATE TABLE",
+          "status": "confirmed"
+        },
+        {
+          "case": "D-basic-relations/object",
+          "expected": "table:public.books",
+          "kind": "object",
+          "note": "",
+          "status": "confirmed"
+        },
+        {
+          "case": "D-basic-relations/edge",
+          "expected": "table:public.books->table:public.authors",
+          "kind": "edge",
+          "note": "foreign key references",
+          "status": "confirmed"
+        }
+      ],
+      "scenario": "D-basic-relations",
+      "tags": [
+        "relations",
+        "foreign_key"
+      ]
+    },
+    {
+      "description": "Dropping a populated relation is a destructive candidate; preflight must surface it (not claim safety).",
+      "engines": {
+        "ast": {
+          "dataset": "D-destructive-change",
+          "defect_class": null,
+          "elapsed_ms": 1.859,
+          "engine": "ast",
+          "error": null,
+          "facts": {
+            "coverage_full": [
+              "drop",
+              "table"
+            ],
+            "coverage_limited": [],
+            "files": 2,
+            "object_count": 2,
+            "objects": [
+              {
+                "column": 1,
+                "file": "0001.sql",
+                "kind": "table",
+                "line": 1,
+                "name": "public.users"
+              },
+              {
+                "column": 1,
+                "file": "0002.sql",
+                "kind": "drop",
+                "line": 1,
+                "name": null
+              }
+            ],
+            "statement_types": {
+              "CreateStmt": 1,
+              "DropStmt": 1
+            }
+          },
+          "ok": true
+        },
+        "graph": {
+          "dataset": "D-destructive-change",
+          "defect_class": null,
+          "elapsed_ms": 11.98,
+          "engine": "graph",
+          "error": null,
+          "facts": {
+            "edge_count": 3,
+            "edges": [
+              {
+                "relation": "schema_membership",
+                "source": "table:public.users",
+                "target": "schema:public.public"
+              },
+              {
+                "relation": "column_reference",
+                "source": "column:public.users.id",
+                "target": "table:public.users"
+              },
+              {
+                "relation": "column_reference",
+                "source": "column:public.users.email",
+                "target": "table:public.users"
+              }
+            ],
+            "isolated": 0,
+            "node_count": 4,
+            "nodes": [
+              {
+                "kind": "column",
+                "name": "users",
+                "schema": "public",
+                "subobject": "email"
+              },
+              {
+                "kind": "schema",
+                "name": "public",
+                "schema": "public",
+                "subobject": null
+              },
+              {
+                "kind": "column",
+                "name": "users",
+                "schema": "public",
+                "subobject": "id"
+              },
+              {
+                "kind": "table",
+                "name": "users",
+                "schema": "public",
+                "subobject": null
+              }
+            ],
+            "report": {
+              "bytes_processed": 94,
+              "declarations": 2,
+              "errors": [],
+              "evidence": 3,
+              "files_attempted": 2,
+              "files_failed": 0,
+              "files_scanned": 2,
+              "project_type": "postgresql",
+              "skipped_files": 0,
+              "truncated": false,
+              "truncation_reasons": []
+            }
+          },
+          "ok": true
+        }
+      },
+      "expectations": [
+        {
+          "case": "D-destructive-change/preflight_finding",
+          "expected": "DATA_LOSS",
+          "kind": "preflight_finding",
+          "note": "expected category, not a specific rule id",
+          "status": "partial"
+        }
+      ],
+      "scenario": "D-destructive-change",
+      "tags": [
+        "preflight",
+        "data_loss"
+      ]
+    },
+    {
+      "description": "Quoted mixed-case and space-containing identifiers must round-trip.",
+      "engines": {
+        "ast": {
+          "dataset": "D-quoted-identifiers",
+          "defect_class": null,
+          "elapsed_ms": 0.852,
+          "engine": "ast",
+          "error": null,
+          "facts": {
+            "coverage_full": [
+              "table"
+            ],
+            "coverage_limited": [],
+            "files": 1,
+            "object_count": 1,
+            "objects": [
+              {
+                "column": 1,
+                "file": "0001.sql",
+                "kind": "table",
+                "line": 1,
+                "name": "public.Order Items"
+              }
+            ],
+            "statement_types": {
+              "CreateStmt": 1
+            }
+          },
+          "ok": true
+        },
+        "graph": {
+          "dataset": "D-quoted-identifiers",
+          "defect_class": null,
+          "elapsed_ms": 9.366,
+          "engine": "graph",
+          "error": null,
+          "facts": {
+            "edge_count": 3,
+            "edges": [
+              {
+                "relation": "schema_membership",
+                "source": "table:public.Order Items",
+                "target": "schema:public.public"
+              },
+              {
+                "relation": "column_reference",
+                "source": "column:public.Order Items.id",
+                "target": "table:public.Order Items"
+              },
+              {
+                "relation": "column_reference",
+                "source": "column:public.Order Items.productId",
+                "target": "table:public.Order Items"
+              }
+            ],
+            "isolated": 0,
+            "node_count": 4,
+            "nodes": [
+              {
+                "kind": "table",
+                "name": "Order Items",
+                "schema": "public",
+                "subobject": null
+              },
+              {
+                "kind": "schema",
+                "name": "public",
+                "schema": "public",
+                "subobject": null
+              },
+              {
+                "kind": "column",
+                "name": "Order Items",
+                "schema": "public",
+                "subobject": "id"
+              },
+              {
+                "kind": "column",
+                "name": "Order Items",
+                "schema": "public",
+                "subobject": "productId"
+              }
+            ],
+            "report": {
+              "bytes_processed": 73,
+              "declarations": 1,
+              "errors": [],
+              "evidence": 3,
+              "files_attempted": 1,
+              "files_failed": 0,
+              "files_scanned": 1,
+              "project_type": "postgresql",
+              "skipped_files": 0,
+              "truncated": false,
+              "truncation_reasons": []
+            }
+          },
+          "ok": true
+        }
+      },
+      "expectations": [
+        {
+          "case": "D-quoted-identifiers/object",
+          "expected": "table:public.Order Items",
+          "kind": "object",
+          "note": "quoted identifier preserved",
+          "status": "confirmed"
+        }
+      ],
+      "scenario": "D-quoted-identifiers",
+      "tags": [
+        "identifiers",
+        "quoting"
+      ]
+    },
+    {
+      "description": "A table with RLS enabled and a SELECT policy.",
+      "engines": {
+        "ast": {
+          "dataset": "D-rls-policy",
+          "defect_class": null,
+          "elapsed_ms": 5.738,
+          "engine": "ast",
+          "error": null,
+          "facts": {
+            "coverage_full": [
+              "alter_table",
+              "policy",
+              "table"
+            ],
+            "coverage_limited": [],
+            "files": 1,
+            "object_count": 3,
+            "objects": [
+              {
+                "column": 1,
+                "file": "0001.sql",
+                "kind": "table",
+                "line": 1,
+                "name": "public.notes"
+              },
+              {
+                "column": 1,
+                "file": "0001.sql",
+                "kind": "alter_table",
+                "line": 2,
+                "name": "public.notes"
+              },
+              {
+                "column": 1,
+                "file": "0001.sql",
+                "kind": "policy",
+                "line": 3,
+                "name": "notes_read"
+              }
+            ],
+            "statement_types": {
+              "AlterTableStmt": 1,
+              "CreatePolicyStmt": 1,
+              "CreateStmt": 1
+            }
+          },
+          "ok": true
+        },
+        "graph": {
+          "dataset": "D-rls-policy",
+          "defect_class": null,
+          "elapsed_ms": 9.555,
+          "engine": "graph",
+          "error": null,
+          "facts": {
+            "edge_count": 5,
+            "edges": [
+              {
+                "relation": "schema_membership",
+                "source": "table:public.notes",
+                "target": "schema:public.public"
+              },
+              {
+                "relation": "column_reference",
+                "source": "column:public.notes.id",
+                "target": "table:public.notes"
+              },
+              {
+                "relation": "column_reference",
+                "source": "column:public.notes.owner_id",
+                "target": "table:public.notes"
+              },
+              {
+                "relation": "rls_enabled",
+                "source": "table:public.notes",
+                "target": "table:public.notes"
+              },
+              {
+                "relation": "policy_on",
+                "source": "policy:public.notes_read",
+                "target": "table:public.notes"
+              }
+            ],
+            "isolated": 0,
+            "node_count": 5,
+            "nodes": [
+              {
+                "kind": "column",
+                "name": "notes",
+                "schema": "public",
+                "subobject": "id"
+              },
+              {
+                "kind": "policy",
+                "name": "notes_read",
+                "schema": "public",
+                "subobject": null
+              },
+              {
+                "kind": "schema",
+                "name": "public",
+                "schema": "public",
+                "subobject": null
+              },
+              {
+                "kind": "table",
+                "name": "notes",
+                "schema": "public",
+                "subobject": null
+              },
+              {
+                "kind": "column",
+                "name": "notes",
+                "schema": "public",
+                "subobject": "owner_id"
+              }
+            ],
+            "report": {
+              "bytes_processed": 180,
+              "declarations": 2,
+              "errors": [],
+              "evidence": 5,
+              "files_attempted": 1,
+              "files_failed": 0,
+              "files_scanned": 1,
+              "project_type": "postgresql",
+              "skipped_files": 0,
+              "truncated": false,
+              "truncation_reasons": []
+            }
+          },
+          "ok": true
+        }
+      },
+      "expectations": [
+        {
+          "case": "D-rls-policy/security_declaration",
+          "expected": "rls_enabled:public.notes",
+          "kind": "security_declaration",
+          "note": "presence of declaration, exact rule id may vary",
+          "status": "partial"
+        }
+      ],
+      "scenario": "D-rls-policy",
+      "tags": [
+        "security",
+        "rls"
+      ]
+    },
+    {
+      "description": "Objects in non-public schemas are distinct.",
+      "engines": {
+        "ast": {
+          "dataset": "D-schema-qualification",
+          "defect_class": null,
+          "elapsed_ms": 2.54,
+          "engine": "ast",
+          "error": null,
+          "facts": {
+            "coverage_full": [
+              "schema",
+              "table"
+            ],
+            "coverage_limited": [],
+            "files": 1,
+            "object_count": 3,
+            "objects": [
+              {
+                "column": 1,
+                "file": "0001.sql",
+                "kind": "schema",
+                "line": 1,
+                "name": "app"
+              },
+              {
+                "column": 1,
+                "file": "0001.sql",
+                "kind": "table",
+                "line": 2,
+                "name": "app.settings"
+              },
+              {
+                "column": 1,
+                "file": "0001.sql",
+                "kind": "table",
+                "line": 3,
+                "name": "public.settings"
+              }
+            ],
+            "statement_types": {
+              "CreateSchemaStmt": 1,
+              "CreateStmt": 1
+            }
+          },
+          "ok": true
+        },
+        "graph": {
+          "dataset": "D-schema-qualification",
+          "defect_class": null,
+          "elapsed_ms": 10.815,
+          "engine": "graph",
+          "error": null,
+          "facts": {
+            "edge_count": 5,
+            "edges": [
+              {
+                "relation": "schema_membership",
+                "source": "table:app.settings",
+                "target": "schema:app.app"
+              },
+              {
+                "relation": "column_reference",
+                "source": "column:app.settings.id",
+                "target": "table:app.settings"
+              },
+              {
+                "relation": "column_reference",
+                "source": "column:app.settings.key",
+                "target": "table:app.settings"
+              },
+              {
+                "relation": "schema_membership",
+                "source": "table:public.settings",
+                "target": "schema:public.public"
+              },
+              {
+                "relation": "column_reference",
+                "source": "column:public.settings.id",
+                "target": "table:public.settings"
+              }
+            ],
+            "isolated": 0,
+            "node_count": 7,
+            "nodes": [
+              {
+                "kind": "schema",
+                "name": "app",
+                "schema": "app",
+                "subobject": null
+              },
+              {
+                "kind": "column",
+                "name": "settings",
+                "schema": "app",
+                "subobject": "key"
+              },
+              {
+                "kind": "schema",
+                "name": "public",
+                "schema": "public",
+                "subobject": null
+              },
+              {
+                "kind": "table",
+                "name": "settings",
+                "schema": "app",
+                "subobject": null
+              },
+              {
+                "kind": "table",
+                "name": "settings",
+                "schema": "public",
+                "subobject": null
+              },
+              {
+                "kind": "column",
+                "name": "settings",
+                "schema": "app",
+                "subobject": "id"
+              },
+              {
+                "kind": "column",
+                "name": "settings",
+                "schema": "public",
+                "subobject": "id"
+              }
+            ],
+            "report": {
+              "bytes_processed": 142,
+              "declarations": 3,
+              "errors": [],
+              "evidence": 5,
+              "files_attempted": 1,
+              "files_failed": 0,
+              "files_scanned": 1,
+              "project_type": "postgresql",
+              "skipped_files": 0,
+              "truncated": false,
+              "truncation_reasons": []
+            }
+          },
+          "ok": true
+        }
+      },
+      "expectations": [
+        {
+          "case": "D-schema-qualification/object",
+          "expected": "table:app.settings",
+          "kind": "object",
+          "note": "",
+          "status": "confirmed"
+        },
+        {
+          "case": "D-schema-qualification/object",
+          "expected": "table:public.settings",
+          "kind": "object",
+          "note": "",
+          "status": "confirmed"
+        }
+      ],
+      "scenario": "D-schema-qualification",
+      "tags": [
+        "schema"
+      ]
+    },
+    {
+      "description": "A domain and a range type are limited/unsupported constructs; the engine must say so, not silently drop them.",
+      "engines": {
+        "ast": {
+          "dataset": "D-unsupported-domain",
+          "defect_class": null,
+          "elapsed_ms": 2.425,
+          "engine": "ast",
+          "error": null,
+          "facts": {
+            "coverage_full": [
+              "table"
+            ],
+            "coverage_limited": [
+              "other"
+            ],
+            "files": 1,
+            "object_count": 3,
+            "objects": [
+              {
+                "column": 1,
+                "file": "0001.sql",
+                "kind": "other",
+                "line": 1,
+                "name": "CreateDomainStmt"
+              },
+              {
+                "column": 1,
+                "file": "0001.sql",
+                "kind": "other",
+                "line": 2,
+                "name": "CreateRangeStmt"
+              },
+              {
+                "column": 1,
+                "file": "0001.sql",
+                "kind": "table",
+                "line": 3,
+                "name": "public.metrics"
+              }
+            ],
+            "statement_types": {
+              "CreateDomainStmt": 1,
+              "CreateRangeStmt": 1,
+              "CreateStmt": 1
+            }
+          },
+          "ok": true
+        },
+        "graph": {
+          "dataset": "D-unsupported-domain",
+          "defect_class": null,
+          "elapsed_ms": 9.869,
+          "engine": "graph",
+          "error": null,
+          "facts": {
+            "edge_count": 3,
+            "edges": [
+              {
+                "relation": "schema_membership",
+                "source": "table:public.metrics",
+                "target": "schema:public.public"
+              },
+              {
+                "relation": "column_reference",
+                "source": "column:public.metrics.id",
+                "target": "table:public.metrics"
+              },
+              {
+                "relation": "column_reference",
+                "source": "column:public.metrics.value",
+                "target": "table:public.metrics"
+              }
+            ],
+            "isolated": 0,
+            "node_count": 4,
+            "nodes": [
+              {
+                "kind": "column",
+                "name": "metrics",
+                "schema": "public",
+                "subobject": "value"
+              },
+              {
+                "kind": "table",
+                "name": "metrics",
+                "schema": "public",
+                "subobject": null
+              },
+              {
+                "kind": "column",
+                "name": "metrics",
+                "schema": "public",
+                "subobject": "id"
+              },
+              {
+                "kind": "schema",
+                "name": "public",
+                "schema": "public",
+                "subobject": null
+              }
+            ],
+            "report": {
+              "bytes_processed": 196,
+              "declarations": 1,
+              "errors": [],
+              "evidence": 3,
+              "files_attempted": 1,
+              "files_failed": 0,
+              "files_scanned": 1,
+              "project_type": "postgresql",
+              "skipped_files": 0,
+              "truncated": false,
+              "truncation_reasons": []
+            }
+          },
+          "ok": true
+        }
+      },
+      "expectations": [
+        {
+          "case": "D-unsupported-domain/limited_construct",
+          "expected": "domain",
+          "kind": "limited_construct",
+          "note": "",
+          "status": "confirmed"
+        },
+        {
+          "case": "D-unsupported-domain/limited_construct",
+          "expected": "range_type",
+          "kind": "limited_construct",
+          "note": "",
+          "status": "confirmed"
+        }
+      ],
+      "scenario": "D-unsupported-domain",
+      "tags": [
+        "unsupported",
+        "limitation"
+      ]
+    }
+  ],
+  "tool": "migrivex-evaluation"
+}

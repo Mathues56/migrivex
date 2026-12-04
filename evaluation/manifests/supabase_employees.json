@@ -1,0 +1,24 @@
+{
+  "name": "supabase_employees",
+  "source_kind": "real",
+  "tier": "A",
+  "url": "https://github.com/supabase/supabase",
+  "license": "Apache-2.0",
+  "commit": "9a27a1542c690287bc31d00e608e6609fc1a120a",
+  "directories": [
+    "examples/database/employees/supabase/migrations"
+  ],
+  "ordering": "lexicographic",
+  "sql_characteristics": [
+    "create_table",
+    "alter_table_add_column",
+    "identity"
+  ],
+  "limitations": [
+    "tiny example; single-table edit history"
+  ],
+  "files": 2,
+  "bytes": 247,
+  "sha256": "f6a7202c613a9695185dfdbe89a78bea6471fde4c2b06ec48c0a32f7e5cd8ab7",
+  "notes": "Supabase 'employees' database example."
+}

@@ -1,0 +1,26 @@
+{
+  "name": "supabase_supachat",
+  "source_kind": "real",
+  "tier": "C",
+  "url": "https://github.com/supabase/supabase",
+  "license": "Apache-2.0",
+  "commit": "9a27a1542c690287bc31d00e608e6609fc1a120a",
+  "directories": [
+    "examples/enterprise-patterns/supachat/supabase/migrations"
+  ],
+  "ordering": "lexicographic",
+  "sql_characteristics": [
+    "wide_schema",
+    "multiple_tables",
+    "functions",
+    "rls",
+    "indexes"
+  ],
+  "limitations": [
+    "single migration file; broad schema in one file"
+  ],
+  "files": 1,
+  "bytes": 10756,
+  "sha256": "1c54a708f00aed2cc3bdaac1a6f843c2f0d4fc2293f3aa264b94ebc8ca969adc",
+  "notes": "Supabase supachat enterprise example; broad schema."
+}

@@ -40,7 +40,7 @@ Guidance for AI coding agents working in this repository.
     .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 
 Expected: Ruff clean; Bandit 13 low findings (reviewed, `scripts/check_bandit.py`);
-selftest 103/103; MCP 63 checks over twelve tools; unittest 2283 passing.
+selftest 103/103; MCP 63 checks over twelve tools; unittest 2313 passing.
 
 ## Invariants to preserve
 

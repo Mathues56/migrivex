@@ -1,0 +1,64 @@
+{
+  "cases": [
+    {
+      "case": "supabase_slack_clone/tables",
+      "labels": [
+        {
+          "kind": "table",
+          "expected": "public.users",
+          "status": "confirmed",
+          "note": "read from CREATE TABLE public.users"
+        },
+        {
+          "kind": "table",
+          "expected": "public.channels",
+          "status": "confirmed"
+        },
+        {
+          "kind": "table",
+          "expected": "public.messages",
+          "status": "confirmed"
+        },
+        {
+          "kind": "table",
+          "expected": "public.user_roles",
+          "status": "confirmed"
+        },
+        {
+          "kind": "table",
+          "expected": "public.role_permissions",
+          "status": "confirmed"
+        },
+        {
+          "kind": "complete",
+          "expected": "table",
+          "status": "confirmed",
+          "note": "label list enumerates every object of this kind in the dataset"
+        }
+      ]
+    },
+    {
+      "case": "supabase_slack_clone/edges",
+      "labels": [
+        {
+          "kind": "edge",
+          "expected": "table:public.messages->table:public.channels",
+          "status": "confirmed",
+          "note": "FOREIGN KEY references public.channels"
+        },
+        {
+          "kind": "edge",
+          "expected": "table:public.messages->table:public.users",
+          "status": "confirmed",
+          "note": "references public.users"
+        },
+        {
+          "kind": "complete",
+          "expected": "table",
+          "status": "confirmed",
+          "note": "label list enumerates every object of this kind in the dataset"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "cases": [
+    {
+      "case": "supabase_partitions/tables",
+      "labels": [
+        {
+          "kind": "table",
+          "expected": "public.sales",
+          "status": "confirmed",
+          "note": "declared CREATE TABLE"
+        },
+        {
+          "kind": "table",
+          "expected": "public.customers",
+          "status": "confirmed"
+        },
+        {
+          "kind": "table",
+          "expected": "public.products",
+          "status": "confirmed"
+        },
+        {
+          "kind": "partition",
+          "expected": "public.sales_2000_01",
+          "status": "partial",
+          "note": "partition of sales; declaration present in SQL"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "name": "supabase_user_management",
+  "source_kind": "real",
+  "tier": "B",
+  "url": "https://github.com/supabase/supabase",
+  "license": "Apache-2.0",
+  "commit": "9a27a1542c690287bc31d00e608e6609fc1a120a",
+  "directories": [
+    "examples/user-management/nextjs-user-management/supabase/migrations"
+  ],
+  "ordering": "lexicographic",
+  "sql_characteristics": [
+    "row_level_security",
+    "policies",
+    "triggers",
+    "cascade"
+  ],
+  "limitations": [
+    "auth schema objects belong to Supabase's managed auth; not all are declared here"
+  ],
+  "files": 1,
+  "bytes": 2132,
+  "sha256": "5e212e541fe26e64fbd58f913ab9602ba8969ca3a8b778c3aff5db078e877b92",
+  "notes": "Supabase user-management example with RLS and policies."
+}

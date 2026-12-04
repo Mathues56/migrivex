@@ -1,0 +1,44 @@
+{
+  "cases": [
+    {
+      "case": "supabase_user_management/tables",
+      "labels": [
+        {
+          "kind": "table",
+          "expected": "public.profiles",
+          "status": "confirmed",
+          "note": "read from CREATE TABLE profiles"
+        },
+        {
+          "kind": "complete",
+          "expected": "table",
+          "status": "confirmed",
+          "note": "label list enumerates every object of this kind in the dataset"
+        }
+      ]
+    },
+    {
+      "case": "supabase_user_management/security",
+      "labels": [
+        {
+          "kind": "security_declaration",
+          "expected": "rls:public.profiles",
+          "status": "not-evaluable",
+          "note": "Engine 03 returned partial/examined=0 on this single-snapshot dataset (reasons: rls:source_missing, change:source_missing); the declarations exist in the SQL but the engine could not examine them on this input, so the case is not scored."
+        },
+        {
+          "kind": "security_declaration",
+          "expected": "policy:profiles",
+          "status": "not-evaluable",
+          "note": "Engine 03 returned partial/examined=0 on this single-snapshot dataset (reasons: rls:source_missing, change:source_missing); the declarations exist in the SQL but the engine could not examine them on this input, so the case is not scored."
+        },
+        {
+          "kind": "complete",
+          "expected": "table",
+          "status": "not-evaluable",
+          "note": "Engine 03 returned partial/examined=0 on this single-snapshot dataset (reasons: rls:source_missing, change:source_missing); the declarations exist in the SQL but the engine could not examine them on this input, so the case is not scored."
+        }
+      ]
+    }
+  ]
+}
