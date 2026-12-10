@@ -23,7 +23,7 @@ from sql_toolkit.native_parser.native_errors import (
     NativeNodeLimitError,
 )
 
-HAVE_LIBRARY = bool(os.environ.get("MIGRIVEX_PG_QUERY_LIBRARY"))
+HAVE_LIBRARY = os.path.isfile(os.environ.get("MIGRIVEX_PG_QUERY_LIBRARY") or "")
 
 
 class SchemaTests(unittest.TestCase):

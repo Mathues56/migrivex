@@ -12,9 +12,41 @@ set SHIM=%ROOT%\build\shim
 set OUT=%ROOT%\build\out
 set LOG=%ROOT%\build\build.log
 
-call "C:\Program Files (x86)\Microsoft Visual Studio\18\BuildTools\VC\Auxiliary\Build\vcvars64.bat" >nul 2>&1
+REM NP-02: discover the MSVC x64 toolchain instead of assuming a fixed VS
+REM version/path. vswhere.exe ships with the VS Installer at the standard
+REM location; we ask it for an installation that has the C++ x64 tools, then
+REM call that installation's vcvars64.bat. Any failure aborts the build.
+set "VSWHERE=%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe"
+if not exist "%VSWHERE%" (
+  echo ERROR: vswhere.exe not found at "%VSWHERE%". Install Visual Studio Build Tools.
+  exit /b 1
+)
+
+set "VSINSTALL="
+for /f "usebackq tokens=*" %%i in (`"%VSWHERE%" -latest -products * ^
+  -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 ^
+  -property installationPath`) do set "VSINSTALL=%%i"
+
+if not defined VSINSTALL (
+  echo ERROR: no Visual Studio installation with C++ x64 tools found via vswhere.
+  exit /b 1
+)
+
+set "VCVARS=%VSINSTALL%\VC\Auxiliary\Build\vcvars64.bat"
+if not exist "%VCVARS%" (
+  echo ERROR: vcvars64.bat not found at "%VCVARS%".
+  exit /b 1
+)
+
+call "%VCVARS%" >nul 2>&1
 if errorlevel 1 (
-  echo ERROR: vcvars64.bat not found. Install MSVC Build Tools.
+  echo ERROR: failed to initialize the MSVC environment via "%VCVARS%".
+  exit /b 1
+)
+
+where cl.exe >nul 2>&1
+if errorlevel 1 (
+  echo ERROR: cl.exe not available after calling "%VCVARS%".
   exit /b 1
 )
 

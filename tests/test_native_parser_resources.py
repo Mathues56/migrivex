@@ -45,7 +45,7 @@ class WindowsJobTests(unittest.TestCase):
 
         import os
 
-        if not os.environ.get("MIGRIVEX_PG_QUERY_LIBRARY"):
+        if not os.path.isfile(os.environ.get("MIGRIVEX_PG_QUERY_LIBRARY") or ""):
             self.skipTest("library not configured")
         from sql_toolkit.native_parser.worker_supervisor import (
             SupervisorConfig,
@@ -74,7 +74,7 @@ class WindowsJobTests(unittest.TestCase):
 
         import os
 
-        if not os.environ.get("MIGRIVEX_PG_QUERY_LIBRARY"):
+        if not os.path.isfile(os.environ.get("MIGRIVEX_PG_QUERY_LIBRARY") or ""):
             self.skipTest("library not configured")
         from sql_toolkit.native_parser.native_errors import NativeParserError
         from sql_toolkit.native_parser.worker_supervisor import (

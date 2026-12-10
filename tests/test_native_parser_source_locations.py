@@ -20,7 +20,7 @@ from sql_toolkit.native_parser.source_locations import (
     resolve,
 )
 
-HAVE_LIBRARY = bool(os.environ.get("MIGRIVEX_PG_QUERY_LIBRARY"))
+HAVE_LIBRARY = os.path.isfile(os.environ.get("MIGRIVEX_PG_QUERY_LIBRARY") or "")
 
 
 class MapTests(unittest.TestCase):

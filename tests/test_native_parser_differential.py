@@ -37,7 +37,7 @@ try:
 except Exception:  # pragma: no cover
     HAVE_PGLAST = False
 
-HAVE_LIBRARY = bool(os.environ.get("MIGRIVEX_PG_QUERY_LIBRARY"))
+HAVE_LIBRARY = os.path.isfile(os.environ.get("MIGRIVEX_PG_QUERY_LIBRARY") or "")
 
 
 def _native_parser():

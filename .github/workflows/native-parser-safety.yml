@@ -240,8 +240,21 @@ jobs:
         shell: cmd
         run: |
           call experiments\native_parser\build\build_msvc.bat
-        continue-on-error: true
-      - name: Native tests (skip cleanly if the DLL was not built)
+      - name: Verify the DLL was produced
+        shell: pwsh
+        run: |
+          $dll = "experiments/native_parser/build/out/pg_query.dll"
+          if (-not (Test-Path $dll -PathType Leaf)) {
+            Write-Error "MSVC build did not produce $dll"
+            exit 1
+          }
+          $len = (Get-Item $dll).Length
+          if ($len -le 0) {
+            Write-Error "$dll is empty"
+            exit 1
+          }
+          Write-Host "pg_query.dll present ($len bytes)"
+      - name: Native tests
         env:
           MIGRIVEX_PG_QUERY_LIBRARY: experiments/native_parser/build/out/pg_query.dll
           PYTHONPATH: src
