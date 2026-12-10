@@ -40,7 +40,12 @@ else
 fi
 PLATFORM="$(echo "$UNAME_S-$UNAME_M" | tr 'A-Z' 'a-z')"
 
+# Create the output dir, then pin it to an absolute path. The build runs inside a
+# throwaway copy after `cd "$WORK"`, so a relative OUTDIR would stop resolving for
+# LOG/TARGET past that point (tee/mv would fail). `pwd -P` also canonicalises
+# symlinks and keeps paths with spaces intact (all uses below are quoted).
 mkdir -p "$OUTDIR"
+OUTDIR="$(cd "$OUTDIR" && pwd -P)"
 LOG="$OUTDIR/build.$VARIANT.log"
 TARGET="$OUTDIR/libpg_query.$VARIANT.$PLATFORM.$SOEXT"
 
