@@ -17,12 +17,12 @@ import re
 import unicodedata
 from dataclasses import dataclass, field
 
+from ..parser_backend import ParseError, get_backend
 from .limits import TaskV3Error
 from .task_catalog import (
     SQL_STATEMENT_KEYWORDS,
     UNTRUSTED_INSTRUCTION_MARKERS,
 )
-from ..parser_backend import ParseError, get_backend
 
 #: A request larger than this is refused outright rather than truncated:
 #: classification of half a sentence is not a smaller answer, it is a wrong

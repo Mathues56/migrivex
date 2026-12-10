@@ -3,12 +3,11 @@
 from collections import Counter
 from dataclasses import dataclass
 
-
+from ..parser_backend import ParseError, ast, get_backend
 from ..source_location import SourceLocator
 from .limits import ResourceBudget
 from .model import Evidence
 from .state import SecurityStateRegistry, StateStatus
-from ..parser_backend import ast, ParseError, get_backend
 
 MAX_PARSER_INPUT_BYTES = 2 * 1024 * 1024
 

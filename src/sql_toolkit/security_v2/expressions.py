@@ -2,9 +2,8 @@
 
 from dataclasses import dataclass
 
-
-from .rls import ExpressionKind
 from ..parser_backend import ast
+from .rls import ExpressionKind
 
 
 @dataclass(frozen=True, slots=True)

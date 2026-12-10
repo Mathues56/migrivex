@@ -48,7 +48,7 @@ def _resolve() -> PglastBackend:
 def get_backend():
     """Return the process-wide parser backend, selecting it exactly once."""
 
-    global _selected
+    global _selected  # noqa: PLW0603 - deliberate once-only, thread-guarded latch
     if _selected is not None:
         return _selected
     with _lock:

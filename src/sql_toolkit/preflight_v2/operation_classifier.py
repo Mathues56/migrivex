@@ -8,6 +8,7 @@ explicit unknown; nothing is resolved against a schema it was not told.
 """
 
 
+from ..parser_backend import ast
 from .operation_catalog import definition_for, version_notes_for
 from .operation_model import (
     KnowledgeLevel,
@@ -16,7 +17,6 @@ from .operation_model import (
     OperationRecord,
     TransactionContext,
 )
-from ..parser_backend import ast
 
 #: Statements that are DDL but have no more specific kind in this core yet.
 _OTHER_DDL_TYPES = frozenset({

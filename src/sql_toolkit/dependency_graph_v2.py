@@ -22,9 +22,8 @@ import json
 from collections import deque
 from dataclasses import dataclass
 
-
+from .parser_backend import ParseError, ast, get_backend
 from .source_location import SourceLocator
-from .parser_backend import ast, ParseError, get_backend
 
 VERSION = "0.2.0"
 

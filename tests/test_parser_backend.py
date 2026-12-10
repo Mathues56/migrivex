@@ -1,4 +1,4 @@
-"""ParserBackend boundary tests (V3.2 phases A–C).
+"""ParserBackend boundary tests (V3.2 phases A-C).
 
 Proves the backend preserves pglast identity, parsing, scanning and error
 semantics exactly, and that selection is immutable and explicit.
@@ -17,12 +17,10 @@ for path in (str(ROOT / "src"), str(ROOT / "tests")):
     if path not in sys.path:
         sys.path.insert(0, path)
 
-import pglast
 from pglast import ast as pglast_ast
 from pglast import parser as pglast_parser
 
 from sql_toolkit.parser_backend import (
-    BackendNotAvailable,
     ParseError,
     ast,
     get_backend,
@@ -73,7 +71,7 @@ class ParsingTests(unittest.TestCase):
         reference = pglast_parser.parse_sql(sql)
         self.assertIsInstance(backend, tuple)
         self.assertEqual(len(backend), len(reference))
-        for b, r in zip(backend, reference):
+        for b, r in zip(backend, reference, strict=True):
             self.assertIs(type(b), type(r))
             self.assertEqual(b.stmt_location, r.stmt_location)
 
@@ -123,7 +121,7 @@ class SelectionTests(unittest.TestCase):
         )
         return subprocess.run(
             [sys.executable, "-c", code], env=env,
-            capture_output=True, text=True,
+            capture_output=True, text=True, check=False,
         )
 
     def test_unset_defaults_to_pglast(self):

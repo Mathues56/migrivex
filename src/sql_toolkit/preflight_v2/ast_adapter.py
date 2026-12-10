@@ -10,7 +10,7 @@ domain is marked unknown so the reconstruction is never reported whole.
 
 from dataclasses import dataclass
 
-
+from ..parser_backend import ParseError, ast, get_backend
 from ..source_location import SourceLocator
 from .model import (
     ColumnState,
@@ -21,7 +21,6 @@ from .model import (
     TypeReference,
 )
 from .transitions import StateLimitReached, _Registry
-from ..parser_backend import ast, ParseError, get_backend
 
 MAX_PARSER_INPUT_BYTES = 2 * 1024 * 1024
 

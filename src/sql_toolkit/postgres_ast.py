@@ -19,7 +19,6 @@ from collections import Counter
 from importlib.metadata import version
 
 from .parser_backend import ParseError, ast, get_backend
-
 from .project import MAX_FILE_SIZE, resolve_project
 from .source_location import SourceLocator
 

@@ -1,6 +1,7 @@
 """AST integration for historical authorization declarations."""
 
 
+from ..parser_backend import ast
 from .ast_adapter import SecurityAstAdapter
 from .authorization import (
     AuthorizationRegistry,
@@ -14,7 +15,6 @@ from .privileges import (
     PrivilegeRegistry,
 )
 from .state import StateStatus
-from ..parser_backend import ast
 
 ROLE_OPTIONS = {
     "canlogin": "can_login",

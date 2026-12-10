@@ -1,6 +1,7 @@
 """AST adapter for default privilege declarations."""
 
 
+from ..parser_backend import ast
 from .authorization_adapter import AuthorizationAstAdapter
 from .default_privileges import (
     DefaultPrivilegeDeclaration,
@@ -8,7 +9,6 @@ from .default_privileges import (
 )
 from .privileges import PrivilegeAction
 from .state import StateStatus
-from ..parser_backend import ast
 
 OBJECT_KINDS = {
     "OBJECT_TABLE": "table",

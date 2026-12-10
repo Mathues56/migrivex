@@ -11,7 +11,7 @@ Nothing here executes SQL or asserts an effect on a live database.
 
 from dataclasses import dataclass, replace
 
-
+from ..parser_backend import ParseError, get_backend
 from ..source_location import SourceLocator
 from .ast_adapter import MAX_PARSER_INPUT_BYTES
 from .limits import MigrationLimits, build_budget
@@ -26,7 +26,6 @@ from .operation_model import (
     OperationReport,
     TransactionContext,
 )
-from ..parser_backend import ParseError, get_backend
 
 
 def _bomless(source):

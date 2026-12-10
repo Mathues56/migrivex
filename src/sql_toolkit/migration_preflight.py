@@ -18,11 +18,10 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-
+from .parser_backend import ParseError, ast, get_backend
 from .postgres_ast import relation_name
 from .project import MAX_FILE_SIZE
 from .source_location import SourceLocator
-from .parser_backend import ast, ParseError, get_backend
 
 VERSION = "0.2.0"
 

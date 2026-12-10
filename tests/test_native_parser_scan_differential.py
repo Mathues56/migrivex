@@ -93,7 +93,7 @@ class ScanDifferentialTests(unittest.TestCase):
         lines = [f"scan diverged for case {name!r}",
                  f"  chars={len(sql)} bytes={len(sql.encode())}",
                  f"  pglast tokens={len(reference)} native tokens={len(native)}"]
-        for i, (r, n) in enumerate(zip(reference, native)):
+        for i, (r, n) in enumerate(zip(reference, native, strict=True)):
             if r != n:
                 lines.append(f"  first diff at token {i}: pglast={r} native={n}")
                 break

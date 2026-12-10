@@ -17,11 +17,10 @@ import json
 import sys
 from collections import Counter
 
-
+from .parser_backend import ParseError, ast, get_backend
 from .postgres_ast import qualified_name, relation_name
 from .project import MAX_FILE_SIZE, resolve_project
 from .source_location import SourceLocator
-from .parser_backend import ast, ParseError, get_backend
 
 VERSION = "0.2.0"
 

@@ -8,6 +8,7 @@ row data, physical index state or the live catalog.
 """
 
 
+from ..parser_backend import ParseError, ast, get_backend
 from ..source_location import SourceLocator
 from .ast_adapter import (
     MAX_PARSER_INPUT_BYTES,
@@ -38,7 +39,6 @@ from .model import ObjectIdentity
 from .operation_engine import _bomless
 from .schema_state import column as schema_column
 from .type_compatibility import parse_type
-from ..parser_backend import ast, ParseError, get_backend
 
 #: AST constraint contype -> our kind.
 _CONSTRAINT_KINDS = {

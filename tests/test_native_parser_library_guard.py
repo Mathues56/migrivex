@@ -78,6 +78,7 @@ class AvailabilityDetectionTests(unittest.TestCase):
             env=env,
             capture_output=True,
             text=True,
+            check=False,
         )
 
     def test_env_unset_skips(self):
