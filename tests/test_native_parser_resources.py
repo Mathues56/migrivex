@@ -203,18 +203,18 @@ class PosixLimitWiringTests(unittest.TestCase):
 
 
 def _under_sanitizer() -> bool:
-    """True when this interpreter runs under ASan/TSan (its runtime preloaded).
+    """True when this interpreter runs under a sanitizer runtime preloaded.
 
-    A small RLIMIT_AS is fundamentally incompatible with a sanitizer, which
+    A small RLIMIT_AS is fundamentally incompatible with any sanitizer, which
     reserves terabytes of shadow address space, so the RLIMIT_AS containment
     test is skipped there (it runs in the normal, non-sanitized job)."""
-
     import os
 
     preload = os.environ.get("LD_PRELOAD", "") + os.environ.get(
         "DYLD_INSERT_LIBRARIES", ""
     )
-    return "asan" in preload.lower() or "tsan" in preload.lower()
+    low = preload.lower()
+    return "asan" in low or "tsan" in low or "ubsan" in low
 
 
 @unittest.skipUnless(rc.SYSTEM == "Linux", "Linux RLIMIT_AS only")
