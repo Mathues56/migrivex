@@ -7,6 +7,7 @@ hard.
 
 from __future__ import annotations
 
+import os
 import sys
 import unittest
 from pathlib import Path
@@ -218,6 +219,10 @@ def _under_sanitizer() -> bool:
 
 @unittest.skipUnless(rc.SYSTEM == "Linux", "Linux RLIMIT_AS only")
 @unittest.skipIf(_under_sanitizer(), "RLIMIT_AS incompatible with sanitizer shadow")
+@unittest.skipUnless(
+    os.path.isfile(os.environ.get("MIGRIVEX_PG_QUERY_LIBRARY") or ""),
+    "native library not configured",
+)
 class RlimitAsContainmentTests(unittest.TestCase):
     """End-to-end: RLIMIT_AS in the worker contains a heavy parse.
 
