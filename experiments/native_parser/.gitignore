@@ -1,0 +1,23 @@
+# Build outputs and scratch working data are not committed. The parent
+# repository .gitignore excludes any ``build/`` directory, so re-include this
+# one explicitly, then exclude its generated contents.
+!build/
+!/experiments/native_parser/_scratch/
+experiments/native_parser/_scratch/
+build/out/
+build/*.log
+build/*.obj
+build/*.lib
+build/*.exp
+build/*.dll
+
+# Keep the reproducible build inputs (build_msvc.bat, pg_query.def, shim/,
+# distribution_research.md).
+!build/build_msvc.bat
+!build/pg_query.def
+!build/shim/
+!build/distribution_research.md
+!build/source_hash.txt
+
+# Instrumented binaries and stress-test executables
+build/instrumented/

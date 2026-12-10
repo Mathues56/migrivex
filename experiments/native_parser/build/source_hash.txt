@@ -1,0 +1,2 @@
+45a74abc7151158df0841c49a719f36c0e78a2ec74997ea3a857a29e58b5616d *_scratch/pglast-7.24.tar.gz
+f9352c20940619a380a5e9f23cebe34d8f797cfbd747fc236a7a3e5fc8ef9b41 *native/libpg_query/LICENSE

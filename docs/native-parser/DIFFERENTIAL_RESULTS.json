@@ -1,0 +1,262 @@
+{
+  "corpus": 511,
+  "valid": 487,
+  "invalid": 24,
+  "json_matched": 487,
+  "struct_matched": 487,
+  "expected": 426,
+  "unresolved": 0,
+  "unresolved_sample": [],
+  "expected_sample": [
+    {
+      "case": "ddl-002",
+      "category": "expected_difference",
+      "detail": "stmt.tableElts[2].typeName.typmods[0].location: presence differs (documented, unused)"
+    },
+    {
+      "case": "ddl-002",
+      "category": "expected_difference",
+      "detail": "stmt.tableElts[2].typeName.typmods[1].location: presence differs (documented, unused)"
+    },
+    {
+      "case": "ddl-003",
+      "category": "expected_difference",
+      "detail": "stmt.tableElts[0].constraints[1].raw_expr.location: presence differs (documented, unused)"
+    },
+    {
+      "case": "ddl-007",
+      "category": "expected_difference",
+      "detail": "stmt.partbound.lowerdatums[0].location: presence differs (documented, unused)"
+    },
+    {
+      "case": "ddl-007",
+      "category": "expected_difference",
+      "detail": "stmt.partbound.upperdatums[0].location: presence differs (documented, unused)"
+    },
+    {
+      "case": "ddl-008",
+      "category": "expected_difference",
+      "detail": "stmt.partbound.listdatums[0].location: presence differs (documented, unused)"
+    },
+    {
+      "case": "ddl-010",
+      "category": "expected_difference",
+      "detail": "stmt.query.targetList[0].val.location: presence differs (documented, unused)"
+    },
+    {
+      "case": "ddl-011",
+      "category": "expected_difference",
+      "detail": "stmt.into.options[0].arg_location: -1 != None"
+    },
+    {
+      "case": "ddl-016",
+      "category": "expected_difference",
+      "detail": "stmt.options[0].arg_location: -1 != None"
+    },
+    {
+      "case": "ddl-016",
+      "category": "expected_difference",
+      "detail": "stmt.options[1].arg_location: -1 != None"
+    },
+    {
+      "case": "ddl-016",
+      "category": "expected_difference",
+      "detail": "stmt.options[2].arg_location: -1 != None"
+    },
+    {
+      "case": "ddl-016",
+      "category": "expected_difference",
+      "detail": "stmt.options[3].arg_location: -1 != None"
+    },
+    {
+      "case": "ddl-016",
+      "category": "expected_difference",
+      "detail": "stmt.options[4].arg_location: -1 != None"
+    },
+    {
+      "case": "ddl-018",
+      "category": "expected_difference",
+      "detail": "stmt.options[0].arg_location: -1 != None"
+    },
+    {
+      "case": "ddl-022",
+      "category": "expected_difference",
+      "detail": "stmt.query.targetList[0].val.location: presence differs (documented, unused)"
+    },
+    {
+      "case": "ddl-024",
+      "category": "expected_difference",
+      "detail": "stmt.query.targetList[0].val.location: presence differs (documented, unused)"
+    },
+    {
+      "case": "ddl-030",
+      "category": "expected_difference",
+      "detail": "stmt.cmds[0].def_.raw_expr.rexpr.location: presence differs (documented, unused)"
+    },
+    {
+      "case": "ddl-034",
+      "category": "expected_difference",
+      "detail": "stmt.cmds[0].def_[0].arg_location: -1 != None"
+    },
+    {
+      "case": "ddl-035",
+      "category": "expected_difference",
+      "detail": "stmt.options[0].arg_location: -1 != None"
+    },
+    {
+      "case": "ddl-036",
+      "category": "expected_difference",
+      "detail": "stmt.options[0].arg_location: -1 != None"
+    },
+    {
+      "case": "ddl-037",
+      "category": "expected_difference",
+      "detail": "stmt.options[0].arg_location: -1 != None"
+    },
+    {
+      "case": "ddl-038",
+      "category": "expected_difference",
+      "detail": "stmt.options[0].arg_location: -1 != None"
+    },
+    {
+      "case": "constraints-000",
+      "category": "expected_difference",
+      "detail": "stmt.tableElts[2].constraints[0].raw_expr.rexpr.location: presence differs (documented, unused)"
+    },
+    {
+      "case": "constraints-012",
+      "category": "expected_difference",
+      "detail": "stmt.tableElts[0].constraints[0].raw_expr.location: presence differs (documented, unused)"
+    },
+    {
+      "case": "constraints-014",
+      "category": "expected_difference",
+      "detail": "stmt.tableElts[0].constraints[0].options[0].arg_location: -1 != None"
+    },
+    {
+      "case": "indexes-000",
+      "category": "expected_difference",
+      "detail": "stmt.oldNumber: presence differs (documented, unused)"
+    },
+    {
+      "case": "indexes-000",
+      "category": "expected_difference",
+      "detail": "stmt.oldCreateSubid: presence differs (documented, unused)"
+    },
+    {
+      "case": "indexes-000",
+      "category": "expected_difference",
+      "detail": "stmt.oldFirstRelfilelocatorSubid: presence differs (documented, unused)"
+    },
+    {
+      "case": "indexes-001",
+      "category": "expected_difference",
+      "detail": "stmt.oldNumber: presence differs (documented, unused)"
+    },
+    {
+      "case": "indexes-001",
+      "category": "expected_difference",
+      "detail": "stmt.oldCreateSubid: presence differs (documented, unused)"
+    },
+    {
+      "case": "indexes-001",
+      "category": "expected_difference",
+      "detail": "stmt.oldFirstRelfilelocatorSubid: presence differs (documented, unused)"
+    },
+    {
+      "case": "indexes-002",
+      "category": "expected_difference",
+      "detail": "stmt.oldNumber: presence differs (documented, unused)"
+    },
+    {
+      "case": "indexes-002",
+      "category": "expected_difference",
+      "detail": "stmt.oldCreateSubid: presence differs (documented, unused)"
+    },
+    {
+      "case": "indexes-002",
+      "category": "expected_difference",
+      "detail": "stmt.oldFirstRelfilelocatorSubid: presence differs (documented, unused)"
+    },
+    {
+      "case": "indexes-003",
+      "category": "expected_difference",
+      "detail": "stmt.oldNumber: presence differs (documented, unused)"
+    },
+    {
+      "case": "indexes-003",
+      "category": "expected_difference",
+      "detail": "stmt.oldCreateSubid: presence differs (documented, unused)"
+    },
+    {
+      "case": "indexes-003",
+      "category": "expected_difference",
+      "detail": "stmt.oldFirstRelfilelocatorSubid: presence differs (documented, unused)"
+    },
+    {
+      "case": "indexes-004",
+      "category": "expected_difference",
+      "detail": "stmt.oldNumber: presence differs (documented, unused)"
+    },
+    {
+      "case": "indexes-004",
+      "category": "expected_difference",
+      "detail": "stmt.oldCreateSubid: presence differs (documented, unused)"
+    },
+    {
+      "case": "indexes-004",
+      "category": "expected_difference",
+      "detail": "stmt.oldFirstRelfilelocatorSubid: presence differs (documented, unused)"
+    },
+    {
+      "case": "indexes-005",
+      "category": "expected_difference",
+      "detail": "stmt.whereClause.rexpr.location: presence differs (documented, unused)"
+    },
+    {
+      "case": "indexes-005",
+      "category": "expected_difference",
+      "detail": "stmt.oldNumber: presence differs (documented, unused)"
+    },
+    {
+      "case": "indexes-005",
+      "category": "expected_difference",
+      "detail": "stmt.oldCreateSubid: presence differs (documented, unused)"
+    },
+    {
+      "case": "indexes-005",
+      "category": "expected_difference",
+      "detail": "stmt.oldFirstRelfilelocatorSubid: presence differs (documented, unused)"
+    },
+    {
+      "case": "indexes-006",
+      "category": "expected_difference",
+      "detail": "stmt.oldNumber: presence differs (documented, unused)"
+    },
+    {
+      "case": "indexes-006",
+      "category": "expected_difference",
+      "detail": "stmt.oldCreateSubid: presence differs (documented, unused)"
+    },
+    {
+      "case": "indexes-006",
+      "category": "expected_difference",
+      "detail": "stmt.oldFirstRelfilelocatorSubid: presence differs (documented, unused)"
+    },
+    {
+      "case": "indexes-007",
+      "category": "expected_difference",
+      "detail": "stmt.oldNumber: presence differs (documented, unused)"
+    },
+    {
+      "case": "indexes-007",
+      "category": "expected_difference",
+      "detail": "stmt.oldCreateSubid: presence differs (documented, unused)"
+    },
+    {
+      "case": "indexes-007",
+      "category": "expected_difference",
+      "detail": "stmt.oldFirstRelfilelocatorSubid: presence differs (documented, unused)"
+    }
+  ]
+}

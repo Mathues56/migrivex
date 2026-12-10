@@ -58,6 +58,19 @@ REVIEWED = Counter({
     ("src/sql_toolkit/ci/git.py", "B603", 127, "LOW", "HIGH"): 1,
     ("src/sql_toolkit/ci/git.py", "B607", 183, "LOW", "HIGH"): 1,
     ("src/sql_toolkit/ci/git.py", "B603", 191, "LOW", "HIGH"): 1,
+    # B105: "NO_KEYWORD" is the libpg_query proto enum value meaning a scan
+    # token is not a keyword. It is compared against the token name, not a
+    # credential. Reviewed false positive (same class as the "pass" labels).
+    ("src/sql_toolkit/native_parser/scanner.py",
+     "B105", 165, "LOW", "MEDIUM"): 1,
+    # B404/B603: the worker supervisor launches the parser worker with an
+    # explicit argument list, shell=False, a restricted environment allow-list
+    # and bounded timeouts. The command is built from sys.executable and a fixed
+    # module name; no shell and no interpolation. Reviewed.
+    ("src/sql_toolkit/native_parser/worker_supervisor.py",
+     "B404", 22, "LOW", "HIGH"): 1,
+    ("src/sql_toolkit/native_parser/worker_supervisor.py",
+     "B603", 133, "LOW", "HIGH"): 1,
 })
 
 

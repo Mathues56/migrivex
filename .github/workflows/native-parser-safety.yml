@@ -1,0 +1,253 @@
+name: native-parser-safety
+
+# Phase 03.1 — cross-platform sanitizer & POSIX validation for the native parser.
+# Runs the *instrumented* libpg_query 17-6.2.5 build and the native test suite
+# under ASan/UBSan on Linux and macOS, plus a TSan concurrency harness. Windows
+# keeps the existing (uninstrumented) suite; ASan coverage on Windows is NOT
+# claimed (the runner's toolchain lacks a usable x64 ASan runtime for our Circle).
+#
+# Security posture (see docs/native-parser/PLATFORM_VALIDATION.md):
+#   - contents: read only.
+#   - no pull_request_target; runs on push + pull_request (forks included).
+#   - no secrets, no network downloads beyond pinned pip/apt toolchains.
+#   - the source tree is the in-repo, pinned libpg_query (no fetch at build time).
+#   - artifacts are per-OS/arch/python/sanitizer; instrumented binaries are NOT
+#     published as Migrivex distributions.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/sql_toolkit/native_parser/**"
+      - "tests/test_native_parser_*.py"
+      - "scripts/native-parser/**"
+      - "experiments/native_parser/**"
+      - ".github/workflows/native-parser-safety.yml"
+  pull_request:
+    paths:
+      - "src/sql_toolkit/native_parser/**"
+      - "tests/test_native_parser_*.py"
+      - "scripts/native-parser/**"
+      - "experiments/native_parser/**"
+      - ".github/workflows/native-parser-safety.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: native-parser-safety-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ---------------------------------------------------------------------------
+  # Linux: build ASan, UBSan and TSan variants; run the native suite under each.
+  # ---------------------------------------------------------------------------
+  linux-sanitizers:
+    name: linux-${{ matrix.python }}-${{ matrix.sanitizer }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.13"]
+        sanitizer: ["asan", "ubsan"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Host provenance
+        run: |
+          echo "os=$(uname -s) arch=$(uname -m)"; uname -a
+          clang --version | head -1 || true
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Install build + test deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq clang make binutils
+          python -m pip install --upgrade pip
+          python -m pip install pglast==7.24  # reference oracle for differential tests
+
+      - name: Build instrumented libpg_query (${{ matrix.sanitizer }})
+        env:
+          CC: clang
+          JOBS: 4
+        run: |
+          bash scripts/native-parser/build_instrumented.sh \
+            "${{ matrix.sanitizer }}" \
+            experiments/native_parser/build/instrumented
+
+      - name: Verify library identity + instrumentation
+        run: |
+          LIB="experiments/native_parser/build/instrumented/libpg_query.${{ matrix.sanitizer }}.linux-x86_64.so"
+          python scripts/native-parser/verify_library.py "$LIB" --expect "${{ matrix.sanitizer }}"
+
+      - name: Run native suite under ${{ matrix.sanitizer }}
+        env:
+          CC: clang
+        run: |
+          LIB="experiments/native_parser/build/instrumented/libpg_query.${{ matrix.sanitizer }}.linux-x86_64.so"
+          bash scripts/native-parser/run_sanitizer_tests.sh "$LIB" "${{ matrix.sanitizer }}"
+
+      - name: POSIX reliability + full unit suite (uninstrumented)
+        env:
+          MIGRIVEX_PG_QUERY_LIBRARY: experiments/native_parser/build/instrumented/libpg_query.plain.linux-x86_64.so
+          PYTHONPATH: src
+        run: |
+          bash scripts/native-parser/build_instrumented.sh plain experiments/native_parser/build/instrumented
+          python -m unittest discover -s tests -p "test_native_parser_*.py" -v
+          python -m unittest discover -s tests  # full regression suite
+
+      - name: Upload sanitizer logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-${{ matrix.python }}-${{ matrix.sanitizer }}-logs
+          path: |
+            experiments/native_parser/build/instrumented/*.log
+          retention-days: 14
+          if-no-files-found: warn
+
+  linux-tsan:
+    name: linux-${{ matrix.python }}-tsan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.13"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install build deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq clang make binutils
+      - name: Build TSan libpg_query
+        env:
+          CC: clang
+          JOBS: 4
+        run: |
+          bash scripts/native-parser/build_instrumented.sh tsan experiments/native_parser/build/instrumented
+      - name: Run TSan concurrency harness
+        env:
+          CC: clang
+        run: |
+          LIB="experiments/native_parser/build/instrumented/libpg_query.tsan.linux-x86_64.so"
+          bash scripts/native-parser/run_tsan_harness.sh "$LIB" 8 50
+      - name: Upload TSan logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-${{ matrix.python }}-tsan-logs
+          path: experiments/native_parser/build/instrumented/*.log
+          retention-days: 14
+          if-no-files-found: warn
+
+  # ---------------------------------------------------------------------------
+  # macOS: Apple clang provides ASan/UBSan; TSan harness optional.
+  # ---------------------------------------------------------------------------
+  macos-sanitizers:
+    name: macos-${{ matrix.python }}-${{ matrix.sanitizer }}
+    runs-on: macos-14
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.13"]
+        sanitizer: ["asan", "ubsan"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Host provenance
+        run: |
+          echo "os=$(uname -s) arch=$(uname -m)"; uname -a
+          clang --version | head -1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: Install test deps
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pglast==7.24
+
+      - name: Build instrumented libpg_query (${{ matrix.sanitizer }})
+        env:
+          CC: clang
+          JOBS: 4
+        run: |
+          bash scripts/native-parser/build_instrumented.sh \
+            "${{ matrix.sanitizer }}" \
+            experiments/native_parser/build/instrumented
+
+      - name: Verify library identity + instrumentation
+        run: |
+          LIB="experiments/native_parser/build/instrumented/libpg_query.${{ matrix.sanitizer }}.darwin-arm64.dylib"
+          python scripts/native-parser/verify_library.py "$LIB" --expect "${{ matrix.sanitizer }}"
+
+      - name: Run native suite under ${{ matrix.sanitizer }}
+        env:
+          CC: clang
+        run: |
+          LIB="experiments/native_parser/build/instrumented/libpg_query.${{ matrix.sanitizer }}.darwin-arm64.dylib"
+          bash scripts/native-parser/run_sanitizer_tests.sh "$LIB" "${{ matrix.sanitizer }}"
+
+      - name: Upload sanitizer logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: macos-${{ matrix.python }}-${{ matrix.sanitizer }}-logs
+          path: experiments/native_parser/build/instrumented/*.log
+          retention-days: 14
+          if-no-files-found: warn
+
+  # ---------------------------------------------------------------------------
+  # Windows: preserve the existing uninstrumented suite. No ASan claim.
+  # ---------------------------------------------------------------------------
+  windows-regression:
+    name: windows-${{ matrix.python }}-regression
+    runs-on: windows-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install package + test deps
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+      - name: Build the MSVC DLL (uninstrumented regression build)
+        shell: cmd
+        run: |
+          call experiments\native_parser\build\build_msvc.bat
+        continue-on-error: true
+      - name: Native tests (skip cleanly if the DLL was not built)
+        env:
+          MIGRIVEX_PG_QUERY_LIBRARY: experiments/native_parser/build/out/pg_query.dll
+          PYTHONPATH: src
+        run: |
+          python -m unittest discover -s tests -p "test_native_parser_*.py" -v
+      - name: Full regression suite
+        env:
+          PYTHONPATH: src
+        run: python -m unittest discover -s tests

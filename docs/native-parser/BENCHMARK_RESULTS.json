@@ -1,0 +1,136 @@
+{
+  "library": "17-6.2.5",
+  "pg_version_num": 170007,
+  "corpus_size": 8,
+  "stages": {
+    "native_parse": {
+      "name": "native_parse",
+      "iterations": 200,
+      "median_ms": 0.226,
+      "p95_ms": 0.737,
+      "min_ms": 0.216,
+      "max_ms": 4.07
+    },
+    "json_decode": {
+      "name": "json_decode",
+      "iterations": 200,
+      "median_ms": 0.46,
+      "p95_ms": 2.902,
+      "min_ms": 0.418,
+      "max_ms": 8.005
+    },
+    "typed_ast": {
+      "name": "typed_ast",
+      "iterations": 200,
+      "median_ms": 2.153,
+      "p95_ms": 3.506,
+      "min_ms": 1.778,
+      "max_ms": 5.097
+    },
+    "scan": {
+      "name": "scan",
+      "iterations": 200,
+      "median_ms": 2.205,
+      "p95_ms": 5.644,
+      "min_ms": 1.902,
+      "max_ms": 12.072
+    },
+    "fingerprint": {
+      "name": "fingerprint",
+      "iterations": 200,
+      "median_ms": 0.348,
+      "p95_ms": 1.316,
+      "min_ms": 0.331,
+      "max_ms": 5.806
+    }
+  },
+  "cold_warm": {
+    "cold_first_call_ms": 0.448,
+    "warm": {
+      "name": "warm",
+      "iterations": 500,
+      "median_ms": 0.316,
+      "p95_ms": 0.367,
+      "min_ms": 0.268,
+      "max_ms": 1.104
+    }
+  },
+  "python_memory": {
+    "traced_current_bytes": 3022616,
+    "traced_peak_bytes": 3025906,
+    "per_tree_estimate_bytes": 6045
+  },
+  "isolation": {
+    "in_process_warm": {
+      "name": "inproc_warm",
+      "iterations": 150,
+      "median_ms": 0.034,
+      "p95_ms": 0.053,
+      "min_ms": 0.033,
+      "max_ms": 0.195
+    },
+    "isolated_warm": {
+      "name": "isolated_warm",
+      "iterations": 150,
+      "median_ms": 2.332,
+      "p95_ms": 3.827,
+      "min_ms": 1.866,
+      "max_ms": 11.624
+    },
+    "isolated_cold_start_ms": 528.857,
+    "overhead_ratio": 68.59
+  },
+  "scanner": {
+    "raw_native_scan": {
+      "name": "raw_scan",
+      "iterations": 300,
+      "median_ms": 0.034,
+      "p95_ms": 0.041,
+      "min_ms": 0.033,
+      "max_ms": 0.126
+    },
+    "decode_cached": {
+      "name": "decode_cached",
+      "iterations": 300,
+      "median_ms": 0.538,
+      "p95_ms": 0.646,
+      "min_ms": 0.451,
+      "max_ms": 5.159
+    },
+    "decode_uncached_phase02_emulation": {
+      "name": "decode_uncached_phase02_emulation",
+      "iterations": 300,
+      "median_ms": 4.212,
+      "p95_ms": 7.129,
+      "min_ms": 3.576,
+      "max_ms": 11.819
+    },
+    "speedup_ratio": 7.83,
+    "enum_lookup_old_us": 56.6,
+    "enum_lookup_new_us": 0.6,
+    "enum_lookup_speedup": 94.0
+  },
+  "environment": {
+    "python": "3.13.3",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "machine": "AMD64"
+  },
+  "reference": {
+    "pglast_parse_object": {
+      "name": "pglast_parse_object",
+      "iterations": 200,
+      "median_ms": 1.25,
+      "p95_ms": 1.47,
+      "min_ms": 1.097,
+      "max_ms": 2.613
+    },
+    "pglast_parse_json": {
+      "name": "pglast_parse_json",
+      "iterations": 200,
+      "median_ms": 0.196,
+      "p95_ms": 0.221,
+      "min_ms": 0.193,
+      "max_ms": 0.389
+    }
+  }
+}

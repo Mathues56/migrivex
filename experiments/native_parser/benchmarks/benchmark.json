@@ -1,0 +1,33 @@
+{
+  "corpus_size": 8,
+  "note": "native_raw = ctypes call+free only (no json.loads), the direct analogue of pglast_json. native_ctypes = reference binding (call+free+json.loads). pglast_cython = parse to AST objects.",
+  "native_raw": {
+    "name": "native_raw",
+    "iterations": 200,
+    "median_ms": 0.198,
+    "p95_ms": 0.33,
+    "min_ms": 0.19
+  },
+  "native_ctypes": {
+    "name": "native_ctypes",
+    "iterations": 200,
+    "median_ms": 0.47,
+    "p95_ms": 1.811,
+    "min_ms": 0.423
+  },
+  "pglast_cython": {
+    "name": "pglast_cython",
+    "iterations": 200,
+    "median_ms": 1.144,
+    "p95_ms": 2.264,
+    "min_ms": 1.074
+  },
+  "pglast_json": {
+    "name": "pglast_json",
+    "iterations": 200,
+    "median_ms": 0.182,
+    "p95_ms": 0.212,
+    "min_ms": 0.179
+  },
+  "ratio_native_raw_over_pglast_json": 1.09
+}

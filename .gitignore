@@ -62,3 +62,6 @@ Thumbs.db
 dist-release/
 
 dist-ci-validation/
+
+# Allow vendored dependencies required by the experimental Native Parser
+!experiments/native_parser/native/libpg_query/vendor/
