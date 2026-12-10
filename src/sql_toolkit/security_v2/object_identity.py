@@ -2,7 +2,7 @@
 
 import json
 
-from pglast import ast
+from ..parser_backend import ast
 
 
 def identifier_parts(nodes):

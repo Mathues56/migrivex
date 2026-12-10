@@ -1,6 +1,5 @@
 """PostgreSQL AST integration for historical RLS policies."""
 
-from pglast import ast
 
 from .authorization import Principal, PrincipalKind
 from .default_adapter import DefaultPrivilegeAstAdapter
@@ -11,6 +10,7 @@ from .rls import (
     PolicyRegistry,
 )
 from .state import StateStatus
+from ..parser_backend import ast
 
 
 class PolicyAstAdapter(DefaultPrivilegeAstAdapter):

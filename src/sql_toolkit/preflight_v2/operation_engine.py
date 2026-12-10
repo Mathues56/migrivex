@@ -11,8 +11,6 @@ Nothing here executes SQL or asserts an effect on a live database.
 
 from dataclasses import dataclass, replace
 
-from pglast import parse_sql
-from pglast.parser import ParseError
 
 from ..source_location import SourceLocator
 from .ast_adapter import MAX_PARSER_INPUT_BYTES
@@ -28,6 +26,7 @@ from .operation_model import (
     OperationReport,
     TransactionContext,
 )
+from ..parser_backend import ParseError, get_backend
 
 
 def _bomless(source):
@@ -94,7 +93,7 @@ class OperationEngine:
                 break
 
             try:
-                statements = parse_sql(text)
+                statements = get_backend().parse(text)
             except ParseError:
                 parse_failed = True
                 reasons.add("parse_error")

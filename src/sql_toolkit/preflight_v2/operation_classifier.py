@@ -7,7 +7,6 @@ expressions. Unqualified or unstated targets are preserved as given, with an
 explicit unknown; nothing is resolved against a schema it was not told.
 """
 
-from pglast import ast
 
 from .operation_catalog import definition_for, version_notes_for
 from .operation_model import (
@@ -17,6 +16,7 @@ from .operation_model import (
     OperationRecord,
     TransactionContext,
 )
+from ..parser_backend import ast
 
 #: Statements that are DDL but have no more specific kind in this core yet.
 _OTHER_DDL_TYPES = frozenset({
@@ -796,8 +796,6 @@ def _variable_flags(stmt):
 
 
 def _literal_text(node):
-    from pglast import ast
-
     if isinstance(node, ast.A_Const):
         value = getattr(node, "val", None)
 

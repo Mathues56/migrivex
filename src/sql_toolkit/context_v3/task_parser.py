@@ -22,6 +22,7 @@ from .task_catalog import (
     SQL_STATEMENT_KEYWORDS,
     UNTRUSTED_INSTRUCTION_MARKERS,
 )
+from ..parser_backend import ParseError, get_backend
 
 #: A request larger than this is refused outright rather than truncated:
 #: classification of half a sentence is not a smaller answer, it is a wrong
@@ -289,13 +290,12 @@ def _detect_sql(text):
         return None
 
     try:
-        from pglast import parse_sql
-        from pglast.parser import ParseError
+        get_backend()
     except ImportError:  # pragma: no cover - the package is a dependency
         return None
 
     try:
-        statements = parse_sql(text)
+        statements = get_backend().parse(text)
     except (ParseError, ValueError, TypeError):
         return None
 

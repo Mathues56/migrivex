@@ -3,15 +3,19 @@
 from collections import Counter
 from dataclasses import dataclass
 
-from pglast import ast, parse_sql
-from pglast.parser import ParseError
 
 from ..source_location import SourceLocator
 from .limits import ResourceBudget
 from .model import Evidence
 from .state import SecurityStateRegistry, StateStatus
+from ..parser_backend import ast, ParseError, get_backend
 
 MAX_PARSER_INPUT_BYTES = 2 * 1024 * 1024
+
+#: Module-level parse seam, routed through the active backend. Kept as a
+#: module attribute so callers/tests can substitute it without reaching into
+#: the backend selection.
+parse_sql = get_backend().parse
 
 RLS_ACTIONS = {
     "AT_EnableRowSecurity": ("rls", True),

@@ -17,12 +17,11 @@ import json
 import sys
 from collections import Counter
 
-from pglast import ast, parse_sql
-from pglast.parser import ParseError
 
 from .postgres_ast import qualified_name, relation_name
 from .project import MAX_FILE_SIZE, resolve_project
 from .source_location import SourceLocator
+from .parser_backend import ast, ParseError, get_backend
 
 VERSION = "0.2.0"
 def extract_relationships(source, filename):
@@ -30,7 +29,7 @@ def extract_relationships(source, filename):
     edges = []
     locator = SourceLocator(source)
 
-    for raw in parse_sql(source):
+    for raw in get_backend().parse(source):
 
         stmt = raw.stmt
 

@@ -1,6 +1,5 @@
 """Object security integration with the PostgreSQL AST."""
 
-from pglast import ast
 
 from .object_identity import (
     function_signature,
@@ -14,6 +13,7 @@ from .object_security import (
 )
 from .policy_adapter import PolicyAstAdapter
 from .state import StateStatus
+from ..parser_backend import ast
 
 OBJECT_TYPES = {
     "OBJECT_FUNCTION": "function",

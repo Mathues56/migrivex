@@ -22,12 +22,12 @@ from importlib.metadata import version
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from pglast.parser import ParseError
 
 from .dependency_graph import extract_relationships
 from .paths import cache_directory
 from .postgres_ast import extract
 from .project import MAX_FILE_SIZE, resolve_project
+from .parser_backend import ParseError
 
 VERSION = "0.2.0"
 

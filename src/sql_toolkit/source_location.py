@@ -20,7 +20,7 @@ use the parser for structure and the lexer for trivia. This module only
 resolves *where* a statement begins.
 """
 
-from pglast.parser import ParseError, scan
+from .parser_backend import ParseError, get_backend
 
 COMMENT_TOKENS = frozenset({"SQL_COMMENT", "C_COMMENT"})
 
@@ -55,8 +55,12 @@ class SourceLocator:
         self._tokens = None
         self._cursor = 0
 
+        backend = get_backend()
         try:
-            tokens = list(scan(source))
+            if backend.capabilities.scan:
+                tokens = list(backend.scan(source))
+            else:
+                tokens = []
         except (ParseError, ValueError):
             tokens = []
 
@@ -123,11 +127,9 @@ class SourceLocator:
 def locate_statements(source):
     """Return one location dict per parsed statement, in source order."""
 
-    from pglast import parse_sql
-
     locator = SourceLocator(source)
 
     return [
         locator.for_statement(raw)
-        for raw in parse_sql(source)
+        for raw in get_backend().parse(source)
     ]

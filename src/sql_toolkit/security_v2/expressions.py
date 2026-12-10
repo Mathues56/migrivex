@@ -2,9 +2,9 @@
 
 from dataclasses import dataclass
 
-from pglast import ast
 
 from .rls import ExpressionKind
+from ..parser_backend import ast
 
 
 @dataclass(frozen=True, slots=True)

@@ -7,8 +7,6 @@ Core 04 type comparison for foreign-key column counts/types and never reads
 row data, physical index state or the live catalog.
 """
 
-from pglast import ast, parse_sql
-from pglast.parser import ParseError
 
 from ..source_location import SourceLocator
 from .ast_adapter import (
@@ -40,6 +38,7 @@ from .model import ObjectIdentity
 from .operation_engine import _bomless
 from .schema_state import column as schema_column
 from .type_compatibility import parse_type
+from ..parser_backend import ast, ParseError, get_backend
 
 #: AST constraint contype -> our kind.
 _CONSTRAINT_KINDS = {
@@ -216,7 +215,7 @@ class IntegrityEngine:
                 return
 
             try:
-                statements = parse_sql(text)
+                statements = get_backend().parse(text)
             except ParseError:
                 reasons.add("parse_error")
                 return

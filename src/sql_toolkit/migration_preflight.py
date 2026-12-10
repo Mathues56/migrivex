@@ -18,12 +18,11 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from pglast import ast, parse_sql
-from pglast.parser import ParseError
 
 from .postgres_ast import relation_name
 from .project import MAX_FILE_SIZE
 from .source_location import SourceLocator
+from .parser_backend import ast, ParseError, get_backend
 
 VERSION = "0.2.0"
 
@@ -34,7 +33,7 @@ def inspect_sql(source):
 
     try:
 
-        statements = parse_sql(source)
+        statements = get_backend().parse(source)
 
     except ParseError:
 

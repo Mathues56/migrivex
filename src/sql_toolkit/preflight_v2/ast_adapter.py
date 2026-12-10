@@ -10,8 +10,6 @@ domain is marked unknown so the reconstruction is never reported whole.
 
 from dataclasses import dataclass
 
-from pglast import ast, parse_sql
-from pglast.parser import ParseError
 
 from ..source_location import SourceLocator
 from .model import (
@@ -23,6 +21,7 @@ from .model import (
     TypeReference,
 )
 from .transitions import StateLimitReached, _Registry
+from ..parser_backend import ast, ParseError, get_backend
 
 MAX_PARSER_INPUT_BYTES = 2 * 1024 * 1024
 
@@ -284,7 +283,7 @@ class MigrationAstAdapter:
             return self._report(0, 0, 0, 0, False, reasons)
 
         try:
-            statements = parse_sql(source)
+            statements = get_backend().parse(source)
             locator = SourceLocator(source)
         except ParseError:
             self._stream_blocked = True

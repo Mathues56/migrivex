@@ -22,10 +22,9 @@ import json
 from collections import deque
 from dataclasses import dataclass
 
-from pglast import ast, parse_sql
-from pglast.parser import ParseError
 
 from .source_location import SourceLocator
+from .parser_backend import ast, ParseError, get_backend
 
 VERSION = "0.2.0"
 
@@ -2777,7 +2776,7 @@ def extract_structured(source, filename, collector=None, search_path=None):
 
     locator = SourceLocator(source)
 
-    for raw in parse_sql(source):
+    for raw in get_backend().parse(source):
 
         stmt = raw.stmt
 

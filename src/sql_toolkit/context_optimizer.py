@@ -17,10 +17,10 @@ import json
 import re
 import sys
 
-from pglast.parser import ParseError
 
 from .incremental_cache import cached_extract, engine_signature, project_key
 from .project import MAX_FILE_SIZE, resolve_project
+from .parser_backend import ParseError
 
 VERSION = "0.2.0"
 

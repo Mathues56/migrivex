@@ -18,8 +18,7 @@ import sys
 from collections import Counter
 from importlib.metadata import version
 
-from pglast import ast, parse_sql
-from pglast.parser import ParseError
+from .parser_backend import ParseError, ast, get_backend
 
 from .project import MAX_FILE_SIZE, resolve_project
 from .source_location import SourceLocator
@@ -198,7 +197,7 @@ def table_constraints(table_elts):
 
 def extract(source, filename):
     objects = []
-    statements = parse_sql(source)
+    statements = get_backend().parse(source)
     locator = SourceLocator(source)
 
     for raw in statements:
@@ -563,7 +562,7 @@ def selftest():
     }
 
     try:
-        parse_sql("CREATE TABLE ;")
+        get_backend().parse("CREATE TABLE ;")
         tests["invalid_syntax"] = False
     except ParseError:
         tests["invalid_syntax"] = True
