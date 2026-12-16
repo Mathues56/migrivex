@@ -13,8 +13,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 REVIEWED = Counter({
-    ("src/sql_toolkit/cli.py", "B404", 17, "LOW", "HIGH"): 1,
-    ("src/sql_toolkit/cli.py", "B603", 120, "LOW", "HIGH"): 1,
+    ("src/sql_toolkit/cli.py", "B404", 18, "LOW", "HIGH"): 1,
+    ("src/sql_toolkit/cli.py", "B603", 147, "LOW", "HIGH"): 1,
     ("src/sql_toolkit/docker_doctor.py", "B404", 4, "LOW", "HIGH"): 1,
     ("src/sql_toolkit/docker_doctor.py", "B603", 63, "LOW", "HIGH"): 1,
     # B105: the literal "pass" in PredicateResult.PASS is an expression
