@@ -13,6 +13,7 @@
     raise SystemExit(0)
 
 import argparse
+import contextlib
 import json
 import subprocess
 import sys
@@ -66,6 +67,32 @@ COMMANDS = {
     "memory": (
         "error_memory.py", []
     )
+}
+
+#: One-line descriptions shown by ``migrivex --help``.
+DESCRIPTIONS = {
+    "doctor": "check the installation and environment",
+    "doctor-docker": "check Docker-based setups",
+    "project": "detect the project type and migration folders",
+    "ast": "parse migrations (statements, objects, locations)",
+    "graph": "dependency graph between database objects",
+    "index": "build the incremental analysis cache",
+    "inspect": "compact context for a file or object",
+    "diagnose": "explain a PostgreSQL error (legacy; see diagnose-v2)",
+    "security": "security review of the declared schema",
+    "preflight": "migration risk check (legacy; see preflight-v2)",
+    "preflight-v2": "migration risk check; try --format text",
+    "context-v3": "token-budgeted context for AI agents",
+    "diagnose-v2": "explain a PostgreSQL error with evidence",
+    "memory": "local memory of diagnosed errors",
+    "info": "show version, project and configuration summary",
+    "init": "create a migrivex.json for this project",
+    "config": "show or validate migrivex.json",
+    "cache": "inspect or clear the local cache",
+    "mcp-setup": "configure an MCP client for Migrivex",
+    "ci": "CI mode: policies, annotations, SARIF",
+    "mcp": "run the MCP server or manage its setup",
+    "selftest": "run the built-in engine selftests",
 }
 
 #: Developer Experience commands, dispatched in-process (no subprocess).
@@ -280,7 +307,58 @@ def _run_mcp(arguments):
     return mcp_main()
 
 
+def _command_names():
+    """Every command once, in a stable order (``doctor`` is shared)."""
+
+    names = []
+
+    for name in (
+        *COMMANDS, *DEVELOPER_COMMANDS, *CI_COMMANDS, "mcp", "selftest",
+    ):
+        if name not in names:
+            names.append(name)
+
+    return names
+
+
+def _help_epilog():
+    names = _command_names()
+    width = max(len(name) for name in names)
+    rows = [
+        f"  {name.ljust(width)}  {DESCRIPTIONS.get(name, '')}".rstrip()
+        for name in names
+    ]
+
+    return (
+        "commands:\n" + "\n".join(rows)
+        + "\n\nUse a command followed by --help to see its options."
+    )
+
+
+def _suggest(command):
+    import difflib
+
+    close = difflib.get_close_matches(command, _command_names(), n=1)
+
+    return close[0] if close else None
+
+
 def main():
+    try:
+        return _main()
+    except BrokenPipeError:
+        # ``migrivex ... | head`` closes the pipe early; that is not an error.
+        import os
+
+        with contextlib.suppress(BrokenPipeError):
+            sys.stdout.flush()
+
+        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
+
+        return 0
+
+
+def _main():
 
     parser = argparse.ArgumentParser(
         prog="migrivex",
@@ -288,10 +366,8 @@ def main():
             "Local PostgreSQL intelligence "
             "for developers and AI coding agents."
         ),
-        epilog=(
-            "Use a command followed by --help "
-            "to see its available options."
-        )
+        epilog=_help_epilog(),
+        formatter_class=argparse.RawDescriptionHelpFormatter,
     )
 
     parser.add_argument(
@@ -302,17 +378,26 @@ def main():
 
     parser.add_argument(
         "command",
-        choices=[
-            *COMMANDS, *DEVELOPER_COMMANDS, *CI_COMMANDS, "mcp", "selftest",
-        ]
+        metavar="command",
+        help="one of the commands listed below",
     )
 
     parser.add_argument(
         "arguments",
-        nargs=argparse.REMAINDER
+        nargs=argparse.REMAINDER,
+        help="options passed to the command",
     )
 
     args = parser.parse_args()
+
+    if args.command not in _command_names():
+        hint = _suggest(args.command)
+        message = f"unknown command '{args.command}'"
+
+        if hint:
+            message += f". Did you mean '{hint}'?"
+
+        parser.error(message + " (see 'migrivex --help')")
 
     if args.command in DEVELOPER_COMMANDS:
 

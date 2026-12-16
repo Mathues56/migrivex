@@ -13,7 +13,7 @@ python -m evaluation.run --checkout /path/to/pinned/checkout
 
 The environment recorded in these reports:
 
-- Migrivex 0.2.0, pglast v7.24, Python 3.13.3, Windows 10 (AMD64).
+- Migrivex release 0.2.0, pglast v7.24, Python 3.13.3, Windows 10 (AMD64).
 
 Datasets: five real Supabase examples (Apache-2.0) at commit
 `9a27a1542c690287bc31d00e608e6609fc1a120a`, plus six synthetic Tier D

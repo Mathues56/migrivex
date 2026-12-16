@@ -127,11 +127,15 @@ def _check_versions(markdown_paths):
         relative = path.relative_to(ROOT).as_posix()
         if relative in planned:
             continue
+        # A published release note describes its own version by design.
+        own = re.fullmatch(r"docs/releases/v(\d+\.\d+\.\d+)\.md", relative)
         text = _read(path)
         if not isinstance(text, str):
             continue
         for found in pattern.finditer(text):
             stated = found.group(1).lstrip("v")
+            if own and stated == own.group(1):
+                continue
             if stated != version:
                 problems.append(
                     f"{path}: states migrivex {stated}, package is {version}"

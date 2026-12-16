@@ -2,7 +2,7 @@
 
 ## Status
 
-Implemented for the Migrivex 0.2.0 development cycle.
+Implemented for the Migrivex release 0.2.0 development cycle.
 
 ## Purpose
 

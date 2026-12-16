@@ -37,7 +37,7 @@ Both installs create the console scripts `migrivex` and `migrivex-mcp`.
 ## Verify the installation
 
 ```powershell
-migrivex --version            # prints migrivex 0.2.0
+migrivex --version            # prints migrivex 0.3.0
 migrivex doctor               # local health report
 migrivex info                 # engines, commands, MCP tools count
 ```

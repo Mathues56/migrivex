@@ -65,7 +65,7 @@ allocation), not process RSS.
 > **P95 over three samples is indicative only.** Do not read it as a
 > statistically robust tail estimate. Sample counts are recorded.
 
-Environment of this run: Migrivex 0.2.0, pglast 7.24, Python 3.13.3,
+Environment of this run: Migrivex release 0.2.0, pglast 7.24, Python 3.13.3,
 Windows 10 (AMD64).
 
 ## GitHub Action (local only)

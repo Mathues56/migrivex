@@ -26,7 +26,7 @@ Local PostgreSQL intelligence for developers and AI coding agents.
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/v2/metrics-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/brand/v2/metrics-light.svg">
-  <img alt="Migrivex v0.2.0 verified metrics: 2,226 checks, 6 engines, 12 MCP tools, 2,060 unit tests, 261 SQLSTATE conditions, 0 Medium/High Bandit findings" src="assets/brand/v2/metrics-light.svg" width="100%">
+  <img alt="Verified metrics (v0.2.0 snapshot): 2,226 checks, 6 engines, 12 MCP tools, 2,060 unit tests, 261 SQLSTATE conditions, 0 Medium/High Bandit findings" src="assets/brand/v2/metrics-light.svg" width="100%">
 </picture>
 </div>
 
@@ -224,6 +224,8 @@ The official command is `migrivex`. It keeps the original subcommand syntax:
     migrivex security  orders --project examples/demo-shop
     migrivex preflight --project examples/demo-shop --file supabase/migrations/0001_initial.sql
     migrivex preflight-v2 --project . --candidate migrations/0003_change.sql
+    # human-readable report, grouped per statement, with safer patterns:
+    migrivex preflight-v2 --project . --format text --postgres-version 150000
     migrivex context-v3 --project . --query orders
     migrivex diagnose-v2 --sqlstate 42P01 --target public.orders
     migrivex memory    init --project examples/demo-shop
@@ -338,7 +340,7 @@ never masquerades as complete.
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/brand/v2/metrics-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/brand/v2/metrics-light.svg">
-  <img alt="Migrivex v0.2.0 verified metrics: 2,226 checks, 6 engines, 12 MCP tools, 2,060 unit tests, 261 SQLSTATE conditions, 0 Medium/High Bandit findings" src="assets/brand/v2/metrics-light.svg" width="100%">
+  <img alt="Verified metrics (v0.2.0 snapshot): 2,226 checks, 6 engines, 12 MCP tools, 2,060 unit tests, 261 SQLSTATE conditions, 0 Medium/High Bandit findings" src="assets/brand/v2/metrics-light.svg" width="100%">
 </picture>
 
 `scripts/benchmark_migrivex_v2.py` measures each engine and the integrated
@@ -398,7 +400,7 @@ See [SECURITY.md](SECURITY.md) for the threat model and residual risks.
 
 ## Project Status
 
-Migrivex 0.2.0 is an initial development release. It contains six integrated
+Migrivex 0.3.0 is an initial development release. It contains six integrated
 static engines: PostgreSQL AST V2, Dependency Graph V2, Security Intelligence
 V2, Migration Preflight V2, Context Optimizer V3 and Error Intelligence V2.
 

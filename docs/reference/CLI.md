@@ -8,7 +8,7 @@ form. All commands are static: none executes SQL or contacts a database.
 migrivex [--version] <command> [arguments...]
 ```
 
-`--version` prints `migrivex 0.2.0`.
+`--version` prints `migrivex 0.3.0`.
 
 Commands are dispatched in one of two ways: **in-process** (developer and CI
 commands) or as a **subprocess module** (engine commands). Subprocess commands
@@ -125,13 +125,21 @@ privileges. Declarations only; it never verifies effective permissions.
 
 ```
 migrivex preflight-v2 --project DIR [--candidate FILE]
-                      [--postgres-version N] [--max-findings N]
-                      [--max-response-bytes N] [--max-cores N] [--max-work N]
+                      [--postgres-version N] [--format {json,text}]
+                      [--max-findings N] [--max-response-bytes N]
+                      [--max-cores N] [--max-work N]
 ```
 
 Consolidated Migration Preflight V2 over the project's history and one
-candidate migration (the last by default). Emits the versioned risk and
-diagnostic JSON contract.
+candidate migration (the last by default). By default it emits the versioned
+risk and diagnostic JSON contract.
+
+- `--format text` prints a readable report instead: a verdict, risks grouped
+  per statement with the SQL, "safer pattern" hints (for example
+  `CREATE INDEX CONCURRENTLY`), and a separate list of analysis notes that
+  are not risks in your SQL. Exit codes are identical in both formats.
+- `--postgres-version 150000` (for example) lets version-dependent rules be
+  answered precisely and removes several "assumed worst case" findings.
 
 ### `migrivex context-v3`
 

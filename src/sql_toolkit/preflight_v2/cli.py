@@ -70,7 +70,14 @@ def _blocked(reason, detail=None):
     return payload
 
 
-def _emit(payload):
+def _emit(payload, output_format="json"):
+    if output_format == "text":
+        from .text_report import render
+
+        print(render(payload))
+
+        return 0 if payload.get("status") not in ("blocked",) else 3
+
     print(json.dumps(
         payload,
         ensure_ascii=True,
@@ -252,6 +259,16 @@ def build_parser():
         help="Declared server version, for example 150000",
     )
 
+    parser.add_argument(
+        "--format",
+        choices=("json", "text"),
+        default="json",
+        help=(
+            "Output format: 'json' (default, the versioned machine "
+            "contract) or 'text' (readable, grouped by statement)"
+        ),
+    )
+
     parser.add_argument("--max-findings", type=int, default=20000)
     parser.add_argument("--max-response-bytes", type=int, default=MAX_RESPONSE_BYTES)
     parser.add_argument("--max-cores", type=int, default=8)
@@ -290,6 +307,18 @@ def _limits(args, parser):
 
 
 def main(argv=None):
+    try:
+        return _main(argv)
+    except BrokenPipeError:
+        # Output piped to ``head`` or similar and closed early: not an error.
+        import os
+
+        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
+
+        return 0
+
+
+def _main(argv=None):
     parser = build_parser()
     args = parser.parse_args(argv)
 
@@ -298,7 +327,7 @@ def main(argv=None):
     try:
         _root, directory = _discover_directory(args.project)
     except (OSError, ValueError) as error:
-        return _emit(_blocked("project_unavailable", str(error)))
+        return _emit(_blocked("project_unavailable", str(error)), args.format)
 
     try:
         loaded = _load_history(directory, limits)
@@ -306,13 +335,13 @@ def main(argv=None):
             directory, loaded, args.candidate,
         )
     except (OSError, ValueError) as error:
-        return _emit(_blocked("input_unavailable", str(error)))
+        return _emit(_blocked("input_unavailable", str(error)), args.format)
 
     if candidate is None:
         return _emit(_blocked(
             "insufficient_history",
             "A candidate migration is required",
-        ))
+        ), args.format)
 
     context = {"postgres_version": args.postgres_version}
 
@@ -321,7 +350,7 @@ def main(argv=None):
             history, candidate, context=context,
         )
     except (RiskV2Error, OSError, ValueError) as error:
-        return _emit(_blocked("analysis_failed", str(error)))
+        return _emit(_blocked("analysis_failed", str(error)), args.format)
 
     try:
         raw = serialize_result(result, limits)
@@ -346,9 +375,14 @@ def main(argv=None):
 
         return 1
 
-    print(raw)
-
     serialized = json.loads(raw)
+
+    if args.format == "text":
+        from .text_report import render
+
+        print(render(serialized, candidate[1], candidate[0]))
+    else:
+        print(raw)
 
     if serialized["resource_usage"].get("findings_omitted", 0):
         # The response is honest about the omission; the exit code says the

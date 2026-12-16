@@ -8,6 +8,35 @@ is the initial development release, the public API may still change.
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-16
+
+### Added - Readable preflight output
+
+- `migrivex preflight-v2 --format text` prints a terminal-friendly report:
+  a verdict line, risks **grouped per statement** with the offending SQL,
+  and analysis limits kept **separate** from real risks. `--format json`
+  stays the default and the versioned JSON contract is unchanged.
+- "Safer pattern" hints for common risky statements, shown under each
+  one (`CREATE INDEX CONCURRENTLY`, `NOT VALID` + `VALIDATE CONSTRAINT`,
+  nullable column + backfill + `SET NOT NULL`, expand / contract for
+  `ALTER COLUMN TYPE`, `DROP INDEX CONCURRENTLY`, `lock_timeout`, and
+  warnings for destructive `DROP ... CASCADE` and renames). Hints are
+  advisory text only; they never change a finding or a severity.
+- 28 new unit tests (2,499 in total).
+
+### Changed - CLI
+
+- `migrivex --help` lists every command with a one-line description;
+  legacy `preflight` / `diagnose` are marked as such.
+- Unknown commands suggest the closest match (`grph` -> "Did you mean
+  'graph'?").
+- `doctor` no longer appears twice in the command list.
+- Piping to `head` (or any early-closing reader) no longer prints a
+  `BrokenPipeError` traceback.
+- Package version is now 0.3.0 (engine versions are unchanged at 0.2.0).
+- Documentation validator: published release notes may state their own
+  version; AGENTS.md now says twelve MCP tools.
+
 ### Changed — Apache-2.0 license and distribution compliance
 
 - Adopted the **Apache License 2.0** (`LICENSE`, byte-identical to the official

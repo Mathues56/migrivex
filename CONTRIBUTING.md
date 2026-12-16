@@ -47,7 +47,7 @@ All of the following must pass with exit code `0`:
 ```
 
 Expected (current development baseline): Ruff clean; 103 selftests; MCP
-regression over 12 tools; 2,313 unit tests; Bandit gate green (17 reviewed low
+regression over 12 tools; 2,499 unit tests; Bandit gate green (17 reviewed low
 findings). These are the dev numbers; the README visual metrics state the
 **v0.2.0 release** numbers and are intentionally different.
 

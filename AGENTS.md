@@ -6,7 +6,7 @@ Guidance for AI coding agents working in this repository.
 
     src/sql_toolkit/      Python package (src layout)
       cli.py              unified CLI, subcommand dispatch
-      mcp_server.py       MCP stdio server (six tools)
+      mcp_server.py       MCP stdio server (twelve tools)
       project.py          project and migration discovery
       postgres_ast.py     AST engine V2 (structural extraction)
       source_location.py  shared statement locator (lexer-based)

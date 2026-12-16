@@ -347,7 +347,7 @@ Consulte [SECURITY.md](SECURITY.md) para o modelo de ameacas e riscos residuais.
 
 ## Status
 
-O Migrivex 0.2.0 e uma versao inicial de desenvolvimento. Ela contem seis
+O Migrivex 0.3.0 e uma versao inicial de desenvolvimento. Ela contem seis
 motores estaticos integrados: PostgreSQL AST V2, Dependency Graph V2, Security
 Intelligence V2, Migration Preflight V2, Context Optimizer V3 e Error
 Intelligence V2.
